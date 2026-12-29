@@ -137,3 +137,59 @@ test("almanaque: encuentros y tesoros de todos los tipos", async () => {
   for (const t of Object.keys(B.TESOROS)) for (let i = 0; i < 10; i++) await B.tesoro(t);
   assert.match(pintar("templates/almanaque.hbs", await new B.Almanaque()._prepareContext()), /La compañía/);
 });
+
+test("veneno: salvación, efecto primario y secundario", async () => {
+  const s = new B.HZActor(de("Serpiente")), a = pj("guerrero", 2); con(director); apunta(a);
+  await s.update({ "system.ataques": [{ ...s.toObject().system.ataques[0], dano: "1d6" }] }); sim.dados.push(19, 1); await B.atacar(s, s.system.ataques[0], R0); const m = ultimo();
+  sim.respuestas.push({ cd: "12", mod: "0" }); sim.dados.push(2, 4); await pulsar(B, m, "veneno");
+  const v = ultimo(); assert.match(texto(v), /Aplicar 4 de daño/); const antes = a.system.pg.value;
+  await pulsar(B, v, "dano"); assert.equal(a.system.pg.value, antes - 4);
+  sim.respuestas.push({ cd: "12", mod: "0" }); sim.dados.push(18); await pulsar(B, v, "veneno"); assert.match(texto(ultimo()), /secundario.*Evita el efecto/);
+});
+test("veneno que quita Fuerza", async () => {
+  const x = new B.HZActor(de("Araña gigante")), a = pj(); apunta(a); con(director);
+  sim.dados.push(19, 1); await B.atacar(x, x.system.ataques[0], R0); const m = ultimo();
+  sim.respuestas.push({ cd: "12", mod: "0" }); sim.dados.push(2, 3); await pulsar(B, m, "veneno"); assert.equal(a.system.caracteristicas.fue.total, 9);
+});
+test("el daño no letal se cura con unas horas; el resto, no", async () => {
+  const a = pj("guerrero", 2, [], { pg: { value: 12, dados: 10 } }); // máximo 12
+  await a.cambiarPG(-3); await a.cambiarPG(-20, { noLetal: true }); assert.equal(a.system.pg.value, 0); assert.equal(a.system.pg.noLetal, 9);
+  sim.respuestas.push({ dias: "0" }); await B.descansar(a); assert.deepEqual([a.system.pg.value, a.system.pg.noLetal], [9, 0]); assert.ok(!a.statuses.has("inconsciente"));
+});
+test("al subir de nivel, el chat ofrece elegir lo que toca", async () => {
+  const a = pj("guerrero", 2, [], { px: 6000, especialidad: "maestro", maestria: { a: "espadas" } });
+  sim.respuestas.push({ clase: "guerrero" }); sim.dados.push(5); await B.subirNivel(a); const m = ultimo();
+  sim.respuestas.push({ g: "dagas", e: "dano" }); await pulsar(B, m, "aprender", 1); assert.equal(a.system.maestria.b, "dagas");
+});
+test("los efectos por rondas se agotan solos y no al retroceder", async () => {
+  con(director); const a = pj("clerigo", 1), e = B.itemEstado("peonza"); e.system.rondas = 2; await a.createEmbeddedDocuments("Item", [e]);
+  const c = { combatants: [{ actor: a }], previous: { round: 1 } };
+  await B.alCambiarCombate(c, { round: 2 }); assert.equal(a.items.contents[0].system.rondas, 1);
+  await B.alCambiarCombate({ ...c, previous: { round: 3 } }, { round: 2 }); assert.equal(a.items.contents[0].system.rondas, 1);
+  await B.alCambiarCombate({ ...c, previous: { round: 2 } }, { round: 3 }); assert.equal(a.items.size, 0);
+});
+test("comprar descuenta el dinero y junta los iguales; sin dinero, no", async () => {
+  const a = pj("vagabundo", 1, [], { monedas: { ta: 1, pfg: 0, gr: 0 } }), i = new B.HZItem(de("Antorcha")), h = { item: i }, comprar = B.HojaObjeto.DEFAULT_OPTIONS.actions.comprar;
+  for (const n of ["2", "3"]) { sim.respuestas.push({ n }); await comprar.call(h); }
+  assert.equal(a.items.size, 1); assert.equal(a.items.contents[0].system.cantidad, 5); assert.equal(B.enGr(a.system.monedas), 95);
+  sim.respuestas.push({ n: "500" }); await comprar.call(h); assert.match(sim.avisos.at(-1), /No le llega/); assert.equal(B.enGr(a.system.monedas), 95);
+});
+test("la preparación de conjuros se recuerda", async () => {
+  const c = todo.filter(d => d.type === "conjuro" && d.system.clase === "clerigo" && d.system.nivel === 1).slice(0, 2).map(d => de(d.name)), a = pj("clerigo", 2, c, { caracteristicas: cars({ sab: 10 }) }), [x] = a.items.contents;
+  sim.respuestas.push({ [`n.${x.id}`]: "2" }); await B.memorizar(a); await B.lanzar(a, x, R0); await B.lanzar(a, x, R0); assert.equal(x.system.memorizado, 0);
+  await B.memorizar(a); assert.match(sim.dialogos.at(-1).content, new RegExp(`name="n.${x.id}" value="2"`));
+});
+test("un botón de un solo uso en el mensaje de otro lo apunta el director", async () => {
+  const a = pj("guerrero", 1); con(director); const m = await B.aviso(null, "Prueba", "", { botones: [{ accion: "dano", texto: "Aplicar", para: "dueno", una: true, uuid: a.uuid, n: 1 }] });
+  con(jugador); sim.socket.length = 0; await pulsar(B, m, "dano"); assert.deepEqual(sim.socket, [{ mensaje: m.id, accion: "dano" }]);
+  con(director); await B.alRecibir(sim.socket[0]); assert.equal(m.getFlag("helveczia", "usados").dano, true); assert.equal(ver(B, m).querySelector("[data-hz=dano]").disabled, true);
+});
+test("trampas: todas se activan", async () => {
+  con(director); const a = pj(); apunta(a);
+  for (const trampa of Object.keys(B.TRAMPAS)) { await B.Almanaque.DEFAULT_OPTIONS.actions.trampa.call({ e: { trampa } }); assert.match(texto(ultimo()), new RegExp(B.TRAMPAS[trampa].label)); }
+});
+
+test("un botón de un solo uso sigue vivo si no llegó a hacer nada", async () => {
+  con(director); director.character = null; const m = await B.aviso(null, "Prueba", "", { botones: [{ accion: "dano", texto: "Aplicar", una: true, n: 1 }] });
+  await pulsar(B, m, "dano"); assert.match(sim.avisos.at(-1), /Marca o selecciona/); assert.equal(m.getFlag("helveczia", "usados"), undefined);
+});

@@ -43,7 +43,7 @@ async function foto(nombre, html, ancho, alto, antes) {
   await p.waitForTimeout(400);
   await antes?.(p);
   const malos = await p.evaluate(() => {
-    const fuera = [...document.querySelectorAll(".helveczia *, .hz-chat *")].filter(e => e.scrollWidth > e.clientWidth + 2 && e.clientWidth && getComputedStyle(e).display !== "inline" && !e.matches("select, .hz-paisaje, .hz-hitos li, .hz-retrato, .hz-titulo")).map(e => `${e.tagName}.${e.className}: ${String(e.value || e.textContent).trim().slice(0, 40)}`);
+    const fuera = [...document.querySelectorAll(".helveczia *, .hz-chat *")].filter(e => e.scrollWidth > e.clientWidth + 2 && e.clientWidth && getComputedStyle(e).display !== "inline" && !e.matches("select, .hz-paisaje, .hz-hitos li, .hz-lamina, .hz-titulo, .hz-pliego")).map(e => `${e.tagName}.${e.className}: ${String(e.value || e.textContent).trim().slice(0, 40)}`);
     const chicos = [...document.querySelectorAll(".helveczia *, .hz-chat *")].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && parseFloat(getComputedStyle(e).fontSize) < 12).map(e => `letra pequeña: ${e.textContent.trim().slice(0, 20)}`);
     return [...fuera, ...chicos];
   });
@@ -81,7 +81,7 @@ await foto("creacion", await creacion(), 780, 880); await foto("creacion-abajo",
 game.user = director;
 const cri = async (n, ed) => { const a = new B.HZActor(de(n)), h = new B.HojaPnj(a); h._edicion = !!ed; return parte(pintar("templates/pnj.hbs", await h._prepareContext({}))); };
 const obj = async n => parte(pintar("templates/objeto.hbs", await new B.HojaObjeto(new B.HZItem(de(n)))._prepareContext({})));
-await foto("bestiario", `<div style="display:flex;gap:16px;align-items:start">${ventana("hz-hoja hz-pnj", "Krampus", await cri("Krampus"), 560, 720)}${ventana("hz-hoja hz-objeto", "Espada", await obj("Espada a dos manos (zweihänder, espadón)"), 520, 720)}</div>`, 1096, 720);
+await foto("bestiario", `<div style="display:flex;gap:16px;align-items:start">${ventana("hz-hoja hz-pnj", "Krampus", await cri("Krampus"), 560, 860)}${ventana("hz-hoja hz-objeto", "Espada", await obj("Espada a dos manos (zweihänder, espadón)"), 520, 860)}</div>`, 1096, 860);
 await foto("pnj-edicion", ventana("hz-hoja hz-pnj", "Mosquetero", await cri("Mosquetero", true), 560, 760), 560, 760);
 await foto("conjuro", ventana("hz-hoja hz-objeto", "Conjuro", await obj("Bola de fuego"), 520, 620), 520, 620);
 

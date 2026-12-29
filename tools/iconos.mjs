@@ -8,29 +8,29 @@ const { icons } = createRequire(import.meta.url)("@iconify-json/game-icons/icons
 // Un glifo que no está en game-icons: dos triángulos.
 icons["star-of-david"] = { body: '<path fill="none" stroke="currentColor" stroke-width="34" stroke-linejoin="round" d="M256 40 443 364H69ZM256 472 69 148h374Z"/>' };
 const base = new URL("../assets/", import.meta.url).pathname, { slug } = C;
-const AZUL = "#123a63", ROJO = "#a61b26", VERDE = "#2e5e3a", NEGRO = "#1a1712", OCRE = "#7a4a12", PAPEL = "#f7f6f0", AMARILLO = "#f2b91d";
+const NEGRO = "#111", PAPEL = "#fff", ROJO = "#a61b26", VERDE = "#2e5e3a", OCRE = "#7a4a12";
+const papel = glifo => [glifo, NEGRO, PAPEL], negro = glifo => [glifo, PAPEL, NEGRO];
 const e = Object.entries, desde = (o, pre, f) => Object.fromEntries(e(o).map(([k, v]) => [`${pre}-${k}`, f(v, k)]));
-const papel = (glifo, tinta) => [glifo, tinta, PAPEL];
-const CLASE = { guerrero: ["crossed-swords", OCRE], vagabundo: ["robin-hood-hat", VERDE], clerigo: ["jerusalem-cross", ROJO], estudiante: ["spell-book", AZUL] };
+const CLASE = { guerrero: "crossed-swords", vagabundo: "robin-hood-hat", clerigo: "jerusalem-cross", estudiante: "spell-book" };
 
 /** archivo -> [glifo, tinta, fondo] */
 const MAPA = {
-  ...desde(CLASE, "clase", ([g, t]) => papel(g, t)), ...desde(C.PUEBLOS, "pueblo", p => papel(p.glifo, AZUL)),
-  ...desde({ soldado: "musket", maestro: "sword-brandish", campeon: "laurel-crown", duelista: "sword-clash", husar: "cavalry", francotirador: "crosshair" }, "esp", g => papel(g, OCRE)),
-  ...desde(C.APTITUDES_VAGABUNDO, "apt", a => papel(a.glifo, VERDE)), ...Object.fromEntries(C.HABILIDADES.map(h => [`hab-${slug(h.nombre)}`, papel(h.glifo, AZUL)])),
-  ...Object.fromEntries(O.ARMAS.map(a => [`arma-${slug(a.name)}`, papel(O.GLIFO_ARMA[a.name], ROJO)])), ...Object.fromEntries(O.ARMADURAS.map((a, i) => [`prot-${slug(a.name)}`, papel(O.GLIFO_ARMADURA[i], NEGRO)])), "prot-camisa-protectora": papel("shirt", NEGRO),
-  ...Object.fromEntries([...O.EQUIPO, ...O.BOTIQUIN, ...O.MISCELANEA].map(x => [`eq-${slug(x.name)}`, papel(O.GLIFO_EQUIPO[x.name], { "Botiquín medicinal": VERDE, "Miscelánea mágica": AZUL, "Gabinete de curiosidades": ROJO }[x.system.grupo] ?? OCRE)])), "eq-cebolla": papel("garlic", OCRE),
-  ...Object.fromEntries(Object.values(O.ESTADOS_ITEM).map(x => [`est-${slug(x[0])}`, papel(x[3], ROJO)])),
-  ...desde({ habilidad: "skills", aptitud: "feather", conjuro: "spell-book", arma: "broadsword", armadura: "breastplate", equipo: "swap-bag", estado: "hourglass" }, "tipo", g => papel(g, NEGRO)),
-  ...Object.fromEntries(e({ clerigo: [["candle-light", "prayer", "angel-wings"], ROJO], estudiante: [["scroll-unfurled", "pentacle", "magic-swirl"], AZUL], ambos: [["candlebright", "star-formation", "sun-radiations"], VERDE] }).flatMap(([k, [l, t]]) => l.map((g, i) => [`conj-${k}-${i + 1}`, papel(g, t)]))),
-  "act-personaje": ["cloaked-figure-on-horseback", NEGRO, AMARILLO], "act-pnj": ["cultist", PAPEL, AZUL],
-  ...Object.fromEntries(MONSTRUOS.map(m => [`cri-${slug(m.nombre)}`, [m.glifo, PAPEL, AZUL]])), ...Object.fromEntries(PNJ.map(m => [`pnj-${slug(`${m.grupo} ${m.nombre}`)}`, [m.glifo, NEGRO, AMARILLO]]))
+  ...desde(CLASE, "clase", papel), ...desde(C.PUEBLOS, "pueblo", p => papel(p.glifo)),
+  ...desde({ soldado: "musket", maestro: "sword-brandish", campeon: "laurel-crown", duelista: "sword-clash", husar: "cavalry", francotirador: "crosshair" }, "esp", g => papel(g)),
+  ...desde(C.APTITUDES_VAGABUNDO, "apt", a => papel(a.glifo)), ...Object.fromEntries(C.HABILIDADES.map(h => [`hab-${slug(h.nombre)}`, papel(h.glifo)])),
+  ...Object.fromEntries(O.ARMAS.map(a => [`arma-${slug(a.name)}`, papel(O.GLIFO_ARMA[a.name])])), ...Object.fromEntries(O.ARMADURAS.map((a, i) => [`prot-${slug(a.name)}`, papel(O.GLIFO_ARMADURA[i])])), "prot-camisa-protectora": papel("shirt"),
+  ...Object.fromEntries([...O.EQUIPO, ...O.BOTIQUIN, ...O.MISCELANEA].map(x => [`eq-${slug(x.name)}`, papel(O.GLIFO_EQUIPO[x.name])])), "eq-cebolla": papel("garlic"),
+  ...Object.fromEntries(Object.values(O.ESTADOS_ITEM).map(x => [`est-${slug(x[0])}`, papel(x[3])])),
+  ...desde({ habilidad: "skills", aptitud: "feather", conjuro: "spell-book", arma: "broadsword", armadura: "breastplate", equipo: "swap-bag", estado: "hourglass" }, "tipo", g => papel(g)),
+  ...Object.fromEntries(e({ clerigo: [["candle-light", "prayer", "angel-wings"], 0], estudiante: [["scroll-unfurled", "pentacle", "magic-swirl"], 0], ambos: [["candlebright", "star-formation", "sun-radiations"], 0] }).flatMap(([k, [l]]) => l.map((g, i) => [`conj-${k}-${i + 1}`, papel(g)]))),
+  "act-personaje": papel("cloaked-figure-on-horseback"), "act-pnj": negro("cultist"),
+  ...Object.fromEntries(MONSTRUOS.map(m => [`cri-${slug(m.nombre)}`, negro(m.glifo)])), ...Object.fromEntries(PNJ.map(m => [`pnj-${slug(`${m.grupo} ${m.nombre}`)}`, papel(m.glifo)]))
 };
 const faltan = e({ ...MAPA, ...desde(C.ESTADOS, "token", x => [x.glifo]) }).filter(([, [g]]) => !icons[g]);
 if (faltan.length) { console.error("Glifos inexistentes:", faltan.map(([k, [g]]) => `${k}→${g}`).join(", ")); process.exit(1); }
 const nuevo = d => { fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true }); return d; };
 const iconos = nuevo(`${base}iconos/`), naipes = nuevo(`${base}naipes/`);
-for (const [archivo, [glifo, tinta, fondo]] of e(MAPA)) fs.writeFileSync(`${iconos}${archivo}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" rx="44" fill="${fondo}"/><rect x="19" y="19" width="474" height="474" rx="28" fill="none" stroke="${tinta}" stroke-width="7"/><g transform="translate(64 64) scale(.75)">${icons[glifo].body.replaceAll("currentColor", tinta)}</g></svg>\n`);
+for (const [archivo, [glifo, tinta, fondo]] of e(MAPA)) fs.writeFileSync(`${iconos}${archivo}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect width="512" height="512" fill="${fondo}"/><rect x="19" y="19" width="474" height="474" fill="none" stroke="${tinta}" stroke-width="9"/><g transform="translate(64 64) scale(.75)">${icons[glifo].body.replaceAll("currentColor", tinta)}</g></svg>\n`);
 for (const [k, x] of e(C.ESTADOS)) fs.writeFileSync(`${iconos}token-${k}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">${icons[x.glifo].body.replaceAll("currentColor", "#fff")}</svg>\n`);
 
 /* La baraja de Tell: 32 naipes de dos cabezas. Los palos miden 100×100. */
@@ -57,6 +57,6 @@ for (const palo of Object.keys(C.PALOS)) for (const [fig, [rotulo]] of e(C.FIGUR
   fs.writeFileSync(`${naipes}${palo}-${fig}.svg`, carta(d));
 }
 const rombos = Array.from({ length: 9 }, (_, j) => Array.from({ length: 5 }, (_, i) => `<path d="M${45 + i * 40} ${26 + j * 40}l14 18-14 18-14-18Z"/>`).join("")).join("");
-fs.writeFileSync(`${naipes}reverso.svg`, carta(`<rect x="14" y="14" width="222" height="372" rx="8" fill="${AZUL}"/><g fill="none" stroke="${AMARILLO}" stroke-width="2.5">${rombos}</g><rect x="14" y="14" width="222" height="372" rx="8" fill="none" stroke="${NEGRO}" stroke-width="3"/>`));
+fs.writeFileSync(`${naipes}reverso.svg`, carta(`<rect x="14" y="14" width="222" height="372" rx="8" fill="#1f2433"/><g fill="none" stroke="#f5c518" stroke-width="2.5">${rombos}</g><rect x="14" y="14" width="222" height="372" rx="8" fill="none" stroke="${NEGRO}" stroke-width="3"/>`));
 for (const k of Object.keys(C.PALOS)) fs.writeFileSync(`${naipes}palo-${k}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">${PALO[k]}</svg>\n`);
 console.log(`${fs.readdirSync(iconos).length} iconos y ${fs.readdirSync(naipes).length} naipes`);

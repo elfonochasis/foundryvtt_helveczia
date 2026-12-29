@@ -44,6 +44,9 @@ export function filasDe(items, [, xn, xt, xf, y1, y0]) {
   for (const r of lineasDe(items, { x0: xt, x1: xf, y0, y1 })) { const f = filas.reduce((m, q) => (Math.abs(q.y - r.y) < Math.abs(m.y - r.y) ? q : m), filas[0]); if (f && Math.abs(f.y - r.y) < 20) f.l.push(r.t); }
   return filas.filter(f => f.l.length).map(f => ({ n: f.n, t: unir(f.l) }));
 }
+/** Variantes que el manual describe dentro de otra entrada. */
+const VARIANTES = { "caballo-de-guerra-ligero": "caballo", "caballo-de-guerra-pesado": "caballo", "cadaver-ambulante-sin-cabeza": "cadaver-ambulante", "puerco-salva": "erizo-gigante", "lobo-con-piel-de-oveja": "lobo", "polilla-lunar": "mariposa-gigante", "perro-san-bernardo": "perro", "perro-komondor": "perro", "sapo-gigante": "rana-gigante", "topo-de-hierro": "el-topo-de-hierro", "jugador-de-ajedrez": "el-jugador-de-ajedrez" };
+export const conVariantes = t => { for (const [k, de] of Object.entries(VARIANTES)) if (!t[k] && t[de]) t[k] = t[de]; return t; };
 const clave = t => slug(t.replace(/\(\*\)|\(\d*d?\d+(\+\d+)?\)|\*/g, ""));
 const sinArticulo = k => k.replace(/^(el|la|los|las)-/, "");
 /** Busca entradas con «Nombre» seguido de «Nivel:» en las páginas dadas. nombres: Set de claves. */
@@ -93,7 +96,7 @@ export async function importarManual() {
   const barra = ui.notifications.info("Abriendo el manual", { progress: true }), paso = (pct, message) => barra.update?.({ pct, message });
   try {
     const pdf = await tarea.promise;
-    if (pdf.numPages !== PAGINAS) return ui.notifications.warn(`${v.pdf.name} no parece el Manual Básico: se esperaban ${PAGINAS} páginas y tiene ${pdf.numPages}.`);
+    if (pdf.numPages !== PAGINAS) return void ui.notifications.warn(`${v.pdf.name} no parece el Manual Básico: se esperaban ${PAGINAS} páginas y tiene ${pdf.numPages}.`);
     await FP.createDirectory("data", CARPETA).catch(() => { /* ya existe */ });
     const sube = async f => { const r = await FP.upload("data", CARPETA, f, {}, { notify: false }); if (!r?.path) throw new Error(`No se pudo guardar ${f.name}. Comprueba que tu usuario puede subir archivos.`); return r.path; };
     const memo = new Map(), items = async n => { if (!memo.has(n)) { const p = await pdf.getPage(n); memo.set(n, (await p.getTextContent()).items); p.cleanup(); } return memo.get(n); };
@@ -101,7 +104,7 @@ export async function importarManual() {
     if (v.textos) {
       paso(0.05, "Leyendo los textos");
       const claves = async p => new Set([...(await game.packs.get(`${ID}.${p}`).getIndex())].map(e => slug(e.name)));
-      const todo = { ...entradasDe(await rango(66, 88), await claves("conjuros")), ...entradasDe(await rango(150, 169), await claves("bestiario")), ...objetosDe(await rango(176, 183)) };
+      const todo = conVariantes({ ...entradasDe(await rango(66, 88), await claves("conjuros")), ...entradasDe(await rango(150, 169), await claves("bestiario")), ...objetosDe(await rango(176, 183)) });
       await sube(new File([JSON.stringify(todo)], "textos.json", { type: "application/json" }));
       await game.settings.set(ID, "textos", Date.now()); await cargarTextos();
     }

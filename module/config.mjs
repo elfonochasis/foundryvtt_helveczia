@@ -163,6 +163,12 @@ export const JOYAS = [["Anillo", "1d6"], ["Ropa", "1d6"], ["Corona o diadema", "
 export const MAGICOS = [[2, "Veneno", "1d3"], [4, "Objeto de ocultismo (no mágico)", "1"], [9, "Botiquín medicinal", "1d3"], [12, "Componente de conjuro", "1d6"], [14, "Libro de conjuros", "1"], [15, "Armadura mágica", "1"], [16, "Arma mágica", "1"], [18, "Talismán menor", "1"], [19, "Talismán mayor", "1"], [20, "Reliquia", "1"], [22, "Pergamino", "1d3"], [24, "Miscelánea mágica", "1"]];
 export const COMPONENTES = { 1: ["5 pfg", "15 pfg"], 2: ["15 pfg", "5 tá"], 3: ["5 tá", "15 tá"] };
 export const VENENO = [["d6", 1, "Dados de daño (1d6 cada uno)"], ["especial", 1, "Efecto especial"], ["administracion", 1, "Inhalado o de contacto"], ["insipido", 1, "Insípido o inodoro"], ["funesto", 2, "Efecto funesto (parálisis, ceguera...)"], ["potente", 2, "Potente (salvación Difícil)"]];
+/** Trampas comunes (112): ataque o salvación, daño y cuántos golpes. */
+export const TRAMPAS = {
+  aguja: { label: "Aguja envenenada", ataque: 3, dano: "1", veneno: { cd: 12, ahora: "1d6 PG", luego: "1d6 PG" } }, cable: { label: "Cable trampa", salva: "agilidad", nota: "Si falla, suele activar otra trampa." },
+  cepo: { label: "Cepo", salva: "agilidad", dano: "1d6+2", nota: "Escapar pide una prueba Difícil de Fuerza." }, filo: { label: "Filo pendular", ataque: 6, dano: "2d8" }, pinchos: { label: "Foso con pinchos", ataque: 3, dano: "1d6", veces: "1d6", nota: "La caída va aparte: 1d6 por cada 10'." },
+  techo: { label: "Techo inestable", salva: "agilidad", dano: "4d6", mitad: true }, flechas: { label: "Trampa de flechas", ataque: 4, dano: "1d6+2", veces: "1d6+2", nota: "Suele tener 3 o 4 recargas." }
+};
 /** Separados de la compañía: «A través de ramas y arbustos» (62). */
 export const RAMAS = [[2, "Las fieras y las aves dieron cuenta de él."], [3, "Se perdió en la espesura y no dejó rastro."], [4, "Lo encontraron con la razón perdida."], [5, "Cayó en manos de saqueadores, o de algo peor. Habrá que liberarlo."], [7, "Lo hallaron vivo al pie de los glaciares, sin nada encima."], [8, "Vagó herido mucho tiempo, pero llegó a su destino."], [9, "Vuelve con un lugar extraño en la memoria."], [99, "Regresa sano y salvo al punto de partida."]];
 export const TIPOS_ITEM = { habilidad: "Habilidad", aptitud: "Aptitud", conjuro: "Conjuro", arma: "Arma", armadura: "Armadura", equipo: "Equipo", estado: "Estado" };

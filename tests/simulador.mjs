@@ -65,7 +65,7 @@ class Combat { constructor(l) { this.combatants = new Coleccion(); for (const d 
 
 /** Los hooks del director se ejecutan en su cliente. */
 async function comoGM(f) { const u = game.user; game.user = director; try { await f(); } finally { game.user = u; } }
-export const sim = { dados: [], respuestas: [], avisos: [], dialogos: [], alCrear: [], alCombate: [] };
+export const sim = { dados: [], respuestas: [], avisos: [], socket: [], dialogos: [], alCrear: [], alCombate: [] };
 class Roll {
   constructor(f, d = {}) { this.formula = String(f).replace(/@(\w+)/g, (_, k) => { if (!(k in d)) throw new Error(`sin dato @${k}`); return d[k]; }); }
   async evaluate() {
@@ -87,9 +87,9 @@ Object.assign(globalThis, {
   document: window.document, FormData: window.FormData, Item, Actor, ChatMessage, Roll, Combat, Combatant, Hooks: { on() {}, once() {} },
   fromUuidSync: u => registro.get(u) ?? null, fromUuid: async u => registro.get(u) ?? null,
   canvas: { tokens: { controlled: [] }, grid: { measurePath: ([a, b]) => ({ distance: Math.hypot(a.x - b.x, a.y - b.y) }) } },
-  ui: { notifications: { warn: t => { sim.avisos.push(t); }, info: t => { sim.avisos.push(t); }, error: t => { sim.avisos.push(t); } } },
+  ui: { notifications: { warn: t => { sim.avisos.push(t); return { message: t }; }, info: t => { sim.avisos.push(t); }, error: t => { sim.avisos.push(t); } } },
   CONFIG: { Actor: { dataModels: {} }, Item: { dataModels: {} }, Dice: { rollModes: { publicroll: "Pública", gmroll: "Privada para el DJ", blindroll: "Oculta para el DJ", selfroll: "Solo para mí" } }, sounds: {} },
-  game: { user: director, combat: null, actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Map(), i18n: { localize: x => x }, users: { activeGM: director }, settings: { get: (a, k) => (k === "rollMode" ? "publicroll" : clon(ajustes.get(k))), set: async (a, k, v) => ajustes.set(k, v) } },
+  game: { socket: { emit: (c, d) => { sim.socket.push(d); }, on() {} }, user: director, combat: null, actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Map(), i18n: { localize: x => x }, users: { activeGM: director }, settings: { get: (a, k) => (k === "rollMode" ? "publicroll" : clon(ajustes.get(k))), set: async (a, k, v) => ajustes.set(k, v) } },
   foundry: {
     abstract: { TypeDataModel }, data: { fields: { NumberField: Numero, StringField: Texto, BooleanField: Campo, HTMLField: Texto, SchemaField: Esquema, ArrayField: Lista, ObjectField: Objeto } },
     utils: { getProperty: get, debounce: f => f, escapeHTML: s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) },
@@ -112,7 +112,7 @@ export async function cargar() {
   CONFIG.Actor.documentClass = HZActor; CONFIG.Item.documentClass = HZItem;
   Object.assign(CONFIG.Actor.dataModels, { personaje: PersonajeData, pnj: PnjData }); Object.assign(CONFIG.Item.dataModels, ITEMS);
   const m = {};
-  for (const f of ["tirada", "magia", "diablo", "descanso", "hojas", "creacion", "almanaque", "combate", "objetos", "config", "reglas"]) Object.assign(m, await import(`../module/${f}.mjs`));
+  for (const f of ["tirada", "magia", "diablo", "descanso", "hojas", "creacion", "almanaque", "combate", "objetos", "config", "reglas", "aprender", "tarjetas"]) Object.assign(m, await import(`../module/${f}.mjs`));
   sim.alCrear.push(m.alCrearMensaje); sim.alCombate.push(m.alCambiarCombate);
   return { HZActor, HZItem, ...m, tirar: (await import("../module/tirada.mjs")).tirar };
 }

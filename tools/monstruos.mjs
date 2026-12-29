@@ -68,7 +68,7 @@ Llévame|1|2+2*|13|4,saltar sobre la espalda,|Escalar 4,Saltar 4|5/2/2|1d6|1/6 b
 Lobo|2d6|2+1|12|3,mordisco,1d6+1|Rastrear 3,Saltar 3|4/2/2|2d6||161|Derriba con una PC.|wolf-head
 Lobo con piel de oveja|2d6|2+1|12|3,mordisco,1d6+1|Rastrear 3,Saltar 3|4/2/2|2d6||161|Lobo que finge pastar hasta tener cerca a su presa.|sheep
 Mariposa gigante|1d6+2|2+2*|12|4,lengua,1d4,1,veneno||3/2/2|1d6+6|1/2 polen (1d3 dosis)|163|Vuela. Veneno (Normal, 1d6 PG / 1d6 PG). Polen tres veces al día, igual en todo el grupo (1d4): -2 a todo, sueño, parálisis 2d4 rondas o 3d4 de daño; Agilidad, con -2 si soplan varias.|butterfly
-Polilla lunar|1d6+2|4+2*|16|6,lengua,1d6+2,1,veneno||6/4/4|1d6+6|1/2 polen (1d3 dosis)|163|Como la mariposa gigante. Escupe una red pegajosa: Agilidad o inmovilizado un rato.|butterfly-flower
+Polilla lunar|1d6+2|4+2*|16|6,lengua,1d6+2,1,veneno||6/4/4|1d6+6|1/2 polen (1d3 dosis)|163|Como la mariposa gigante. Veneno (Normal, 1d6 PG / 1d6 PG). Escupe una red pegajosa: Agilidad o inmovilizado un rato.|butterfly-flower
 Mendigo lobo|1d2|4+1|15|5,garras,1d6+1,2;5,mordisco,2d4+1|Escalar 5,Nadar 5,Rastrear 5,Saltar 5|5/2/2|1d6|1/6 guarida III|163|Derriba. Descansa cuando cumple su venganza.|werewolf
 Messermensch|1d3|4+2|14|6,cuchillo,1d10+3,1,c19||6/2/2|1d6|1/2 bolsa II|163|Un cuchillo o navaja con piernas. La navaja de afeitar da crítico con 18-20.|bowie-knife
 Moho amarillo|1|3|||||||163|No lucha. Inhalar su polvo es veneno (Normal, 2d6 PG / 3d6 PG).|mushrooms-cluster

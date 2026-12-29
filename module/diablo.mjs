@@ -14,7 +14,7 @@ async function robar(actor, n) {
 }
 /** Saca de una a tres cartas sin mirarlas. Solo el director las ve. */
 export async function pedirAyuda(actor) {
-  if (!tieneBaraja(actor)) return ui.notifications.warn("Necesita una baraja de cartas en su equipo.");
+  if (!tieneBaraja(actor)) return void ui.notifications.warn("Necesita una baraja de cartas en su equipo.");
   const v = await pregunta({ titulo: "La Biblia del Diablo", ok: "Poner las cartas sobre el corazón", icono: "fa-solid fa-fire", contenido: `<div class="hz-radios">${Object.entries(C.AYUDA_DIABLO).map(([n, [t, x]]) => `<label class="hz-radio"><input type="radio" name="n" value="${n}" ${n === "1" ? "checked" : ""}><span><strong>${n} ${n === "1" ? "carta" : "cartas"}: ${t}.</strong> ${x}</span></label>`).join("")}</div><p class="hz-secundario">Al acabar la aventura habrá que saldar la deuda en la encrucijada.</p>` });
   if (!v) return null;
   const n = Number(v.n), ids = await robar(actor, n);
@@ -29,7 +29,7 @@ export async function descartar(actor, i) {
 }
 /** Trampas: Juego Difícil para mirar una carta y cambiarla por otra sin ver (59). */
 export async function trampas(actor) {
-  if (!actor.system.diablo.length) return ui.notifications.warn("No le debe ninguna carta al Diablo.");
+  if (!actor.system.diablo.length) return void ui.notifications.warn("No le debe ninguna carta al Diablo.");
   const r = await tirar(actor, "habilidad", "Juego", { cd: 18, titulo: "Hacer trampas al Diablo" });
   if (!r?.exito) return r;
   const l = mano(actor);
@@ -45,7 +45,7 @@ export async function trampas(actor) {
 /** Saldar la deuda (59): 21 exactos, invita la casa; más de 21, la condena; menos, se paga carta a carta. */
 export async function saldar(actor) {
   const l = mano(actor), t = R.sumaCartas(l.map(c => c.id));
-  if (!l.length) return ui.notifications.warn("No le debe ninguna carta al Diablo.");
+  if (!l.length) return void ui.notifications.warn("No le debe ninguna carta al Diablo.");
   const nombres = l.map(c => R.carta(c.id).nombre).join(", ");
   if (t >= 21) {
     await actor.update({ "system.diablo": [] });
@@ -67,8 +67,8 @@ export async function saldar(actor) {
 /** La Santa Biblia: el pasaje sale del libro que tengáis en la mesa (58). */
 export async function abrirBiblia(actor) {
   const s = actor.system, max = R.usosBiblia(s.virtud);
-  if (!actor.items.some(i => /biblia/i.test(i.name))) return ui.notifications.warn("Necesita una Biblia en su equipo.");
-  if (s.aventura.biblia >= max) return ui.notifications.warn(`Con ${R.TRAMOS[s.tramo].toLowerCase()} solo puede abrirla ${max === 1 ? "una vez" : `${max} veces`} por aventura.`);
+  if (!actor.items.some(i => /biblia/i.test(i.name))) return void ui.notifications.warn("Necesita una Biblia en su equipo.");
+  if (s.aventura.biblia >= max) return void ui.notifications.warn(`Con ${R.TRAMOS[s.tramo].toLowerCase()} solo puede abrirla ${max === 1 ? "una vez" : `${max} veces`} por aventura.`);
   await actor.update({ "system.aventura.biblia": s.aventura.biblia + 1 });
   return aviso(actor, "La Santa Biblia", `Abre el libro por donde se separe y lee el primer versículo en que se posen los ojos. Si el director lo ve aplicable, ${s.fe === "judio" ? "y es del Viejo Testamento, " : ""}salva a la compañía del peligro o lo mitiga. Lleva una ronda completa.`, { pag: 58, lineas: [`Usos esta aventura: ${s.aventura.biblia + 1} de ${max}.`] });
 }

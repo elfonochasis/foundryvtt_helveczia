@@ -20,7 +20,7 @@ export class PersonajeData extends Base {
       niveles: grupo({ guerrero: num(0, { min: 0, max: 6 }), vagabundo: num(0, { min: 0, max: 6 }), clerigo: num(0, { min: 0, max: 6 }), estudiante: num(0, { min: 0, max: 6 }) }),
       especialidad: op(C.ESPECIALIDADES), pueblo: op(C.PUEBLOS), fe: op(C.FES, "catolico"), predestinado: txt("", { choices: () => ["", "alta", "baja"] }),
       maestria: grupo({ a: op(C.GRUPOS), b: op(C.GRUPOS), c: op(C.GRUPOS), eleccion: txt("dano", { choices: () => ["dano", "golpe"] }) }),
-      pg: grupo({ value: num(10), dados: num(10, { min: 0 }), otro: num(0) }),
+      pg: grupo({ value: num(10), dados: num(10, { min: 0 }), otro: num(0), noLetal: num(0, { min: 0 }) }),
       virtud: num(10, { min: 1, max: 21 }), px: num(0, { min: 0 }),
       ajustes: grupo({ ca: num(0), iniciativa: num(0), bravura: num(0), agilidad: num(0), tentacion: num(0), ataque: num(0) }),
       monedas: grupo({ ta: num(0, { min: 0 }), pfg: num(0, { min: 0 }), gr: num(0, { min: 0 }) }), deuda: num(0, { min: 0 }),
@@ -94,7 +94,7 @@ export class PersonajeData extends Base {
 export class PnjData extends Base {
   static defineSchema() {
     return {
-      nivel: grupo({ base: num(1, { min: 0 }), bono: num(0), asteriscos: num(0, { min: 0, max: 3 }) }), ca: nulo(), pg: grupo({ value: num(5), max: num(5, { min: 1 }) }), dg: num(8),
+      nivel: grupo({ base: num(1, { min: 0 }), bono: num(0), asteriscos: num(0, { min: 0, max: 3 }) }), ca: nulo(), pg: grupo({ value: num(5), max: num(5, { min: 1 }), noLetal: num(0, { min: 0 }) }), dg: num(8),
       ataques: lista(grupo({ nombre: txt("Ataque"), bono: num(0), dano: txt(), veces: num(1, { min: 1 }), critico: num(20), mult: num(2), recarga: num(0), noLetal: si(), perforante: si(), nota: txt() })),
       habilidades: lista(grupo({ nombre: txt(), valor: num(0) })), salvaciones: grupo({ bravura: num(0), agilidad: num(0), tentacion: num(0) }),
       virtud: num(10, { min: 1, max: 21 }), virtudFormula: txt("3d6"), numero: txt("1"), grupo: txt(), tesoro: txt(), especial: txt(), pagina: num(0), clave: txt(),
@@ -125,5 +125,5 @@ export const ITEMS = {
   arma: modelo(() => ({ ...fisico(), dano: txt("1d6"), critico: num(20, { min: 2, max: 20 }), mult: num(2, { min: 1 }), manos: txt("1", { choices: () => ["1", "12", "2"] }), grupo: txt("otras", { choices: () => Object.keys(C.GRUPOS) }), distancia: si(), alcance: num(0, { min: 0 }), alcanceFue: si(), recarga: num(0, { min: 0 }), cargada: si(true), municion: txt(), falla: si(), area: si(), consumible: si(), magia: num(0), pc: num(0), ca: num(0), noLetal: si(), puedeNoLetal: si(), perforante: si(), contraCarga: si(), formacion: si(), arrojadiza: si(), sobrecarga: si(), natural: si() })),
   armadura: modelo(() => ({ ...fisico(), ca: num(1), magia: num(0), pesada: si(), complemento: si(), escudo: si() })),
   equipo: modelo(() => ({ ...fisico(), lugar: txt("guardado", { choices: () => Object.keys(C.LUGARES_EQUIPO) }), grupo: txt("Pertrechos"), cura: txt(), municion: txt(), lote: num(1, { min: 1 }) })),
-  estado: modelo(() => ({ ...base("texto", "pagina", "descripcion", "clave"), activo: si(true), duracion: txt(), mods: de(C.MODS, () => num(0)), fija: new f.ObjectField({ initial: () => ({}) }), salva: new f.ObjectField({ initial: () => ({}) }) }))
+  estado: modelo(() => ({ ...base("texto", "pagina", "descripcion", "clave"), activo: si(true), duracion: txt(), rondas: nulo(), mods: de(C.MODS, () => num(0)), fija: new f.ObjectField({ initial: () => ({}) }), salva: new f.ObjectField({ initial: () => ({}) }) }))
 };

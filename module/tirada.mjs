@@ -49,7 +49,7 @@ export async function gastarSuerte(actor) {
  * Devuelve {dado, total, exito, grado, ...} o null si se cancela.
  */
 export async function tirar(actor, tipo, clave, o = {}) {
-  if (!actor?.isOwner) return ui.notifications.warn("No controlas a este personaje.");
+  if (!actor?.isOwner) return void ui.notifications.warn("No controlas a este personaje.");
   if (tipo === "salvacion") await actor.destinoAciago();
   const p = partesDe(actor, tipo, clave, o.car), extras = [...p.extras, ...(o.extras ?? [])], titulo = o.titulo ?? p.titulo, s = actor.system;
   let v = { cd: String(o.cd ?? 12), mod: 0, modo: o.modo ?? modoActual(), puestas: extras.map((e, i) => (e.puesta ? i : -1)).filter(i => i >= 0), doble: "" };
@@ -89,7 +89,7 @@ export async function tirar(actor, tipo, clave, o = {}) {
 ACCIONES.suerte = async d => { const a = await fromUuid(d.uuid); const max = await gastarSuerte(a); return aviso(a, "Suerte del viajero", `${d.total} + 2 = ${d.total + 2}: supera la dificultad ${d.cd}.`, { pag: 22, lineas: [`Usos esta aventura: ${a.system.aventura.suerte} de ${max}.`] }); };
 ACCIONES.responder = async d => {
   const actor = enMano()[0];
-  if (!actor) return ui.notifications.warn("Selecciona la ficha de quien responde.");
+  if (!actor) return void ui.notifications.warn("Selecciona la ficha de quien responde.");
   const contra = { total: d.total, nombre: d.nombre };
   if (d.tipo === "ataque") return maniobra(actor, { contra });
   let clave = d.clave;
@@ -105,11 +105,13 @@ ACCIONES.responder = async d => {
 
 ACCIONES.curar = async d => {
   const l = objetivos().map(t => t.actor).filter(a => a.isOwner), a = l.length ? l : d.uuid ? [await fromUuid(d.uuid)] : enMano();
-  if (!a.length) return ui.notifications.warn("Marca o selecciona a quien quieres curar.");
-  for (const x of a) await curar(x, d.formula, d.motivo, d.nivel);
+  if (!a.length) return void ui.notifications.warn("Marca o selecciona a quien quieres curar.");
+  let hecho;
+  for (const x of a) hecho = await curar(x, d.formula, d.motivo, d.nivel) ?? hecho;
+  return hecho;
 };
 export async function curar(actor, formula, motivo, nivel) {
-  if (!actor.isOwner) return ui.notifications.warn(`No controlas a ${actor.name}: pídele que pulse él el botón.`);
+  if (!actor.isOwner) return void ui.notifications.warn(`No controlas a ${actor.name}: pídele que pulse él el botón.`);
   const r = await tira(formula, { nivel: nivel ?? actor.nivelLanzador });
   const v = await actor.cambiarPG(r.total);
   return aviso(actor, motivo ?? "Curación", `Recupera ${v.ahora - v.antes} PG (${v.ahora} de ${actor.system.pg.max}).`, { lineas: [`${r.formula} = ${r.total}`], rolls: [r] });
@@ -129,11 +131,12 @@ export async function encajar(actor, n, { noLetal = false, muerte = false, quien
 ACCIONES.dano = async d => {
   const l = d.uuid ? [await fromUuid(d.uuid)] : objetivos().map(t => t.actor).concat(objetivos().length ? [] : (canvas.tokens?.controlled ?? []).map(t => t.actor));
   const mios = l.filter(a => a?.isOwner);
-  if (!mios.length) return ui.notifications.warn("Marca o selecciona a quien recibe el daño, y que sea tuyo.");
+  if (!mios.length) return void ui.notifications.warn("Marca o selecciona a quien recibe el daño, y que sea tuyo.");
   for (const a of mios) await encajar(a, d.n, d);
+  return true;
 };
 ACCIONES.deshacer = async d => { const a = await fromUuid(d.uuid); await a.update({ "system.pg.value": d.pg }); for (const e of ["dead", "inconsciente"]) await a.toggleStatusEffect(e, { active: false }); return a.cambiarPG(0); };
-ACCIONES.sobrante = async d => { const t = objetivo(); if (!t) return ui.notifications.warn("Marca al siguiente enemigo."); return golpe({ uuid: t.uuid, n: d.n, barrer: true, quien: d.quien }, d.quien); };
+ACCIONES.sobrante = async d => { const t = objetivo(); if (!t) return void ui.notifications.warn("Marca al siguiente enemigo."); return golpe({ uuid: t.uuid, n: d.n, barrer: true, quien: d.quien }, d.quien); };
 /** Regla opcional de las heridas mortales (30). */
 ACCIONES.ultimas = async d => {
   const a = await fromUuid(d.uuid), seis = await tira("1d6");
@@ -166,11 +169,11 @@ function describir(actor, x) {
 
 /** o: {rapido, toque, titulo, formula}. */
 export async function atacar(actor, x, o = {}) {
-  if (!actor?.isOwner) return ui.notifications.warn("No controlas a este personaje.");
+  if (!actor?.isOwner) return void ui.notifications.warn("No controlas a este personaje.");
   const w = describir(actor, x), s = actor.system, pj = actor.esPJ, blanco = objetivo();
-  if (w.item && w.recarga && !w.cargada) return ui.notifications.warn(`${w.nombre}: hay que recargar.`);
+  if (w.item && w.recarga && !w.cargada) return void ui.notifications.warn(`${w.nombre}: hay que recargar.`);
   const mun = pj && w.municion ? actor.items.find(i => i.type === "equipo" && i.system.municion === w.municion && i.system.cantidad > 0) : null;
-  if (pj && w.municion && !mun) return ui.notifications.warn(`No queda munición para ${w.nombre}.`);
+  if (pj && w.municion && !mun) return void ui.notifications.warn(`No queda munición para ${w.nombre}.`);
   const ficha = actor.getActiveTokens?.()[0], dist = blanco ? medir(ficha, blanco.token) : null;
   const est = k => blanco?.actor.statuses.has(k), yo = k => actor.statuses.has(k);
   const poder = /fuego/.test(w.grupo) || ["virote"].includes(w.municion);
@@ -231,6 +234,8 @@ export async function atacar(actor, x, o = {}) {
     if (blanco && da) { flags.golpe = { ...g, uuid: blanco.uuid }; botones.push({ accion: "dano", icono: "fa-solid fa-droplet", texto: `Aplicar a ${blanco.nombre}`, para: "dueno", una: true, uuid: blanco.uuid, ...g }); }
     else botones.push({ accion: "dano", icono: "fa-solid fa-droplet", texto: "Aplicar a los marcados", ...g });
   } else if (da && w.nota) lineas.push(`Efecto: ${w.nota}.`);
+  const veneno = !pj && da !== false && /veneno/.test(w.nota) && R.venenoDe(s.especial);
+  if (veneno) botones.push(botonVeneno(veneno, da ? blanco?.uuid : undefined));
   if (blanco && w.distancia && est("evitafuego") && da) botones.push({ accion: "esquivar", icono: "fa-solid fa-person-running", texto: "Evitar el fuego (Agilidad)", para: "dueno", uuid: blanco.uuid });
   if (w.item) {
     if (w.recarga) await w.item.update({ "system.cargada": false });
@@ -243,6 +248,27 @@ export async function atacar(actor, x, o = {}) {
   return { dado, total, da, dano, muerte, critico };
 }
 ACCIONES.esquivar = async d => { const a = await fromUuid(d.uuid), n = a.getFlag(ID, "esquivas") ?? 0; return tirar(a, "salvacion", "agilidad", { cd: n ? 18 : 12, titulo: "Evitar el fuego", tras: async r => { await a.setFlag(ID, "esquivas", n + 1); return { lineas: [r.exito ? "El disparo no le da. Los siguientes en esta ronda son Difíciles." : "El disparo le da."] }; } }); };
+
+const botonVeneno = (v, uuid) => ({ accion: "veneno", icono: "fa-solid fa-skull-crossbones", texto: `Veneno: Bravura ${C.CD[v.cd]}`, para: "dueno", uuid, ...v });
+/** Salvación contra veneno: el efecto primario ahora y el secundario, poco después, con otra salvación (111, 147). */
+ACCIONES.veneno = async d => {
+  const l = d.uuid ? [await fromUuid(d.uuid)] : enMano();
+  if (!l.length) return void ui.notifications.warn("Selecciona a quien ha sido envenenado.");
+  for (const a of l) await tirar(a, "salvacion", "bravura", { cd: d.cd, titulo: d.luego ? "Contra el veneno" : "Efecto secundario del veneno", tras: async r => {
+    const lineas = [], botones = d.luego ? [{ ...botonVeneno({ cd: d.cd, ahora: d.luego }, a.uuid), texto: "Efecto secundario, poco después" }] : [];
+    if (r.exito) return { lineas: ["Evita el efecto."], botones };
+    const [, dados, que] = d.ahora.match(/^(\d+d\d+) (\S+)/) ?? [], car = Object.keys(C.CARACTERISTICAS).find(k => C.CARACTERISTICAS[k] === que);
+    if (!dados) lineas.push(`Sufre: ${d.ahora}.`);
+    else {
+      const n = (await tira(dados)).total;
+      if (que === "PG") botones.unshift({ accion: "dano", icono: "fa-solid fa-droplet", texto: `Aplicar ${n} de daño`, para: "dueno", una: true, uuid: a.uuid, n });
+      else if (car && a.esPJ) await a.update({ [`system.caracteristicas.${car}.perdida`]: a.system.caracteristicas[car].perdida + n });
+      lineas.push(que === "PG" ? `El veneno causa ${dados} = ${n}.` : `Pierde ${n} de ${que}.`);
+    }
+    return { lineas, botones };
+  } });
+};
+export const avisoVeneno = (actor, v) => aviso(actor, `Veneno: ${actor.name}`, `Efecto primario: ${v.ahora}. Secundario: ${v.luego}.`, { pag: 111, botones: [botonVeneno(v)] });
 
 /** Prueba de combate (46): ataques enfrentados, gana quien saca 5 más. */
 export async function maniobra(actor, { contra, rapido } = {}) {
@@ -281,6 +307,9 @@ export async function alCrearMensaje(m) {
   await encajar(a, Math.max(0, Number(g.n) || 0), g);
   return m.setFlag(ID, "usados", { ...(m.getFlag(ID, "usados") ?? {}), dano: true });
 }
+const marcarUsado = (m, accion) => m.setFlag(ID, "usados", { ...(m.getFlag(ID, "usados") ?? {}), [accion]: true });
+/** Un jugador no puede tocar el mensaje de otro: el cliente del director apunta que el botón ya se usó. */
+export function alRecibir({ mensaje, accion } = {}) { const m = game.messages.get(mensaje); if (m && game.user === game.users.activeGM && Object.hasOwn(ACCIONES, accion)) return marcarUsado(m, accion); }
 export function prepararMensaje(m, html) {
   if (!m.flags?.[ID]) return;
   html.classList.add("hz-chat");
@@ -291,7 +320,7 @@ export function prepararMensaje(m, html) {
     if (usados[accion]) b.disabled = true;
     b.addEventListener("click", async ev => {
       ev.preventDefault(); if (b.disabled) return; b.disabled = true;
-      try { const r = await ACCIONES[accion]?.(d, m, b); if (b.dataset.una && r !== undefined && m.isOwner) await m.setFlag(ID, "usados", { ...(m.getFlag(ID, "usados") ?? {}), [accion]: true }); }
+      try { const r = await ACCIONES[accion]?.(d, m, b); if (b.dataset.una && r) { if (m.isOwner) await marcarUsado(m, accion); else game.socket.emit(`system.${ID}`, { mensaje: m.id, accion }); } }
       catch (err) { console.error("Helvéczia |", err); ui.notifications.error(err.message); }
       finally { if (!b.dataset.una) b.disabled = false; }
     });

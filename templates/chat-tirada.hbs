@@ -1,5 +1,5 @@
 <article class="hz-tarjeta" data-res="{{resultado.[0]}}">
-  <header><h3>{{titulo}}</h3>{{#if sub}}<p>{{sub}}</p>{{/if}}</header>
+  <header><h3><span>{{titulo}}</span></h3>{{#if sub}}<p>{{sub}}</p>{{/if}}</header>
   <div class="hz-dado"><span class="hz-d20">{{dado}}</span>{{#if descartado}}<s>{{descartado}}</s>{{/if}}<strong>{{total}}</strong><em>{{resultado.[1]}}</em></div>
   <p class="hz-cuenta">{{#if desglose}}{{desglose}}{{else}}Sin modificadores{{/if}}{{#if cd}}, contra {{cd}}{{/if}}.</p>
   {{#if texto}}<p>{{texto}}</p>{{/if}}

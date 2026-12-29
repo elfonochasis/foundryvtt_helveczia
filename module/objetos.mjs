@@ -34,7 +34,9 @@ Martillo|1ta|1d8|20|2|2|romas|sobre|warhammer
 Mazo|6pfg|1d8|20|2|12|romas||flanged-mace
 Pico|6pfg|1d6|20|4|2|hachas||war-pick
 Pico de jinete|1ta|1d6|20|3|12|hachas|ap|war-pick
-Puño|-|1d4|20|2|1|otras|nl|fist`;
+Puño|-|1d4|20|2|1|otras|nl|fist
+Arma improvisada pequeña|-|1d4|20|2|1|otras|nl|table
+Arma improvisada (taburete, sartén, banco)|-|1d6|20|2|2|otras|nl|table`;
 /** nombre | precio | daño | crítico | mult | alcance (m; FUE = según Fuerza) | recarga en medias rondas | grupo | marcas | munición | glifo. marcas: falla (con 1), area, garrote */
 const DIST = `
 Arco de caza|2ta|1d6|20|3|30|0|proyectil||flecha|high-shot

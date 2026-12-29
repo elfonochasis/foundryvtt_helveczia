@@ -54,7 +54,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     const e = this.e, c = C.CLASES[e.clase], p = C.PUEBLOS[e.pueblo], cars = this.cars, m = Object.fromEntries(CAR.map(k => [k, R.mod(cars[k])])), cupo = this.cupo, n = { guerrero: 0, vagabundo: 0, clerigo: 0, estudiante: 0, [e.clase]: e.nivel }, sb = R.salvacionesBase(n, e.especialidad);
     return {
       e, c, p, series: e.series.map((l, i) => ({ i, puesta: i === e.elegida, valores: l.map((v, j) => ({ k: C.ABREV[CAR[j]], v, m: R.signo(R.mod(v)) })) })), tercero: e.series.length < 3,
-      clases: Object.entries(C.CLASES).map(([k, x]) => ({ k, label: x.label, img: C.icono(`clase-${k}`), puesta: k === e.clase, pista: { guerrero: "Fuerza y Constitución", vagabundo: "Destreza", clerigo: "Sabiduría", estudiante: "Inteligencia" }[k] })), pueblos: Object.entries(C.PUEBLOS).map(([k, x]) => ({ k, label: x.label, img: C.icono(`pueblo-${k}`), puesta: k === e.pueblo })),
+      clases: Object.entries(C.CLASES).map(([k, x]) => ({ k, label: x.label, img: `${C.RUTA}/assets/lamina-${k}.webp`, puesta: k === e.clase, pista: { guerrero: "Fuerza y Constitución", vagabundo: "Destreza", clerigo: "Sabiduría", estudiante: "Inteligencia" }[k] })), pueblos: Object.entries(C.PUEBLOS).map(([k, x]) => ({ k, label: x.label, img: C.icono(`pueblo-${k}`), puesta: k === e.pueblo })),
       guerrero: e.clase === "guerrero", vagabundo: e.clase === "vagabundo", estudiante: e.clase === "estudiante", clerigo: e.clase === "clerigo", armado: ["guerrero", "vagabundo"].includes(e.clase),
       especialidades: Object.fromEntries(Object.entries(C.ESPECIALIDADES).map(([k, x]) => [k, x.label])), espTexto: C.ESPECIALIDADES[e.especialidad].texto, maestro: e.especialidad === "maestro", grupos: C.GRUPOS,
       aptitudes: Object.entries(C.APTITUDES_VAGABUNDO).map(([k, x]) => ({ k, label: x.label, texto: x.texto, puesta: e.aptitudes.includes(k) })), fes: C.FES, calvinista: e.fe === "calvinista", predestinos: { alta: "Hacia la alta Virtud", baja: "Hacia la baja Virtud" }, niveles: { 2: "Nivel 2, lo habitual", 1: "Nivel 1" },
@@ -112,14 +112,14 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   }
   static async #terminar() {
     const e = this.e, actor = this.actor;
-    if (e.clase === "vagabundo" && e.aptitudes.length < 2) return ui.notifications.warn("Un vagabundo elige dos especializaciones.");
-    if (e.habs.filter(h => ["Artesanía", "Ciencia"].includes(h)).length > this.cupo.base) return ui.notifications.warn("Las habilidades de vagabundo no pueden gastarse en Ciencia ni Artesanía.");
+    if (e.clase === "vagabundo" && e.aptitudes.length < 2) return void ui.notifications.warn("Un vagabundo elige dos especializaciones.");
+    if (e.habs.filter(h => ["Artesanía", "Ciencia"].includes(h)).length > this.cupo.base) return void ui.notifications.warn("Las habilidades de vagabundo no pueden gastarse en Ciencia ni Artesanía.");
     const pack = game.packs.get(`${C.ID}.conjuros`), conjuros = ["clerigo", "estudiante"].includes(e.clase) && pack ? (await pack.getDocuments()).map(d => d.toObject()) : [];
     const r = await this.montar(conjuros), viejos = actor.items.map(i => i.id);
     if (viejos.length) await actor.deleteEmbeddedDocuments("Item", viejos);
     await actor.createEmbeddedDocuments("Item", r.items);
-    const img = C.icono(`clase-${e.clase}`), deIcono = actor.img.startsWith(C.RUTA) || actor.img.includes("mystery-man");
-    await actor.update({ ...(e.nombre ? { name: e.nombre, "prototypeToken.name": e.nombre } : {}), ...(deIcono ? { img, "prototypeToken.texture.src": img } : {}), system: r.system });
+    const img = `${C.RUTA}/assets/lamina-${e.clase}.webp`, deIcono = actor.img.startsWith(C.RUTA) || actor.img.includes("mystery-man");
+    await actor.update({ ...(e.nombre ? { name: e.nombre, "prototypeToken.name": e.nombre } : {}), ...(deIcono ? { img, "prototypeToken.texture.src": `${C.RUTA}/assets/ficha-${e.clase}.webp` } : {}), system: r.system });
     const lineas = [e.cuna, r.system.deuda ? `Debe ${r.system.deuda} tá en un plazo corto.` : "", e.clase === "vagabundo" || e.clase === "guerrero" ? "" : "Los conjuros iniciales han salido al azar."].filter(Boolean);
     await aviso(actor, `${actor.name} se echa a los caminos`, `${C.CLASES[e.clase].label} ${C.PUEBLOS[e.pueblo].label.toLowerCase()} de nivel ${e.nivel}.`, { pag: 37, lineas });
     return this.close();

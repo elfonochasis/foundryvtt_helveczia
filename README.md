@@ -22,11 +22,12 @@ Cada commit en `main` publica una versión nueva y Foundry avisa de la actualiza
 
 ## La hoja
 
-Un pliego impreso con desplazamiento vertical y, a su lado, el naipe del personaje con los PG, la CA y las salvaciones siempre a la vista. La Virtud es un camino entre el Diablo y la iglesia: la compañía cabalga hacia un lado u otro con cada pecado y cada buena obra. Las decisiones están en [`DESIGN.md`](DESIGN.md).
+Una página del manual, en tinta negra sobre blanco y con su orla de xilografía, dentro de una ventana azul noche como la cubierta. Las casillas siguen la hoja oficial: total = [ base ] + [ bonificador ]. La lámina de la clase, los PG y la CA quedan siempre a la vista. En la regla de la Virtud, del 1 al 21, la compañía cabalga entre el Diablo y la iglesia con cada pecado y cada buena obra. Las decisiones están en [`DESIGN.md`](DESIGN.md).
 
 - **Clic** en una característica, salvación, habilidad, arma o conjuro para tirar. **Mayús+clic** tira sin diálogo.
 - **PG, monedas y PX:** escribe `-5` para restar, `+5` para sumar o un número para fijarlos.
 - Al pasar el ratón por la CA, una salvación o una habilidad se ve **de dónde sale cada punto**.
+- **Comprar:** desde un objeto del compendio, paga su precio y lo guarda. Los servicios y edificios solo se pagan.
 - **Arrastra** armas, habilidades, conjuros y objetos a la barra de macros.
 
 ![Creación](docs/capturas/creacion.jpg)
@@ -38,24 +39,26 @@ El **asistente de creación** tira características, Virtud, PG, dinero, oficios
 ![Tarjetas de chat](docs/capturas/chat.jpg)
 
 - **Pruebas:** dificultades, enfrentadas por 5 con botón para responder, habilidades sin entrenar, suerte del viajero antes o después de tirar y los rasgos de cada pueblo.
-- **Combate:** críticos con confirmación y muerte instantánea, armas de fuego que explotan, fallan, gastan munición y piden recarga, ataque furtivo, segundo ataque, especializaciones de guerrero, pruebas de combate y estados de situación. El daño a monstruos y PNJ se aplica solo y se puede deshacer.
-- **Magia:** espacios de memoria, conjuros extra, componentes, riesgo de fallar con Tentación, sanación y exorcismo de los clérigos, y límites por Virtud.
+- **Combate:** críticos con confirmación y muerte instantánea, armas de fuego que explotan, fallan, gastan munición y piden recarga, ataque furtivo, segundo ataque, especializaciones de guerrero, pruebas de combate y estados de situación. El daño a monstruos y PNJ se aplica solo y se puede deshacer. El daño no letal se lleva aparte y se cura con unas horas de descanso.
+- **Venenos:** el ataque de una criatura venenosa añade el botón de la salvación, y después el del efecto secundario.
+- **Efectos por rondas:** los que tienen duración bajan solos y se quitan al acabar.
+- **Magia:** espacios de memoria, conjuros extra, componentes, riesgo de fallar con Tentación, sanación y exorcismo de los clérigos, y límites por Virtud. Recuerda la última preparación, y el director anota el pecado de usar conjuros de estudiante con un botón.
 - **Virtud:** obras, pecados y sacramentos de católicos, calvinistas y judíos.
 - **La Biblia del Diablo:** las 32 cartas de la baraja, que solo ve el director; ayudas, trampas y la deuda en la encrucijada. Y la Santa Biblia, con sus usos por aventura.
-- **Descanso y nivel:** recuperación diaria, subida de nivel y multiclase.
+- **Descanso y nivel:** recuperación diaria, subida de nivel y multiclase, con botones en el chat para elegir lo que toca en cada nivel.
 
 ![Diálogos](docs/capturas/dialogos.jpg)
 
 ## Almanaque del director
 
-En los controles de token: estado de la compañía, peticiones de tirada, reparto de experiencia, encuentros por terreno, clima, noches al raso, hexágonos, persecuciones, caídas, tesoros, venenos y nombres de tres naciones.
+En los controles de token: estado de la compañía, peticiones de tirada, descanso de todos a la vez, reparto de experiencia, encuentros por terreno, clima, noches al raso, hexágonos, persecuciones, caídas, tesoros, trampas, venenos y nombres de tres naciones.
 
 ![Conjuros](docs/capturas/hoja-clerigo.jpg)
 ![Bestiario y objetos](docs/capturas/bestiario.jpg)
 
 ## Compendios
 
-120 conjuros; habilidades, artesanías, ciencias y especializaciones; 199 armas, armaduras y objetos; 59 remedios, objetos mágicos y curiosidades; 100 monstruos y 43 personajes no jugadores; efectos y dolencias; tablas de encuentros, clima y tesoro; y una pantalla del director. Cada entrada indica su página. Los efectos están resumidos: el texto completo está en el manual.
+120 conjuros; habilidades, artesanías, ciencias y especializaciones; 201 armas, armaduras y objetos; 59 remedios, objetos mágicos y curiosidades; 100 monstruos y 43 personajes no jugadores; efectos y dolencias; tablas de encuentros, clima y tesoro; y una pantalla del director. Cada entrada indica su página. Los efectos están resumidos: el texto completo está en el manual.
 
 ## Textos, tablas y aventura de tu manual
 
@@ -79,7 +82,6 @@ El sistema no reparte la prosa del manual, sus tablas literarias, sus ilustracio
 - **Variantes sin estadísticas completas** (san bernardo, komondor, polilla lunar, topo de hierro, pato mecánico...): los valores que faltan salen de la regla de la página 147.
 - **Monstruos sin perfil** (curiosum, fantasma, bruja, garaboncio, paria y algunas plantas) no tienen CA ni ataques: el manual los deja en manos del director.
 - **Maestro de armas:** el manual pone tres ejemplos de tipos de arma; el reparto de las demás es del sistema.
-- **El palo de cada clase** en el naipe es solo adorno.
 
 ## Soporte y otros sistemas
 

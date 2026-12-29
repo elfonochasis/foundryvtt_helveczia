@@ -2,7 +2,7 @@ import * as C from "./module/config.mjs";
 import { ITEMS, PersonajeData, PnjData } from "./module/datos.mjs";
 import { HZActor, HZItem } from "./module/actor.mjs";
 import { HZCombat, HZCombatant, alCambiarCombate } from "./module/combate.mjs";
-import { alCrearMensaje, atacar, prepararMensaje, tirar } from "./module/tirada.mjs";
+import { alCrearMensaje, alRecibir, atacar, prepararMensaje, tirar } from "./module/tirada.mjs";
 import { lanzar } from "./module/magia.mjs";
 import { descansar } from "./module/descanso.mjs";
 import { HojaObjeto, HojaPersonaje, HojaPnj } from "./module/hojas.mjs";
@@ -51,7 +51,7 @@ Hooks.once("init", () => {
   return foundry.applications.handlebars.loadTemplates(["parte-estados", "chat-botones"].map(t => `${RUTA}/templates/${t}.hbs`));
 });
 
-Hooks.once("ready", cargarTextos);
+Hooks.once("ready", () => { game.socket.on(`system.${ID}`, alRecibir); return cargarTextos(); });
 Hooks.on("renderChatMessageHTML", prepararMensaje);
 Hooks.on("createChatMessage", alCrearMensaje);
 Hooks.on("updateCombat", alCambiarCombate);
@@ -62,15 +62,15 @@ Hooks.on("getSceneControlButtons", controles => {
   const tokens = controles.tokens;
   if (!tokens?.tools) return;
   tokens.tools.helvecziaAlmanaque = { name: "helvecziaAlmanaque", title: "Almanaque del director", icon: "fa-solid fa-book-atlas", order: 90, button: true, visible: game.user.isGM, onChange: () => abrirAlmanaque() };
-  tokens.tools.helvecziaDescanso = { name: "helvecziaDescanso", title: "Descansar", icon: "fa-solid fa-bed", order: 91, button: true, visible: true, onChange: () => { const pj = miPersonaje(); return pj ? descansar(pj) : ui.notifications.warn("Selecciona la ficha de tu personaje."); } };
+  tokens.tools.helvecziaDescanso = { name: "helvecziaDescanso", title: "Descansar", icon: "fa-solid fa-bed", order: 91, button: true, visible: true, onChange: () => { const pj = miPersonaje(); return pj ? descansar(pj) : void ui.notifications.warn("Selecciona la ficha de tu personaje."); } };
 });
 
 /** Usa un objeto desde la barra de macros. */
 function macro(tipo, nombre) {
   const actor = miPersonaje();
-  if (!actor) return ui.notifications.warn("Selecciona la ficha de tu personaje.");
+  if (!actor) return void ui.notifications.warn("Selecciona la ficha de tu personaje.");
   const item = actor.items.find(i => i.type === tipo && i.name === nombre);
-  if (!item) return ui.notifications.warn(`${actor.name} no tiene «${nombre}».`);
+  if (!item) return void ui.notifications.warn(`${actor.name} no tiene «${nombre}».`);
   if (tipo === "arma") return atacar(actor, item);
   if (tipo === "habilidad") return tirar(actor, "habilidad", nombre);
   if (tipo === "conjuro") return lanzar(actor, item);

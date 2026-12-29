@@ -3,7 +3,7 @@
   {{#if condiciones.length}}<ul class="hz-condiciones">{{#each condiciones}}<li data-tooltip="{{nota}}"><img src="{{img}}" alt=""> {{label}}{{#if ../editable}}<button type="button" class="hz-icono" data-action="quitarEstado" data-estado="{{k}}" aria-label="Quitar {{label}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>{{/each}}</ul>{{/if}}
   {{#if estados.length}}<ul class="hz-lista">{{#each estados}}<li data-item-id="{{id}}" class="{{#unless s.activo}}apagado{{/unless}}">
     <span class="hz-img"><img src="{{img}}" alt=""></span>
-    <button type="button" class="hz-nombre-item" data-action="abrir"><strong>{{nombre}}</strong><small>{{#if mods}}{{mods}}. {{/if}}{{s.texto}}{{#if s.duracion}} {{s.duracion}}.{{/if}}</small></button>
+    <button type="button" class="hz-nombre-item" data-action="abrir"><strong>{{nombre}}</strong><small>{{#if mods}}{{mods}}. {{/if}}{{s.texto}}{{#if s.rondas}} Quedan {{s.rondas}} rondas.{{else}}{{#if s.duracion}} {{s.duracion}}.{{/if}}{{/if}}</small></button>
     <span class="hz-fila"><button type="button" class="hz-icono" data-action="activar" aria-label="{{#if s.activo}}Suspender{{else}}Activar{{/if}} {{nombre}}" data-tooltip="{{#if s.activo}}Suspender{{else}}Activar{{/if}}"><i class="fa-solid {{#if s.activo}}fa-toggle-on{{else}}fa-toggle-off{{/if}}"></i></button><button type="button" class="hz-icono" data-action="borrar" aria-label="Terminar {{nombre}}" data-tooltip="Terminar"><i class="fa-solid fa-xmark"></i></button></span>
   </li>{{/each}}</ul>{{/if}}
 </section>

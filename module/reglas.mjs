@@ -42,6 +42,11 @@ export function cambiaVirtud(actual, { puntos, confesion = false, exhaustiva = f
   return { virtud: v, cambio: v - actual, nota };
 }
 
+/** «Veneno (Normal, 1d6 PG / 2d6 PG)» → {cd, ahora, luego} (147). null si el texto no trae uno. */
+export function venenoDe(texto = "") {
+  const m = texto.match(/[Vv]eneno\S*\s*\((Normal|Difícil|Heroica|Bravura), ([^/)]+) \/ ([^)]+)\)/);
+  return m ? { cd: { "Difícil": 18, Heroica: 24 }[m[1]] ?? 12, ahora: m[2].trim(), luego: m[3].trim() } : null;
+}
 /** Resultado de una prueba (9, 26). */
 export function prueba(dado, total, cd) {
   const grado = total >= 24 ? "Heroica" : total >= 18 ? "Difícil" : total >= 12 ? "Normal" : "";

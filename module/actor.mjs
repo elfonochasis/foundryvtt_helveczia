@@ -36,7 +36,9 @@ export class HZActor extends Actor {
     const pg = this.system.pg, antes = pg.value;
     let v = Math.min(pg.max, antes + delta);
     if (noLetal && delta < 0) v = Math.min(antes, Math.max(0, v));
-    await this.update({ "system.pg.value": v });
+    // El daño no letal se cura del todo con unas horas de descanso (46): se apunta aparte.
+    const leve = Math.max(0, Math.min(pg.max - v, noLetal && delta < 0 ? pg.noLetal + antes - v : delta > 0 ? pg.noLetal - (v - antes) : pg.noLetal));
+    await this.update({ "system.pg.value": v, "system.pg.noLetal": leve });
     const muerto = !noLetal && (this.esPJ ? v <= -5 : v <= 0), fuera = v <= 0 && !muerto;
     if (muerto !== this.statuses.has("dead")) await this.toggleStatusEffect("dead", { active: muerto, overlay: true });
     if (fuera !== this.statuses.has("inconsciente")) await this.toggleStatusEffect("inconsciente", { active: fuera });
