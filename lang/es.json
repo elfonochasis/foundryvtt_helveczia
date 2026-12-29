@@ -1,0 +1,17 @@
+{
+  "TYPES": {
+    "Actor": {
+      "personaje": "Personaje",
+      "pnj": "Monstruo o PNJ"
+    },
+    "Item": {
+      "habilidad": "Habilidad",
+      "aptitud": "Aptitud",
+      "conjuro": "Conjuro",
+      "arma": "Arma",
+      "armadura": "Armadura",
+      "equipo": "Equipo",
+      "estado": "Estado"
+    }
+  }
+}

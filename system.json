@@ -1,0 +1,217 @@
+{
+  "id": "helveczia",
+  "title": "Helvéczia",
+  "type": "system",
+  "description": "Sistema para Helvéczia, el juego de rol de fantasía picaresca de Gabor Lux. Creación guiada, Virtud y pecado, la Biblia del Diablo con su baraja, conjuros de clérigo y estudiante, combate con críticos y armas de fuego, almanaque del director, bestiario y equipo del manual.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "elfonochasis",
+      "url": "https://github.com/elfonochasis"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "helveczia.mjs"
+  ],
+  "styles": [
+    "styles/helveczia.css"
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English (interfaz en español)",
+      "path": "lang/es.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "personaje": {
+        "htmlFields": [
+          "notas"
+        ]
+      },
+      "pnj": {
+        "htmlFields": [
+          "notas"
+        ]
+      }
+    },
+    "Item": {
+      "habilidad": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "aptitud": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "conjuro": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "arma": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "armadura": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "equipo": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "estado": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "conjuros",
+      "label": "Conjuros",
+      "path": "packs/conjuros",
+      "type": "Item",
+      "system": "helveczia",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "habilidades",
+      "label": "Habilidades y aptitudes",
+      "path": "packs/habilidades",
+      "type": "Item",
+      "system": "helveczia",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "equipo",
+      "label": "Armas, armaduras y equipo",
+      "path": "packs/equipo",
+      "type": "Item",
+      "system": "helveczia",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "botiquin",
+      "label": "Botiquín, miscelánea y objetos mágicos",
+      "path": "packs/botiquin",
+      "type": "Item",
+      "system": "helveczia",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "estados",
+      "label": "Efectos y dolencias",
+      "path": "packs/estados",
+      "type": "Item",
+      "system": "helveczia",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "bestiario",
+      "label": "Bestiario",
+      "path": "packs/bestiario",
+      "type": "Actor",
+      "system": "helveczia",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "pnj",
+      "label": "Personajes no jugadores",
+      "path": "packs/pnj",
+      "type": "Actor",
+      "system": "helveczia",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "tablas",
+      "label": "Tablas",
+      "path": "packs/tablas",
+      "type": "RollTable",
+      "system": "helveczia",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "reglas",
+      "label": "Pantalla del director",
+      "path": "packs/reglas",
+      "type": "JournalEntry",
+      "system": "helveczia",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Helvéczia",
+      "sorting": "m",
+      "color": "#17395c",
+      "packs": [
+        "conjuros",
+        "habilidades",
+        "equipo",
+        "botiquin",
+        "estados",
+        "bestiario",
+        "pnj",
+        "tablas",
+        "reglas"
+      ]
+    }
+  ],
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "pg",
+  "url": "https://github.com/elfonochasis/foundryvtt_helveczia",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_helveczia/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_helveczia/releases/latest/download/helveczia.zip",
+  "license": "LICENSE.txt",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_helveczia/issues",
+  "readme": "https://github.com/elfonochasis/foundryvtt_helveczia#readme"
+}

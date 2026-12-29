@@ -1,0 +1,6 @@
+<p class="hz-formula"><strong>1d20 {{base}}</strong> {{#if desglose}}{{desglose}}{{else}}Sin modificadores{{/if}}</p>
+{{#if cds}}<label class="hz-campo"><span>Dificultad</span><select name="cd">{{selectOptions cds selected=cd}}</select></label>{{/if}}
+<label class="hz-campo"><span>Otros modificadores</span><input type="number" name="mod" value="0"></label>
+{{#if extras.length}}<div class="hz-marcas">{{#each extras}}<label class="hz-check"><input type="checkbox" name="extra" value="{{i}}" {{checked puesta}}> {{label}}: {{v}}</label>{{/each}}</div>{{/if}}
+{{#if dobles}}<label class="hz-campo"><span>Se tira</span><select name="doble">{{selectOptions dobles selected=""}}</select></label>{{/if}}
+<label class="hz-campo"><span>Quién la ve</span><select name="modo">{{selectOptions modos selected=modo}}</select></label>

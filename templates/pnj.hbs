@@ -1,0 +1,45 @@
+<div class="hz-pagina hz-una">
+  <div class="hz-pliego {{#if muerto}}muerto{{/if}}">
+    <header class="hz-cabecera hz-con-retrato">
+      <button type="button" class="hz-retrato" data-action="elegirImagen" aria-label="Cambiar la imagen"><img src="{{actor.img}}" alt=""></button>
+      <div><input class="hz-titulo" type="text" name="name" value="{{actor.name}}" aria-label="Nombre" {{#unless editable}}disabled{{/unless}}>
+      <p>Nivel {{s.nivelTexto}}. {{s.px}} PX{{#if s.pagina}}. Manual, pág. {{s.pagina}}{{/if}}</p></div>
+      {{#if editable}}<button type="button" class="hz-boton" data-action="editar" aria-pressed="{{#if edicion}}true{{else}}false{{/if}}"><i class="fa-solid {{#if edicion}}fa-check{{else}}fa-pen{{/if}}" aria-hidden="true"></i> {{#if edicion}}Listo{{else}}Editar{{/if}}</button>{{/if}}
+    </header>
+    <div class="hz-resumen">
+      <div class="hz-pg" style="--pct:{{pct}}%"><span class="hz-cifra"><input type="text" inputmode="numeric" value="{{s.pg.value}}" data-relativo="system.pg.value" aria-label="Puntos de golpe actuales" data-tooltip="Escribe -5 para restar o +5 para sumar" {{#unless editable}}disabled{{/unless}}><span>de {{s.pg.max}} PG</span></span><i class="hz-barra" aria-hidden="true"></i></div>
+      <dl class="hz-defensa"><div class="hz-ca"><dt>CA</dt><dd>{{ca}}</dd></div><div data-tooltip="{{s.virtudFormula}}"><dt>Virtud</dt><dd>{{s.virtud}}</dd></div></dl>
+      {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="tirarPG">Tirar PG y Virtud</button><button type="button" class="hz-enlace" data-action="reponer">Curar del todo</button></span>{{/if}}
+    </div>
+    <ul class="hz-tiradas hz-en-fila">
+      <li><button type="button" data-action="iniciativa"><span>Iniciativa</span><strong>{{iniciativa}}</strong></button></li>
+      {{#each salvaciones}}<li><button type="button" data-action="salvacion" data-k="{{k}}"><span>{{label}}</span><strong>{{total}}</strong></button></li>{{/each}}
+    </ul>
+    {{> "systems/helveczia/templates/parte-estados.hbs"}}
+    <section class="hz-bloque">
+      <h2>Ataques {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="maniobra">Prueba de combate</button>{{#if edicion}}<button type="button" class="hz-icono" data-action="fila" data-que="ataques" aria-label="Añadir ataque"><i class="fa-solid fa-plus"></i></button>{{/if}}</span>{{/if}}</h2>
+      {{#if edicion}}<ul class="hz-edita">{{#each ataques}}<li>
+        <input type="text" name="system.ataques.{{i}}.nombre" value="{{nombre}}" aria-label="Nombre"><label>Bono <input type="number" name="system.ataques.{{i}}.bono" value="{{bono}}"></label><label>Daño <input type="text" name="system.ataques.{{i}}.dano" value="{{dano}}"></label><label>Veces <input type="number" min="1" name="system.ataques.{{i}}.veces" value="{{veces}}"></label><label>Crítico <input type="number" min="2" max="20" name="system.ataques.{{i}}.critico" value="{{critico}}"></label><label>Mult. <input type="number" min="1" name="system.ataques.{{i}}.mult" value="{{mult}}"></label><label class="hz-largo">Nota <input type="text" name="system.ataques.{{i}}.nota" value="{{nota}}"></label>
+        <button type="button" class="hz-icono" data-action="quitarFila" data-que="ataques" data-i="{{i}}" aria-label="Quitar {{nombre}}"><i class="fa-solid fa-trash"></i></button></li>{{/each}}</ul>
+      {{else}}<ul class="hz-lista hz-armas">{{#each ataques}}<li><button type="button" class="hz-nombre-item" data-action="ataque" data-i="{{i}}"><strong>{{nombre}}</strong>{{#if detalle}}<small>{{detalle}}</small>{{/if}}</button><button type="button" class="hz-ataque" data-action="ataque" data-i="{{i}}" data-tooltip="Atacar. Con mayúsculas, sin preguntar"><strong>{{b}}</strong><span>{{#if dano}}{{dano}}{{else}}sin daño{{/if}}{{#if crit}}<small>{{crit}}</small>{{/if}}</span></button></li>{{else}}<li class="hz-vacio">No ataca.</li>{{/each}}</ul>{{/if}}
+    </section>
+    <section class="hz-bloque">
+      <h2>Habilidades {{#if edicion}}<button type="button" class="hz-icono" data-action="fila" data-que="habilidades" aria-label="Añadir habilidad"><i class="fa-solid fa-plus"></i></button>{{/if}}</h2>
+      {{#if edicion}}<ul class="hz-edita">{{#each habilidades}}<li><input type="text" name="system.habilidades.{{i}}.nombre" value="{{nombre}}" aria-label="Habilidad"><label>Valor <input type="number" name="system.habilidades.{{i}}.valor" value="{{valor}}"></label><button type="button" class="hz-icono" data-action="quitarFila" data-que="habilidades" data-i="{{i}}" aria-label="Quitar {{nombre}}"><i class="fa-solid fa-trash"></i></button></li>{{/each}}</ul>
+      {{else}}<ul class="hz-habilidades hz-sueltas">{{#each habilidades}}<li><button type="button" data-action="habilidad" data-k="{{nombre}}"><span>{{nombre}}</span><strong>{{v}}</strong></button></li>{{/each}}<li><button type="button" data-action="caracteristica" data-tooltip="Suma el bonificador de nivel"><span>Prueba de característica</span></button></li></ul>{{/if}}
+    </section>
+    {{#if edicion}}<section class="hz-bloque hz-campos"><h2>Datos</h2>
+      <label class="hz-campo"><span>Nivel</span><input type="number" min="0" name="system.nivel.base" value="{{fuente.nivel.base}}"></label><label class="hz-campo"><span>Bonificador de nivel</span><input type="number" name="system.nivel.bono" value="{{fuente.nivel.bono}}"></label><label class="hz-campo"><span>Asteriscos</span><input type="number" min="0" max="3" name="system.nivel.asteriscos" value="{{fuente.nivel.asteriscos}}"></label>
+      <label class="hz-campo"><span>CA</span><input type="number" name="system.ca" value="{{fuente.ca}}"></label><label class="hz-campo"><span>PG máximos</span><input type="number" min="1" name="system.pg.max" value="{{fuente.pg.max}}"></label><label class="hz-campo"><span>Virtud</span><input type="number" min="1" max="21" name="system.virtud" value="{{fuente.virtud}}"></label><label class="hz-campo"><span>Tirada de Virtud</span><input type="text" name="system.virtudFormula" value="{{fuente.virtudFormula}}"></label>
+      {{#each salvaciones}}<label class="hz-campo"><span>{{label}}</span><input type="number" name="system.salvaciones.{{k}}" value="{{v}}"></label>{{/each}}
+      <label class="hz-campo"><span>Número</span><input type="text" name="system.numero" value="{{fuente.numero}}"></label><label class="hz-campo"><span>La ficha es</span><select name="system.unidad.hombres" data-dtype="Number">{{selectOptions tamanos selected=fuente.unidad.hombres}}</select></label><label class="hz-campo"><span>Moral, de -2 a 2</span><input type="number" min="-2" max="2" name="system.unidad.moral" value="{{fuente.unidad.moral}}"></label>
+      <label class="hz-campo hz-ancho"><span>Tesoro</span><input type="text" name="system.tesoro" value="{{fuente.tesoro}}"></label><label class="hz-campo hz-ancho"><span>Especial</span><textarea name="system.especial" rows="4">{{fuente.especial}}</textarea></label>
+    </section>{{else}}<section class="hz-bloque hz-prosa">
+      {{#if s.especial}}<h2>Especial</h2><p>{{s.especial}}</p>{{/if}}
+      <p class="hz-secundario">Número: {{s.numero}}.{{#if s.tesoro}} Tesoro: {{s.tesoro}}.{{/if}}{{#if (gt s.unidad.hombres 1)}} Unidad de {{s.unidad.hombres}}, moral {{s.unidad.moral}}.{{/if}}</p>
+      {{#if manual}}<details open><summary>Del manual</summary><p>{{manual}}</p></details>{{/if}}
+    </section>{{/if}}
+    {{#if conjuros.length}}<section class="hz-bloque"><h2>Conjuros</h2><ul class="hz-lista">{{#each conjuros}}<li data-item-id="{{id}}"><button type="button" class="hz-img" data-action="lanzar" aria-label="Lanzar {{nombre}}"><img src="{{img}}" alt=""></button><button type="button" class="hz-nombre-item" data-action="abrir"><strong>{{nombre}}</strong><small>Nivel {{s.nivel}}</small></button><span class="hz-fila"><button type="button" class="hz-enlace" data-action="lanzar">Lanzar</button><button type="button" class="hz-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button></span></li>{{/each}}</ul></section>{{/if}}
+    <section class="hz-bloque"><h2>Notas</h2>{{#if editable}}<prose-mirror name="system.notas" value="{{fuente.notas}}" data-document-uuid="{{actor.uuid}}" toggled>{{{notasHTML}}}</prose-mirror>{{else}}{{{notasHTML}}}{{/if}}</section>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="hz-pagina hz-una"><div class="hz-pliego">
+  <div class="hz-bohemios" aria-hidden="true"></div>
+  <header class="hz-cabecera hz-crea-nombre"><input class="hz-titulo" type="text" name="nombre" value="{{e.nombre}}" placeholder="Nombre" aria-label="Nombre">
+    <span class="hz-fila">{{#if puedeBautizar}}<label class="hz-check"><input type="checkbox" name="mujer" {{checked e.mujer}}> Mujer</label><button type="button" class="hz-enlace" data-action="bautizar">Nombre al azar</button>{{/if}}<button type="button" class="hz-enlace" data-action="todo">Tirar todo de nuevo</button></span></header>
+
+  <section class="hz-bloque"><h2>Características</h2><p class="hz-secundario">4d6 sin el menor, en orden. Quédate con una de las series.</p>
+    <div class="hz-series">{{#each series}}<button type="button" data-action="conjunto" data-i="{{i}}" aria-pressed="{{#if puesta}}true{{else}}false{{/if}}">{{#each valores}}<span><small>{{k}}</small><strong>{{v}}</strong><small>{{m}}</small></span>{{/each}}</button>{{/each}}</div>
+    {{#if tercero}}<button type="button" class="hz-enlace" data-action="tercero">Tirar una tercera serie, si el director lo permite</button>{{/if}}</section>
+
+  <section class="hz-bloque"><h2>Clase</h2>
+    <div class="hz-elige">{{#each clases}}<button type="button" data-action="clase" data-k="{{k}}" aria-pressed="{{#if puesta}}true{{else}}false{{/if}}"><img src="{{img}}" alt=""><strong>{{label}}</strong><small>{{pista}}</small></button>{{/each}}</div>
+    <p class="hz-secundario">1d{{c.dg}} de PG por nivel. Armadura: {{c.armadura}}. Armas: {{c.armas}}.</p>
+    <div class="hz-campos"><label class="hz-campo"><span>Nivel</span><select name="nivel">{{selectOptions niveles selected=e.nivel}}</select></label>
+    {{#if guerrero}}<label class="hz-campo"><span>Especialización</span><select name="especialidad">{{selectOptions especialidades selected=e.especialidad}}</select></label>{{#if maestro}}<label class="hz-campo"><span>Tipo de arma</span><select name="maestria">{{selectOptions grupos selected=e.maestria}}</select></label>{{/if}}<p class="hz-ancho">{{espTexto}}</p>{{/if}}</div>
+    {{#if vagabundo}}<div class="hz-marcas">{{#each aptitudes}}<label class="hz-check"><input type="checkbox" name="apt" value="{{k}}" {{checked puesta}}> <span><strong>{{label}}.</strong> {{texto}}</span></label>{{/each}}</div>{{/if}}
+    {{#if estudiante}}<p>Libro de conjuros: {{libro.base}} de nivel 1 y {{libro.libres}} niveles más a repartir ({{libro.unos}} de nivel 1).</p><div class="hz-campos"><label class="hz-campo"><span>De nivel 2</span><input type="number" min="0" name="n2" value="{{e.n2}}"></label><label class="hz-campo"><span>De nivel 3</span><input type="number" min="0" name="n3" value="{{e.n3}}"></label></div>{{/if}}</section>
+
+  <section class="hz-bloque"><h2>Pueblo y fe</h2>
+    <div class="hz-elige hz-pueblos">{{#each pueblos}}<button type="button" data-action="pueblo" data-k="{{k}}" aria-pressed="{{#if puesta}}true{{else}}false{{/if}}"><img src="{{img}}" alt=""><strong>{{label}}</strong></button>{{/each}}</div>
+    <ul class="hz-rasgos">{{#each p.rasgos}}<li>{{this}}</li>{{/each}}</ul>
+    <div class="hz-campos"><label class="hz-campo"><span>Fe</span><select name="fe">{{selectOptions fes selected=e.fe}}</select></label>{{#if calvinista}}<label class="hz-campo"><span>Predestinado</span><select name="predestinado">{{selectOptions predestinos selected=e.predestinado}}</select></label>{{/if}}</div></section>
+
+  <section class="hz-bloque"><h2>Habilidades <small>{{elegidas}} de {{cupo.total}}</small></h2>
+    <div class="hz-marcas hz-tres">{{#each habs}}<label class="hz-check" data-tooltip="{{texto}}"><input type="checkbox" name="hab" value="{{nombre}}" {{checked puesta}}> {{nombre}} <small>{{abrev}} {{valor}}</small></label>{{/each}}</div>
+    <div class="hz-campos">{{#if conArtesania}}<label class="hz-campo"><span>Artesanía</span><select name="focoArtesania">{{selectOptions artesanias selected=e.focoArtesania}}</select></label>{{/if}}{{#if conCiencia}}<label class="hz-campo"><span>Ciencia</span><select name="focoCiencia">{{selectOptions cienciasLista selected=e.focoCiencia}}</select></label>{{/if}}</div>
+    {{#each regalo}}<p class="hz-secundario">{{this}}.</p>{{/each}}</section>
+
+  <section class="hz-bloque"><h2>Fortuna</h2>
+    <dl class="hz-fortuna"><div><dt>Virtud</dt><dd>{{e.virtud}}</dd><button type="button" class="hz-enlace" data-action="repetir" data-que="virtud">Repetir</button></div><div><dt>PG</dt><dd>{{pg}}</dd><button type="button" class="hz-enlace" data-action="repetir" data-que="pg">Repetir</button></div><div><dt>Táleros</dt><dd>{{dinero}}</dd><button type="button" class="hz-enlace" data-action="repetir" data-que="dinero">Repetir</button></div>
+    <div><dt>Ataque</dt><dd>{{ataque.cc}} / {{ataque.dist}}</dd><small>cerca / lejos</small></div>{{#each salvaciones}}<div><dt>{{label}}</dt><dd>{{v}}</dd></div>{{/each}}</dl>
+    {{#if e.cuna}}<p>{{e.cuna}}</p>{{/if}}
+    <label class="hz-check"><input type="checkbox" name="deber" {{checked e.deber}}> Pedir {{e.prestamo}} tá prestados y deber el doble</label></section>
+
+  {{#if armado}}<section class="hz-bloque"><h2>Armas con las que empieza</h2><div class="hz-marcas hz-tres">{{#each armas}}<label class="hz-check"><input type="checkbox" name="arma" value="{{n}}" {{checked puesta}}> {{n}} <small>{{dano}}</small></label>{{/each}}</div></section>{{/if}}
+  <footer class="hz-pie"><button type="button" class="hz-boton hz-principal" data-action="terminar"><i class="fa-solid fa-feather" aria-hidden="true"></i> Crear personaje</button></footer>
+</div></div>
