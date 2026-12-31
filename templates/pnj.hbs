@@ -2,7 +2,7 @@
   <div class="hz-pliego {{#if muerto}}muerto{{/if}}">
     <header class="hz-cabecera hz-con-retrato">
       <button type="button" class="hz-lamina" data-action="elegirImagen" aria-label="Cambiar la imagen"><img src="{{actor.img}}" alt=""></button>
-      <div><input class="hz-titulo" type="text" name="name" value="{{actor.name}}" aria-label="Nombre" {{#unless editable}}disabled{{/unless}}>
+      <div><textarea class="hz-titulo" name="name" rows="1" aria-label="Nombre" {{#unless editable}}disabled{{/unless}}>{{actor.name}}</textarea>
       <p>Nivel {{s.nivelTexto}}. {{s.px}} PX{{#if s.pagina}}. Manual, pág. {{s.pagina}}{{/if}}</p></div>
       {{#if editable}}<button type="button" class="hz-boton" data-action="editar" aria-pressed="{{#if edicion}}true{{else}}false{{/if}}"><i class="fa-solid {{#if edicion}}fa-check{{else}}fa-pen{{/if}}" aria-hidden="true"></i> {{#if edicion}}Listo{{else}}Editar{{/if}}</button>{{/if}}
     </header>
@@ -37,7 +37,7 @@
     </section>{{else}}<section class="hz-bloque hz-prosa">
       {{#if s.especial}}<h2><span class="hz-t">Especial</span> </h2><p class="{{#if capitular}}hz-capitular{{/if}}">{{s.especial}}</p>{{#if veneno}}{{#if editable}}<button type="button" class="hz-boton" data-action="veneno"><i class="fa-solid fa-skull-crossbones" aria-hidden="true"></i> Pedir salvación contra su veneno</button>{{/if}}{{/if}}{{/if}}
       <p class="hz-secundario">Número: {{s.numero}}.{{#if s.tesoro}} Tesoro: {{s.tesoro}}.{{/if}}{{#if (gt s.unidad.hombres 1)}} Unidad de {{s.unidad.hombres}}, moral {{s.unidad.moral}}.{{/if}}</p>
-      {{#if manual}}<details open><summary>Del manual</summary><p>{{manual}}</p></details>{{/if}}
+      {{#if manual}}<details data-sync="d4" open><summary>Del manual</summary><p>{{manual}}</p></details>{{/if}}
     </section>{{/if}}
     {{#if conjuros.length}}<section class="hz-bloque"><h2><span class="hz-t">Conjuros</span> </h2><ul class="hz-lista">{{#each conjuros}}<li data-item-id="{{id}}"><button type="button" class="hz-img" data-action="lanzar" aria-label="Lanzar {{nombre}}"><img src="{{img}}" alt=""></button><button type="button" class="hz-nombre-item" data-action="abrir"><strong>{{nombre}}</strong><small>Nivel {{s.nivel}}</small></button><span class="hz-fila"><button type="button" class="hz-enlace" data-action="lanzar">Lanzar</button><button type="button" class="hz-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button></span></li>{{/each}}</ul></section>{{/if}}
     <section class="hz-bloque"><h2><span class="hz-t">Notas</span> </h2>{{#if editable}}<prose-mirror name="system.notas" value="{{fuente.notas}}" data-document-uuid="{{actor.uuid}}" toggled>{{{notasHTML}}}</prose-mirror>{{else}}{{{notasHTML}}}{{/if}}</section>

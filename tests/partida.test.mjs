@@ -164,6 +164,7 @@ test("al subir de nivel, el chat ofrece elegir lo que toca", async () => {
 test("los efectos por rondas se agotan solos y no al retroceder", async () => {
   con(director); const a = pj("clerigo", 1), e = B.itemEstado("peonza"); e.system.rondas = 2; await a.createEmbeddedDocuments("Item", [e]);
   const c = { combatants: [{ actor: a }], previous: { round: 1 } };
+  await B.alCambiarCombate({ ...c, previous: { round: 0 } }, { round: 1 }); assert.equal(a.items.contents[0].system.rondas, 2);
   await B.alCambiarCombate(c, { round: 2 }); assert.equal(a.items.contents[0].system.rondas, 1);
   await B.alCambiarCombate({ ...c, previous: { round: 3 } }, { round: 2 }); assert.equal(a.items.contents[0].system.rondas, 1);
   await B.alCambiarCombate({ ...c, previous: { round: 2 } }, { round: 3 }); assert.equal(a.items.size, 0);
@@ -192,4 +193,19 @@ test("trampas: todas se activan", async () => {
 test("un botón de un solo uso sigue vivo si no llegó a hacer nada", async () => {
   con(director); director.character = null; const m = await B.aviso(null, "Prueba", "", { botones: [{ accion: "dano", texto: "Aplicar", una: true, n: 1 }] });
   await pulsar(B, m, "dano"); assert.match(sim.avisos.at(-1), /Marca o selecciona/); assert.equal(m.getFlag("helveczia", "usados"), undefined);
+});
+
+test("curar o bendecir a un compañero ajeno le llega a él, no a quien pulsa", async () => {
+  const yo = pj("clerigo", 2), otro = pj("guerrero", 2, [], { pg: { value: 3, dados: 20 } }); yo.dueno = jugador; otro.dueno = null; con(jugador); jugador.character = yo; apunta(otro);
+  const m = await B.aviso(yo, "Medicina", "", { botones: [{ accion: "curar", texto: "Curar", una: true, formula: "4", motivo: "Medicina" }, { accion: "estado", texto: "Efecto", clave: "bendicion", nivel: 2 }] });
+  await pulsar(B, m, "curar"); assert.match(texto(ultimo()), /Recibir la curación/); const cura = ultimo(); await pulsar(B, m, "estado"); assert.equal(yo.items.size, 0); const efecto = ultimo();
+  con(director); jugador.character = null; await pulsar(B, cura, "curar"); assert.equal(otro.system.pg.value, 7); await pulsar(B, efecto, "estado"); assert.equal(otro.items.contents[0].type, "estado");
+});
+test("las cartas del Diablo solo se las dice el director a sí mismo", async () => {
+  const a = pj("vagabundo", 1, [de("Baraja de cartas")]); a.dueno = jugador; con(jugador); sim.respuestas.push({ n: "2" }); const n = game.messages.size; await B.pedirAyuda(a); const l = game.messages.contents.slice(n);
+  assert.equal(l.length, 2); assert.equal(l[1].author, director); assert.match(texto(l[1]), /mano del Diablo/); assert.doesNotMatch(texto(l[0]), /puntos/); con(director);
+});
+test("un botón de un solo uso se reactiva si se cancela", async () => {
+  con(director); const a = pj("guerrero", 1), m = await B.aviso(null, "Prueba", "", { botones: [{ accion: "aprender", texto: "Elegir", una: true, uuid: a.uuid, que: "especialidad" }] }), li = ver(B, m), b = li.querySelector("[data-hz]");
+  sim.respuestas.push(null); b.click(); await new Promise(r => setTimeout(r, 30)); assert.equal(b.disabled, false);
 });

@@ -18,7 +18,8 @@ export class HZActor extends Actor {
     if (this.esPJ) Object.assign(d, s.mods);
     return d;
   }
-  get nivelLanzador() { return this.esPJ ? Math.max(1, this.system.magia.nivel || this.system.nivel) : Math.max(1, this.system.nivel.base); }
+  // Foundry pide getRollData() al aplicar efectos, antes de prepareDerivedData().
+  get nivelLanzador() { return this.esPJ ? Math.max(1, this.system.magia?.nivel || this.system.nivel || 1) : Math.max(1, this.system.nivel.base); }
 
   /** Valor de una habilidad con su desglose. Sin entrenar solo cuenta la característica (26). */
   habilidad(nombre, car) {

@@ -1,6 +1,6 @@
 <div class="hz-pagina"><div class="hz-pliego hz-hoja-pj {{#if muerto}}muerto{{/if}}">
   <header class="hz-cabecera">
-    <div class="hz-letrero"><i aria-hidden="true">~</i><input class="hz-titulo" type="text" name="name" value="{{actor.name}}" aria-label="Nombre" size="{{largo}}" {{#unless editable}}disabled{{/unless}}><i aria-hidden="true">~</i></div>
+    <div class="hz-letrero"><i aria-hidden="true">~</i><textarea class="hz-titulo" name="name" rows="1" aria-label="Nombre" {{#unless editable}}disabled{{/unless}}>{{actor.name}}</textarea><i aria-hidden="true">~</i></div>
     <p>{{titulo}}{{#if pueblo}}, {{pueblo}}{{/if}}{{#if s.oficio}}, {{s.oficio}}{{/if}}</p>
   </header>
 
@@ -68,7 +68,7 @@
     <section class="hz-bloque">
       <h2><span class="hz-t">Habilidades</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="aprender" data-que="habilidad">Aprender</button><button type="button" class="hz-enlace" data-action="compendio" data-pack="habilidades">Compendio</button></span>{{/if}}</h2>
       <ul class="hz-habilidades">{{#each entrenadas}}<li data-item-id="{{id}}" draggable="true"><button type="button" data-action="habilidad" data-k="{{nombre}}" data-tooltip="{{partes}}"><img src="{{img}}" alt=""><span>{{nombre}}</span><b>{{valor}}</b><em>= <i>{{base}}</i> + <i>{{bonif}}</i></em></button>{{#if ../edicion}}<button type="button" class="hz-icono" data-action="abrir" aria-label="Abrir {{nombre}}"><i class="fa-solid fa-pen"></i></button><button type="button" class="hz-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</li>{{else}}<li class="hz-vacio">Sin habilidades entrenadas.</li>{{/each}}</ul>
-      {{#if libres.length}}<details class="hz-libres"><summary>Sin entrenar ({{libres.length}})</summary><ul>{{#each libres}}<li><button type="button" data-action="habilidad" data-k="{{nombre}}" data-tooltip="{{texto}}"><span>{{nombre}}</span> <strong>{{valor}}</strong></button></li>{{/each}}</ul></details>{{/if}}
+      {{#if libres.length}}<details data-sync="d1" class="hz-libres"><summary>Sin entrenar ({{libres.length}})</summary><ul>{{#each libres}}<li><button type="button" data-action="habilidad" data-k="{{nombre}}" data-tooltip="{{texto}}"><span>{{nombre}}</span> <strong>{{valor}}</strong></button></li>{{/each}}</ul></details>{{/if}}
     </section>
 
     {{#if aptitudes.length}}<section class="hz-bloque">
@@ -143,7 +143,7 @@
       <h2><span class="hz-t">Vida y milagros</span> </h2>
       {{#if s.aspecto}}<p>{{s.aspecto}}</p>{{/if}}
       {{#if editable}}<prose-mirror name="system.notas" value="{{fuente.notas}}" data-document-uuid="{{actor.uuid}}" toggled>{{{notasHTML}}}</prose-mirror>{{else}}{{{notasHTML}}}{{/if}}
-      {{#if pecados.length}}<details class="hz-pecados"><summary>Obras y pecados ({{pecados.length}})</summary><ul>{{#each pecados}}<li class="{{#if malo}}malo{{/if}}"><strong>{{p}}</strong> <span>{{texto}}</span>{{#if ../edicion}}<button type="button" class="hz-icono" data-action="borrarPecado" data-i="{{i}}" aria-label="Borrar la anotación {{texto}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>{{/each}}</ul></details>{{/if}}
+      {{#if pecados.length}}<details data-sync="d2" class="hz-pecados"><summary>Obras y pecados ({{pecados.length}})</summary><ul>{{#each pecados}}<li class="{{#if malo}}malo{{/if}}"><strong>{{p}}</strong> <span>{{texto}}</span>{{#if ../edicion}}<button type="button" class="hz-icono" data-action="borrarPecado" data-i="{{i}}" aria-label="Borrar la anotación {{texto}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>{{/each}}</ul></details>{{/if}}
     </section>
     <i class="hz-floron" aria-hidden="true"></i>
   </div>

@@ -7,6 +7,7 @@ import { lanzar } from "./module/magia.mjs";
 import { descansar } from "./module/descanso.mjs";
 import { HojaObjeto, HojaPersonaje, HojaPnj } from "./module/hojas.mjs";
 import { Creacion } from "./module/creacion.mjs";
+import { alPedirAyuda } from "./module/diablo.mjs";
 import { abrirAlmanaque, refrescarAlmanaque } from "./module/almanaque.mjs";
 import { cargarTextos, importarManual } from "./module/manual.mjs";
 import { miPersonaje } from "./module/tarjetas.mjs";
@@ -54,6 +55,7 @@ Hooks.once("init", () => {
 Hooks.once("ready", () => { game.socket.on(`system.${ID}`, alRecibir); return cargarTextos(); });
 Hooks.on("renderChatMessageHTML", prepararMensaje);
 Hooks.on("createChatMessage", alCrearMensaje);
+Hooks.on("createChatMessage", alPedirAyuda);
 Hooks.on("updateCombat", alCambiarCombate);
 for (const h of ["updateActor", "createActor", "deleteActor"]) Hooks.on(h, refrescarAlmanaque);
 Hooks.on("createToken", (ficha, opciones, usuario) => { if (usuario === game.user.id && ficha.actor?.type === "pnj" && !ficha.actorLink && game.settings.get(ID, "tirarPnj")) ficha.actor.tirarPnj(); });
@@ -80,6 +82,7 @@ Hooks.on("hotbarDrop", (barra, datos, hueco) => {
   if (datos.type !== "Item") return;
   const item = fromUuidSync(datos.uuid);
   if (!["arma", "habilidad", "conjuro", "equipo"].includes(item?.type)) return;
-  Macro.implementation.create({ name: item.name, type: "script", img: item.img, command: `game.helveczia.macro(${JSON.stringify(item.type)}, ${JSON.stringify(item.name)});` }).then(m => game.user.assignHotbarMacro(m, hueco));
+  const command = `game.helveczia.macro(${JSON.stringify(item.type)}, ${JSON.stringify(item.name)});`;
+  Promise.resolve(game.macros.find(m => m.isOwner && m.command === command) ?? Macro.implementation.create({ name: item.name, type: "script", img: item.img, command })).then(m => game.user.assignHotbarMacro(m, hueco));
   return false;
 });

@@ -29,7 +29,11 @@
 /* ---------- Piezas comunes ---------- */
 .helveczia :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; border: 0; }
 .helveczia :is(ul, ol) { list-style: none; }
+/* Con la interfaz oscura, Foundry pinta en negro las casillas y listas nativas. */
+.helveczia :is(.hz-pagina, .dialog-content) { color-scheme: light; }
 .helveczia li { margin: 0; }
+/* Foundry da su propio color a estas etiquetas según la interfaz, clara u oscura: aquí manda la tinta de la página. */
+:is(.helveczia, .hz-tarjeta) :where(h1, h2, h3, h4, h5, h6, dl, dt, dd, table, caption, th, td, label, legend, summary, blockquote, code) { color: inherit; text-shadow: none; }
 .helveczia img { border: 0; }
 .helveczia :is(strong, b) { font-family: var(--hz-titular); font-weight: 700; }
 .helveczia .hz-pagina button { width: auto; height: auto; min-height: 0; margin: 0; padding: 0; background: none; border: 0; border-radius: 0; color: inherit; font: inherit; line-height: inherit; text-align: left; justify-content: flex-start; cursor: pointer; box-shadow: none; text-shadow: none; }
@@ -76,8 +80,9 @@
 .helveczia .hz-cabecera { text-align: center; }
 .helveczia .hz-letrero { display: flex; justify-content: center; align-items: baseline; gap: 10px; font: 700 38px/1.15 var(--hz-titular); }
 .helveczia .hz-letrero i { font-style: normal; }
-.helveczia .hz-pagina .hz-titulo { min-width: 0; min-height: 0; padding: 0; background: none; border: 0; text-align: center; font: 700 38px/1.35 var(--hz-titular); text-overflow: ellipsis; field-sizing: content; }
-.helveczia .hz-pagina .hz-letrero .hz-titulo { width: auto; max-width: calc(100% - 60px); }
+.helveczia .hz-pagina .hz-titulo { min-width: 0; min-height: 0; padding: 0; background: none; border: 0; text-align: center; font: 700 38px/1.35 var(--hz-titular); field-sizing: content; }
+.helveczia .hz-pagina textarea:is(.hz-titulo, .hz-linea) { resize: none; overflow: hidden; field-sizing: content; }
+.helveczia .hz-pagina .hz-letrero .hz-titulo { width: auto; line-height: 1.2; max-width: calc(100% - 60px); }
 .helveczia .hz-cabecera p { font-size: 18px; font-style: italic; }
 .helveczia .hz-crear { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border: 1px solid var(--hz-tinta); }
 
@@ -138,7 +143,7 @@
 .helveczia .hz-lista > li + li { border-top: 1px solid var(--hz-tinta); }
 .helveczia .hz-lista .apagado > :is(.hz-img, .hz-nombre-item, .hz-ataque) { opacity: .6; }
 .helveczia .hz-pagina .hz-img { width: 32px; height: 32px; flex: none; }
-.helveczia .hz-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.helveczia .hz-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .helveczia .hz-pagina .hz-nombre-item { flex: 1; min-width: 0; display: block; overflow-wrap: break-word; white-space: normal; }
 .helveczia .hz-nombre-item strong { display: block; font: 700 17px/1.15 var(--hz-titular); }
 .helveczia .hz-nombre-item strong::first-letter, .hz-tarjeta h3 span::first-letter { text-transform: uppercase; }
@@ -223,7 +228,7 @@
 .helveczia .hz-check { display: flex; align-items: flex-start; gap: 7px; font-size: 16px; line-height: 1.3; padding: 2px 0; cursor: pointer; }
 .helveczia .hz-check small { font-size: 14px; color: var(--hz-gris); }
 .helveczia :is(.hz-check, .hz-radio, .hz-tabla) :is(input[type="checkbox"], input[type="radio"]) { appearance: auto; accent-color: var(--hz-tinta); width: 16px; height: 16px; flex: none; margin: 2px 0 0; }
-.helveczia :is(.hz-check, .hz-radio, .hz-tabla) :is(input[type="checkbox"], input[type="radio"]):is(::before, ::after) { display: none; }
+.helveczia :is(.hz-check, .hz-radio, .hz-tabla) :is(input[type="checkbox"], input[type="radio"])::before, .helveczia :is(.hz-check, .hz-radio, .hz-tabla) :is(input[type="checkbox"], input[type="radio"])::after { content: none; }
 .helveczia .hz-marcas { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0 16px; }
 .helveczia .hz-marcas .hz-check:has(strong) { grid-column: 1 / -1; }
 .helveczia .hz-botonera { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
@@ -242,9 +247,8 @@
 .helveczia .hz-una .hz-pliego { border-width: 28px; border-image-width: 28px; padding: 10px 12px 12px; gap: 15px; }
 .helveczia .hz-con-retrato { display: flex; align-items: center; gap: 14px; text-align: left; }
 .helveczia .hz-con-retrato > div { flex: 1; min-width: 0; }
-.helveczia .hz-pagina .hz-con-retrato .hz-titulo { width: 100%; text-align: left; font-size: 30px; line-height: 1.35; field-sizing: fixed; }
-.helveczia.hz-objeto .hz-pagina .hz-con-retrato .hz-titulo { font-size: 23px; line-height: 1.35; }
-.helveczia.hz-objeto .hz-pagina .hz-con-retrato .hz-titulo.hz-menudo { font-size: 16.5px; }
+.helveczia .hz-pagina .hz-con-retrato .hz-titulo { width: 100%; text-align: left; font-size: 30px; line-height: 1.2; }
+.helveczia.hz-objeto .hz-pagina .hz-con-retrato .hz-titulo { font-size: 23px; }
 .helveczia .hz-con-retrato p { font-size: 16px; }
 .helveczia .hz-pagina .hz-con-retrato .hz-lamina { width: 78px; height: 78px; aspect-ratio: auto; flex: none; margin: 0 2px; }
 .helveczia .hz-con-retrato .hz-lamina img[src*="/iconos/"] { transform: scale(1.09); }
@@ -295,7 +299,7 @@
 .helveczia .hz-pie { position: sticky; bottom: -10px; display: grid; justify-items: center; margin: 0 -12px -12px; padding: 9px; background: var(--hz-papel); border-top: 1px solid var(--hz-tinta); }
 .helveczia .hz-pagina .hz-pie .hz-boton { min-height: 42px; padding-inline: 28px; font-size: 20px; }
 .helveczia .hz-friso { display: block; height: 42px; background: url("../assets/friso.webp") center / auto 100% repeat-x; }
-.helveczia .hz-grupo .hz-pg { width: 120px; font: 700 15px/1.3 var(--hz-titular); }
+.helveczia .hz-grupo .hz-pg { flex: none; width: 96px; font: 700 15px/1.3 var(--hz-titular); }
 .helveczia .hz-grupo .hz-ataque { grid-template-columns: 36px 26px; }
 .helveczia.hz-almanaque .hz-campos { grid-template-columns: 1fr 1.5fr; }
 
@@ -360,6 +364,6 @@
   .helveczia .hz-carga > div + div { border-left: 0; border-top: 1px solid var(--hz-tinta); }
   .helveczia .hz-hitos li:not(.puesto):nth-child(even) { visibility: hidden; }
   .helveczia .hz-elige { grid-template-columns: repeat(2, 1fr); } .helveczia .hz-elige.hz-pueblos { grid-template-columns: repeat(4, 1fr); }
-  .helveczia .hz-lista > li { flex-wrap: wrap; } .helveczia .hz-pagina .hz-lista .hz-nombre-item { flex-basis: 55%; }
+  .helveczia .hz-lista:not(.hz-grupo) > li { flex-wrap: wrap; } .helveczia .hz-pagina .hz-lista:not(.hz-grupo) .hz-nombre-item { flex-basis: 55%; }
 }
 @media (prefers-reduced-motion: reduce) { .helveczia *, .helveczia *::before, .helveczia *::after { transition: none !important; } }

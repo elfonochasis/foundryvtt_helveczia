@@ -118,7 +118,8 @@ export async function importarManual() {
       const pages = [];
       for (let n = a; n <= b; n++) {
         const p = await pdf.getPage(n), vista = p.getViewport({ scale: 2 }), c = lienzo(vista.width, vista.height);
-        await p.render({ canvasContext: c.getContext("2d"), canvas: c, viewport: vista }).promise; p.cleanup();
+        await p.render({ canvasContext: c.getContext("2d"), canvas: c, viewport: vista, intent: "print" }).promise; // «print» no se para si la pestaña queda oculta.
+        p.cleanup();
         pages.push({ name: `Página ${n - 1}`, type: "image", src: await sube(await webp(c, `pag-${String(n).padStart(3, "0")}.webp`)), title: { show: false }, sort: n * 1000 });
         paso(0.2 + 0.8 * ++hechas / total, titulo);
       }

@@ -13,11 +13,11 @@ export class HZCombatant extends Combatant {
 }
 /** La carga y la sorpresa duran una ronda; los lentos actúan los últimos por su cuenta. */
 export async function alCambiarCombate(combate, cambios) {
-  if (game.user !== game.users.activeGM || !("round" in cambios) || (combate.previous?.round ?? 0) > cambios.round) return;
+  if (game.user !== game.users.activeGM || !("round" in cambios) || cambios.round < 2 || (combate.previous?.round ?? 0) > cambios.round) return; // Empezar el combate no gasta una ronda.
   for (const c of combate.combatants) {
     const a = c.actor; if (!a) continue;
     if (a.statuses.has("cargando")) await a.toggleStatusEffect("cargando", { active: false });
-    if (a.statuses.has("sorprendido") && cambios.round > 1) await a.toggleStatusEffect("sorprendido", { active: false });
+    if (a.statuses.has("sorprendido")) await a.toggleStatusEffect("sorprendido", { active: false });
     for (const e of a.items.filter(i => i.type === "estado" && i.system.activo && i.system.rondas !== null)) {
       if (e.system.rondas > 1) await e.update({ "system.rondas": e.system.rondas - 1 });
       else { await e.delete(); await aviso(a, e.name, `Termina el efecto sobre ${a.name}.`); }

@@ -17,7 +17,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(actor, o = {}) { super({ ...o, id: `hz-creacion-${actor.id}` }); this.actor = actor; }
   static DEFAULT_OPTIONS = { classes: [C.ID, "hz-hoja", "hz-creacion"], tag: "form", window: { title: "Nuevo personaje", icon: "fa-solid fa-hat-wizard", resizable: true }, position: { width: 780, height: 840 }, form: { submitOnChange: false, closeOnSubmit: false },
     actions: { todo: Creacion.#todo, conjunto: Creacion.#conjunto, tercero: Creacion.#tercero, clase: Creacion.#clase, pueblo: Creacion.#pueblo, bautizar: Creacion.#bautizar, repetir: Creacion.#repetir, terminar: Creacion.#terminar } };
-  static PARTS = { hoja: { template: `${C.RUTA}/templates/creacion.hbs`, scrollable: [".hz-pagina"] } };
+  static PARTS = { hoja: { template: `${C.RUTA}/templates/creacion.hbs`, scrollable: [""] } };
   e = null;
 
   async #serie() { const l = []; for (let i = 0; i < 6; i++) l.push(await da("4d6dl1")); return l; }

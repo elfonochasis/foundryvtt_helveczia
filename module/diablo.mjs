@@ -19,7 +19,13 @@ export async function pedirAyuda(actor) {
   if (!v) return null;
   const n = Number(v.n), ids = await robar(actor, n);
   await actor.update({ "system.diablo": [...mano(actor), ...ids.map(id => ({ id, vista: false }))] });
-  await aviso(actor, "La Biblia del Diablo", `${actor.name} esconde ${n} ${n === 1 ? "carta" : "cartas"} sobre el corazón. ${C.AYUDA_DIABLO[n].join(": ")}`, { pag: 58 });
+  return aviso(actor, "La Biblia del Diablo", `${actor.name} esconde ${n} ${n === 1 ? "carta" : "cartas"} sobre el corazón. ${C.AYUDA_DIABLO[n].join(": ")}`, { pag: 58, flags: { mano: n } });
+}
+/** Las cartas se las dice al director su propio cliente: quien escribe un susurro siempre lo ve. */
+export async function alPedirAyuda(m) {
+  const n = m.getFlag(C.ID, "mano"), actor = n && game.user === game.users.activeGM && await fromUuid(m.getFlag(C.ID, "actor"));
+  if (!actor) return;
+  const ids = mano(actor).slice(-n).map(c => c.id);
   return aviso(actor, "La mano del Diablo", ids.map(id => { const c = R.carta(id); return `${c.nombre}, ${c.puntos} puntos${c.especial ? ` (vuelve a la baraja ${c.especial[1]})` : ""}`; }).join("; "), { modo: "gm", lineas: ["Si alguna carta encaja con la situación en que se pidió ayuda, descártala desde la hoja sin coste."] });
 }
 export async function descartar(actor, i) {

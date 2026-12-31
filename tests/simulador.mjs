@@ -32,7 +32,7 @@ class Documento {
   get isOwner() { return game.user.isGM || this.dueno === game.user || !!this.parent?.isOwner; }
   getFlag(a, k) { return get(this.flags, `${a}.${k}`); } async setFlag(a, k, v) { return this.update({ [`flags.${a}.${k}`]: v }); } async unsetFlag(a, k) { delete this.flags[a]?.[k]; }
   toObject() { return clon(this._source); }
-  preparar() { const M = CONFIG[this.documentName]?.dataModels?.[this.type]; if (!M) return; this._source.system = new Esquema(M.defineSchema()).limpia(this._source.system); this.system = Object.assign(new M(), clon(this._source.system)); this.system.parent = this; if (this.listo !== false) this.system.prepareDerivedData?.(); }
+  preparar() { const M = CONFIG[this.documentName]?.dataModels?.[this.type]; if (!M) return; this._source.system = new Esquema(M.defineSchema()).limpia(this._source.system); this.system = Object.assign(new M(), clon(this._source.system)); this.system.parent = this; if (this.listo !== false) { this.getRollData?.(); this.system.prepareDerivedData?.(); } }
   async update(d) { if (!this.isOwner) throw new Error(`sin permiso: ${this.name}`); mezclar(this._source, clon(d)); this.preparar(); this.parent?.preparar?.(); return this; }
   async delete() { (this.parent?.items ?? game.messages).delete(this.id); this.parent?.preparar(); return this; }
 }
@@ -113,7 +113,7 @@ export async function cargar() {
   Object.assign(CONFIG.Actor.dataModels, { personaje: PersonajeData, pnj: PnjData }); Object.assign(CONFIG.Item.dataModels, ITEMS);
   const m = {};
   for (const f of ["tirada", "magia", "diablo", "descanso", "hojas", "creacion", "almanaque", "combate", "objetos", "config", "reglas", "aprender", "tarjetas"]) Object.assign(m, await import(`../module/${f}.mjs`));
-  sim.alCrear.push(m.alCrearMensaje); sim.alCombate.push(m.alCambiarCombate);
+  sim.alCrear.push(m.alCrearMensaje, m.alPedirAyuda); sim.alCombate.push(m.alCambiarCombate);
   return { HZActor, HZItem, ...m, tirar: (await import("../module/tirada.mjs")).tirar };
 }
 /** Pulsa un botón de una tarjeta como el usuario actual, por la misma vía que en el chat. */

@@ -103,15 +103,17 @@ ACCIONES.responder = async d => {
 
 /* ---------------- Curación y daño ---------------- */
 
+/** Quién recibe una cura o un efecto: el que diga el botón, los marcados o, sin nadie marcado, uno mismo. */
+export async function receptores(d) { const l = objetivos().map(t => t.actor); return d.uuid ? [await fromUuid(d.uuid)].filter(Boolean) : l.length ? l : enMano(); }
 ACCIONES.curar = async d => {
-  const l = objetivos().map(t => t.actor).filter(a => a.isOwner), a = l.length ? l : d.uuid ? [await fromUuid(d.uuid)] : enMano();
+  const a = await receptores(d);
   if (!a.length) return void ui.notifications.warn("Marca o selecciona a quien quieres curar.");
   let hecho;
   for (const x of a) hecho = await curar(x, d.formula, d.motivo, d.nivel) ?? hecho;
   return hecho;
 };
 export async function curar(actor, formula, motivo, nivel) {
-  if (!actor.isOwner) return void ui.notifications.warn(`No controlas a ${actor.name}: pídele que pulse él el botón.`);
+  if (!actor.isOwner) return aviso(null, motivo ?? "Curación", `Para ${actor.name}: ${formula} PG.`, { botones: [{ accion: "curar", icono: "fa-solid fa-hand-holding-medical", texto: "Recibir la curación", para: "dueno", una: true, uuid: actor.uuid, formula, motivo, nivel }] });
   const r = await tira(formula, { nivel: nivel ?? actor.nivelLanzador });
   const v = await actor.cambiarPG(r.total);
   return aviso(actor, motivo ?? "Curación", `Recupera ${v.ahora - v.antes} PG (${v.ahora} de ${actor.system.pg.max}).`, { lineas: [`${r.formula} = ${r.total}`], rolls: [r] });
@@ -129,10 +131,9 @@ export async function encajar(actor, n, { noLetal = false, muerte = false, quien
   return r;
 }
 ACCIONES.dano = async d => {
-  const l = d.uuid ? [await fromUuid(d.uuid)] : objetivos().map(t => t.actor).concat(objetivos().length ? [] : (canvas.tokens?.controlled ?? []).map(t => t.actor));
-  const mios = l.filter(a => a?.isOwner);
-  if (!mios.length) return void ui.notifications.warn("Marca o selecciona a quien recibe el daño, y que sea tuyo.");
-  for (const a of mios) await encajar(a, d.n, d);
+  const l = d.uuid ? [await fromUuid(d.uuid)] : objetivos().length ? objetivos().map(t => t.actor) : (canvas.tokens?.controlled ?? []).map(t => t.actor);
+  if (!l.filter(Boolean).length) return void ui.notifications.warn("Marca o selecciona a quien recibe el daño.");
+  for (const a of l) if (a) await golpe({ ...d, uuid: a.uuid }, d.quien);
   return true;
 };
 ACCIONES.deshacer = async d => { const a = await fromUuid(d.uuid); await a.update({ "system.pg.value": d.pg }); for (const e of ["dead", "inconsciente"]) await a.toggleStatusEffect(e, { active: false }); return a.cambiarPG(0); };
@@ -320,9 +321,10 @@ export function prepararMensaje(m, html) {
     if (usados[accion]) b.disabled = true;
     b.addEventListener("click", async ev => {
       ev.preventDefault(); if (b.disabled) return; b.disabled = true;
-      try { const r = await ACCIONES[accion]?.(d, m, b); if (b.dataset.una && r) { if (m.isOwner) await marcarUsado(m, accion); else game.socket.emit(`system.${ID}`, { mensaje: m.id, accion }); } }
+      let r;
+      try { r = await ACCIONES[accion]?.(d, m, b); if (b.dataset.una && r) { if (m.isOwner) await marcarUsado(m, accion); else game.socket.emit(`system.${ID}`, { mensaje: m.id, accion }); } }
       catch (err) { console.error("Helvéczia |", err); ui.notifications.error(err.message); }
-      finally { if (!b.dataset.una) b.disabled = false; }
+      finally { if (!b.dataset.una || !r) b.disabled = false; }
     });
   }
 }

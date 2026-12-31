@@ -2,7 +2,7 @@
 import * as C from "./config.mjs";
 import * as R from "./reglas.mjs";
 import { itemEstado } from "./objetos.mjs";
-import { ACCIONES, atacar, curar, tirar } from "./tirada.mjs";
+import { ACCIONES, atacar, curar, receptores, tirar } from "./tirada.mjs";
 import { aviso, campo, casilla, enMano, nota, objetivos, opciones, pregunta, tira } from "./tarjetas.mjs";
 
 const estudiante = (a, i) => i.system.clase === "estudiante" || i.system.clase === "ambos" && a.system.niveles.clerigo === 0;
@@ -91,9 +91,10 @@ ACCIONES.tiradaConjuro = async (d, m) => {
   return nota(m.flags?.[C.ID]?.actor ? await fromUuid(m.flags[C.ID].actor) : null, "tirada", { titulo: d.conjuro, dado: r.total, total: t, desglose: `Nivel y Destreza 18 ${R.signo(d.bono)}`, resultado: r.total === 1 ? ["pifia", "La falange se rompe en la cerradura"] : p.grado ? ["exito", `Llega a ${p.grado}`] : ["fallo", "No llega a Normal"] }, {}, { rolls: [r] });
 };
 ACCIONES.estado = async d => {
-  const l = objetivos().map(t => t.actor).filter(a => a.isOwner), a = l.length ? l : enMano();
+  const a = await receptores(d);
   if (!a.length) return void ui.notifications.warn("Marca o selecciona a quien recibe el efecto.");
   for (const x of a) {
+    if (!x.isOwner) { await aviso(null, itemEstado(d.clave).name, `Para ${x.name}.`, { botones: [{ accion: "estado", icono: "fa-solid fa-wand-sparkles", texto: "Recibir el efecto", para: "dueno", una: true, ...d, uuid: x.uuid }] }); continue; }
     const e = itemEstado(d.clave);
     e.system.rondas = { peonza: 3, deusVult: 2 + (d.nivel ?? 1) }[d.clave] ?? null;
     if (d.clave === "deusVult") { const n = x.system.virtud >= 21 ? 3 : x.system.tramo === "alta" ? 2 : 1; e.system.mods = { ataque: n, dano: n, ca: n }; }
@@ -157,8 +158,7 @@ export async function sanar(actor) {
   if (!v) return null;
   const n = Number(v.n), t = objetivos()[0]?.actor ?? actor;
   await actor.update({ [`system.sanar.${n}`]: actor.system.sanar[n] + 1 });
-  if (t.isOwner) return curar(t, `${n}d6`, `Sanado por ${actor.name}`);
-  return aviso(actor, "Sanar", `Cura ${n}d6 PG a ${t.name}.`, { botones: [{ accion: "curar", icono: "fa-solid fa-hand-holding-medical", texto: "Recibir la curación", para: "dueno", una: true, uuid: t.uuid, formula: `${n}d6`, motivo: `Sanado por ${actor.name}` }] });
+  return curar(t, `${n}d6`, `Sanado por ${actor.name}`);
 }
 /** Exorcismo: una vez por aventura, dos desde nivel 5 (24). */
 export async function exorcizar(actor) {

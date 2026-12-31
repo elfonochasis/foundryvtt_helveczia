@@ -31,6 +31,9 @@ export function relativo(texto, actual) {
   return Math.trunc(/^[+-]/.test(t) ? actual + n : n);
 }
 
+/** Los nombres y campos largos bajan de línea; Intro los da por terminados en vez de partirlos. */
+const sinSaltos = html => html.querySelectorAll("textarea:is(.hz-titulo, .hz-linea)").forEach(t => t.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); t.blur(); } }));
+
 class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = {
     classes: [ID, "hz-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
@@ -58,7 +61,7 @@ class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   async _onRender(ctx, o) {
     await super._onRender(ctx, o);
-    const html = this.element;
+    const html = this.element; sinSaltos(html);
     html.querySelectorAll("[data-campo]").forEach(el => el.addEventListener("change", ev => { ev.stopPropagation(); this.item(el)?.update({ [el.dataset.campo]: el.type === "checkbox" ? el.checked : el.type === "number" ? Number(el.value) || 0 : el.value }); }));
     html.querySelectorAll("[data-relativo]").forEach(el => el.addEventListener("change", async ev => {
       ev.stopPropagation();
@@ -104,13 +107,13 @@ export class HojaPersonaje extends HojaBase {
       memorizar() { return memorizar(this.actor); }, sanar() { return sanar(this.actor); }, exorcizar() { return exorcizar(this.actor); }, extras() { return recuperarExtras(this.actor); },
       componentes(ev, el) { return fabricar(this.actor, this.item(el)); }, copiar(ev, el) { return copiar(this.actor, this.item(el)); },
       biblia() { return abrirBiblia(this.actor); }, diablo() { return pedirAyuda(this.actor); }, trampas() { return trampas(this.actor); }, saldar() { return saldar(this.actor); }, descartar(ev, el) { return game.user.isGM ? descartar(this.actor, Number(el.dataset.i)) : null; },
-      descansar() { return descansar(this.actor); }, subir() { return subirNivel(this.actor); }, virtud(ev, el) { return virtud(this.actor, el.dataset.que); }, aventura() { return nuevaAventura(this.actor); },
+      descansar() { return descansar(this.actor); }, subir() { return subirNivel(this.actor); }, virtud(ev, el) { return virtud(this.actor, el.dataset.que); }, async aventura() { await nuevaAventura(this.actor); return aviso(this.actor, "Empieza una aventura", "Se reponen los usos por aventura."); },
       async borrarPecado(ev, el) { const l = this.actor.toObject().system.pecados; l.splice(Number(el.dataset.i), 1); return this.actor.update({ "system.pecados": l }); },
       guardia(ev, el) { const s = this.actor.system, n = Math.min(s.ataque.base, Math.max(0, s.guardia + Number(el.dataset.d))); return this.actor.update({ "system.guardia": n }); },
       nuevo: HojaPersonaje.#nuevo, aprender(ev, el) { return aprender(this.actor, el.dataset.que); }, compendio(ev, el) { return game.packs.get(`${ID}.${el.dataset.pack}`)?.render({ force: true }); }
     }
   };
-  static PARTS = { hoja: { template: `${RUTA}/templates/personaje.hbs`, templates: [`${RUTA}/templates/parte-estados.hbs`], scrollable: [".hz-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/personaje.hbs`, templates: [`${RUTA}/templates/parte-estados.hbs`], scrollable: [""] } };
 
   /** Foundry repinta la hoja entera: la compañía parte de donde estaba y cabalga hasta su nuevo sitio. */
   async _onRender(ctx, o) {
@@ -137,7 +140,7 @@ export class HojaPersonaje extends HojaBase {
       palo: C.CLASES[s.clase]?.palo ?? "corazon", titulo: clases.map(([k, n]) => `${k === "guerrero" && esp ? esp.label : C.CLASES[k].label} ${n}`).join(" / ") || "Sin clase", pueblo: pueblo?.label.toLowerCase(), nivelRomano: ["0", "I", "II", "III", "IV", "V", "VI"][s.nivel] ?? s.nivel,
       caracteristicas: Object.entries(C.CARACTERISTICAS).map(([k, label]) => ({ k, label, ...s.caracteristicas[k], mod: S(s.mods[k]), base: a._source.system.caracteristicas[k] })),
       salvaciones: Object.entries(C.SALVACIONES).map(([k, x]) => ({ k, label: x.label, total: S(s.salvaciones[k].total), base: S(baseSalva(k)), bonif: S(s.salvaciones[k].total - baseSalva(k)), partes: s.salvaciones[k].partes.map(([t, v]) => `${t} ${S(v)}`).join(", ") })),
-      pg: { ...s.pg, pct: Math.max(0, Math.min(100, Math.round(s.pg.value / s.pg.max * 100))) }, caPartes: [`10`, s.ca.armadura && `armadura ${S(s.ca.armadura)}`, s.ca.complementos && `complementos ${S(s.ca.complementos)}`, s.ca.des && `DES ${S(s.ca.des)}`, s.ca.otros && `otros ${S(s.ca.otros)}`, s.ca.guardia && `guardia ${S(s.ca.guardia)}`].filter(Boolean).join(", "), iniciativa: S(s.iniciativa), largo: Math.max(6, a.name.length), retrato: delSistema && s.clase ? `${RUTA}/assets/lamina-${s.clase}.webp` : a.img, ataques: [["Cuerpo a cuerpo", s.ataque.cc], ["A distancia", s.ataque.dist]].map(([label, v]) => ({ label, total: S(v + s.ataque.virtud), base: S(s.ataque.base), bonif: S(v + s.ataque.virtud - s.ataque.base) })), segundo: s.ataque.base >= 6 ? S(s.ataque.base - 5) : "",
+      pg: { ...s.pg, pct: Math.max(0, Math.min(100, Math.round(s.pg.value / s.pg.max * 100))) }, caPartes: [`10`, s.ca.armadura && `armadura ${S(s.ca.armadura)}`, s.ca.complementos && `complementos ${S(s.ca.complementos)}`, s.ca.des && `DES ${S(s.ca.des)}`, s.ca.otros && `otros ${S(s.ca.otros)}`, s.ca.guardia && `guardia ${S(s.ca.guardia)}`].filter(Boolean).join(", "), iniciativa: S(s.iniciativa), retrato: delSistema && s.clase ? `${RUTA}/assets/lamina-${s.clase}.webp` : a.img, ataques: [["Cuerpo a cuerpo", s.ataque.cc], ["A distancia", s.ataque.dist]].map(([label, v]) => ({ label, total: S(v + s.ataque.virtud), base: S(s.ataque.base), bonif: S(v + s.ataque.virtud - s.ataque.base) })), segundo: s.ataque.base >= 6 ? S(s.ataque.base - 5) : "",
       hitos: Array.from({ length: 21 }, (_, i) => ({ n: i + 1, puesto: i + 1 === s.virtud })), tramo: R.TRAMOS[s.tramo], efecto: { baja: "+1 al ataque y suerte en cartas y dados. No aprende conjuros de clérigo.", media: "Ni ventajas ni ataduras.", alta: "+1 a las salvaciones. No aprende conjuros de estudiante." }[s.tramo], pecados: a.toObject().system.pecados.map((p, i) => ({ ...p, i, p: S(p.puntos), malo: p.puntos < 0 })).reverse(),
       armas, armaduras: de("armadura").map(i => ({ ...cosa(i), ca: S(i.system.ca + i.system.magia) })), duelista: s.especialidad === "duelista" && s.niveles.guerrero > 0,
       columnas: Object.entries(C.LUGARES_EQUIPO).map(([k, label]) => ({ k, label, usados: s.carga[k], cosas: a.items.filter(i => ["arma", "armadura", "equipo"].includes(i.type) && i.system.lugar === k && !i.system.natural).sort((x, y) => x.name.localeCompare(y.name, "es")).map(cosa) })),
@@ -172,7 +175,7 @@ export class HojaPnj extends HojaBase {
       lanzar(ev, el) { return lanzar(this.actor, this.item(el)); }
     }
   };
-  static PARTS = { hoja: { template: `${RUTA}/templates/pnj.hbs`, templates: [`${RUTA}/templates/parte-estados.hbs`], scrollable: [".hz-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/pnj.hbs`, templates: [`${RUTA}/templates/parte-estados.hbs`], scrollable: [""] } };
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o), a = this.actor, s = a.system;
     return Object.assign(ctx, {
@@ -194,11 +197,16 @@ export class HojaPnj extends HojaBase {
 
 export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
   static DEFAULT_OPTIONS = { classes: [ID, "hz-hoja", "hz-objeto"], position: { width: 520, height: 580 }, window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false }, actions: { elegirImagen, comprar } };
-  static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [".hz-pagina"] } };
+  static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
+  async _onRender(ctx, o) {
+    await super._onRender(ctx, o); sinSaltos(this.element);
+    // Foundry desactiva todos los botones en las fichas de un compendio bloqueado; comprar no las cambia.
+    this.element.querySelector("[data-action=comprar]")?.removeAttribute("disabled");
+  }
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o), i = this.item, s = i.system;
     return Object.assign(ctx, {
-      item: i, s, nombreLargo: i.name.length > 28, fuente: i._source.system, editable: this.isEditable, tipo: C.TIPOS_ITEM[i.type], es: { [i.type]: true }, capitular: letra(s.efecto || s.texto), comprable: s.precio > 0 && !i.parent && !!miPersonaje(), fisico: ["arma", "armadura", "equipo"].includes(i.type), precio: R.precio(s.precio), cars: C.CARACTERISTICAS, grupos: C.GRUPOS, lugares: C.LUGARES_EQUIPO, manos: { 1: "Una", 12: "Una o dos", 2: "Dos" }, clases: { clerigo: "Clérigo", estudiante: "Estudiante", ambos: "Ambos" }, municiones: { "": "Ninguna", bala: "Pólvora y balas", flecha: "Flechas", virote: "Virotes" },
+      item: i, s, fuente: i._source.system, editable: this.isEditable, tipo: C.TIPOS_ITEM[i.type], es: { [i.type]: true }, capitular: letra(s.efecto || s.texto), comprable: s.precio > 0 && !i.parent && !!miPersonaje(), fisico: ["arma", "armadura", "equipo"].includes(i.type), precio: R.precio(s.precio), cars: C.CARACTERISTICAS, grupos: C.GRUPOS, lugares: C.LUGARES_EQUIPO, manos: { 1: "Una", 12: "Una o dos", 2: "Dos" }, clases: { clerigo: "Clérigo", estudiante: "Estudiante", ambos: "Ambos" }, municiones: { "": "Ninguna", bala: "Pólvora y balas", flecha: "Flechas", virote: "Virotes" },
       marcas: i.type === "arma" ? [["noLetal", "No letal"], ["puedeNoLetal", "Puede ser no letal"], ["perforante", "Ignora la armadura"], ["contraCarga", "Doble contra quien carga"], ["formacion", "+2 CA en formación"], ["arrojadiza", "Arrojadiza"], ["sobrecarga", "Sobrecarga"], ["distancia", "A distancia"], ["falla", "Falla con un 1"], ["area", "Daña a varios"], ["consumible", "Se gasta al usarla"]].map(([k, label]) => ({ k, label, v: s[k] })) : [],
       mods: i.type === "estado" ? Object.entries(C.MODS).map(([k, label]) => ({ k, label, v: s.mods[k] })) : null, manual: textoDelManual(s.clave), descripcionHTML: await enriquecer(i, s.descripcion)
     });
