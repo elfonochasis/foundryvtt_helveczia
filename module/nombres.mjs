@@ -1,3 +1,4 @@
+import { registraDatos } from "./i18n.mjs";
 /** Nombres comunes por pueblo (193-197): [masculinos, femeninos, apellidos generales, apellidos helvéczios]. */
 export const NOMBRES = {
  "aleman": [
@@ -27,3 +28,5 @@ export function nombre(lista, mujer = false, helveczio = false) {
   const n = NOMBRES[lista], pila = uno(n[mujer ? 1 : 0]);
   return `${pila.endsWith("*") ? pila.slice(0, -1) + uno(n[0].filter(x => !x.startsWith("Jean"))) : pila} ${uno(n[helveczio ? 3 : 2])}`;
 }
+
+registraDatos({ NOMBRES });

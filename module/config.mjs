@@ -1,3 +1,4 @@
+import { registraDatos, D } from "./i18n.mjs";
 /** Datos de reglas del manual. Entre paréntesis, la página impresa. */
 export const ID = "helveczia";
 export const RUTA = `systems/${ID}`;
@@ -61,36 +62,36 @@ export const FES = { catolico: "Católica", calvinista: "Calvinista", judio: "Ju
 const V = ["vagabundo"], CE = ["clerigo", "estudiante"], VCE = [...V, ...CE];
 /** Habilidades (27-29): característica, clases que la tienen, texto y glifo. */
 export const HABILIDADES = [
-  ["Abrir cerraduras", "des", V, "Abre cerraduras mecánicas con llaves falsas y sabotea o entiende máquinas delicadas.", "lockpicks"],
-  ["Actuar", "car", null, "Tocar un instrumento, farsas y otros espectáculos.", "lyre"],
-  ["Alquimia", "int", CE, "Mezcla ácidos, tinturas, medicinas y componentes, casi siempre con laboratorio. Identifica venenos y elixires.", "fizzing-flask"],
-  ["Artesanía", "des", null, "Un oficio con su gremio. Oficial a nivel 3; maestro a nivel 5 o 6 con obra maestra y banquete.", "anvil"],
-  ["Astrología", "sab", CE, "Sitúa a la compañía en el mapa y hace horóscopos. Pide calendario y noche despejada.", "astrolabe"],
-  ["Carterismo", "des", V, "Hurta objetos pequeños. Si falla, levanta sospechas o lo pillan.", "snatch"],
-  ["Ciencia", "int", null, "Versado en una disciplina escogida.", "microscope"],
-  ["Criptografía", "int", VCE, "Descifra o prepara escritos en clave o en otras lenguas. Los vagabundos leen además los símbolos de mendigo.", "rune-stone"],
-  ["Disfraz", "car", null, "Prepara y lleva disfraces. Se tira cuando se pone en duda.", "duality-mask"],
-  ["Elaborar veneno", "int", VCE, "Confecciona venenos. Si falla, la remesa se estropea o la prueba quien la hizo.", "poison-bottle"],
-  ["Entrenar animales", "car", null, "Doma, enseña trucos y calma a las bestias.", "sitting-dog"],
-  ["Equilibrio", "des", V, "Terreno inestable, cuerdas flojas y cornisas.", "tightrope"],
-  ["Escalar", "fue", null, "Paredes que superan a un hombre común.", "mountain-climbing"],
-  ["Escapismo", "des", V, "Se libra de ligaduras, cadenas y estrecheces.", "breaking-chain"],
-  ["Escuchar", "sab", null, "Oye sonidos apenas perceptibles y conversaciones.", "human-ear"],
-  ["Falsificar", "int", V, "Falsifica monedas, documentos, sellos o mercancías. Se tira cuando se ponen en duda.", "wax-seal"],
-  ["Juego", "des", null, "Gana a cartas y dados, y nota si otro hace trampas. Destreza o Carisma.", "card-random"],
-  ["Medicina", "sab", null, "Tras un combate o accidente cura 1d4 PG, 1d4+2 si es Difícil y 1d4+4 si es Heroica. Trata venenos y enfermedades.", "medical-pack-alt"],
-  ["Montar", "des", null, "Dirige la montura en combate o situaciones comprometidas.", "cavalry"],
-  ["Nadar", "fue", null, "Nada bien incluso en rápidos o cargando con alguien.", "swimfins"],
-  ["Navegar", "des", null, "Maneja y repara barcos pequeños, botes o balsas y evita escollos.", "sailboat"],
-  ["Notar", "sab", null, "Ve lo que solo se revela al experto.", "magnifying-glass"],
-  ["Ocultismo", "int", CE, "Identifica fenómenos mágicos, espíritus y objetos mágicos.", "evil-book"],
-  ["Rastrear", "sab", null, "Sigue rastros y saca de ellos quién, cuántos, cuándo y a qué paso.", "footprint"],
-  ["Saltar", "fue", null, "Salta obstáculos y quita dados al daño por caída: 1 Normal, 2 Difícil, 3 Heroica.", "jump-across"],
-  ["Sigilo", "des", null, "Moverse sin ruido y esconder cosas, compañeros o a uno mismo.", "cloak-dagger"],
-  ["Supervivencia", "sab", null, "Orientarse, comer y encontrar refugio en la espesura.", "campfire"],
-  ["Tasar", "int", null, "Estima el valor de las cosas y detecta falsificaciones.", "price-tag"],
-  ["Trampas", "des", V, "Construye, desactiva o sortea trampas. Si falla al desactivar, puede activarse.", "wolf-trap"],
-  ["Leyendas", "sab", [], "Recuerda historias de lugares, familias y organizaciones. Solo con la especialización de vagabundo.", "book-cover"]
+  [D("helveczia.Datos._.AbrirCerraduras", "Abrir cerraduras"), "des", V, D("helveczia.Datos._.AbreCerradurasMecanicasConLlavesFalsas", "Abre cerraduras mecánicas con llaves falsas y sabotea o entiende máquinas delicadas."), "lockpicks"],
+  ["Actuar", "car", null, D("helveczia.Datos._.TocarUnInstrumentoFarsasYOtros", "Tocar un instrumento, farsas y otros espectáculos."), "lyre"],
+  ["Alquimia", "int", CE, D("helveczia.Datos._.MezclaAcidosTinturasMedicinasYComponente", "Mezcla ácidos, tinturas, medicinas y componentes, casi siempre con laboratorio. Identifica venenos y elixires."), "fizzing-flask"],
+  [D("helveczia.UI.Artesania", "Artesanía"), "des", null, D("helveczia.Datos._.UnOficioConSuGremioOficial", "Un oficio con su gremio. Oficial a nivel 3; maestro a nivel 5 o 6 con obra maestra y banquete."), "anvil"],
+  [D("helveczia.Datos._.Astrologia", "Astrología"), "sab", CE, D("helveczia.Datos._.SituaALaCompaniaEnEl", "Sitúa a la compañía en el mapa y hace horóscopos. Pide calendario y noche despejada."), "astrolabe"],
+  ["Carterismo", "des", V, D("helveczia.Datos._.HurtaObjetosPequenosSiFallaLevanta", "Hurta objetos pequeños. Si falla, levanta sospechas o lo pillan."), "snatch"],
+  ["Ciencia", "int", null, D("helveczia.Datos._.VersadoEnUnaDisciplinaEscogida", "Versado en una disciplina escogida."), "microscope"],
+  [D("helveczia.Datos._.Criptografia", "Criptografía"), "int", VCE, D("helveczia.Datos._.DescifraOPreparaEscritosEnClave", "Descifra o prepara escritos en clave o en otras lenguas. Los vagabundos leen además los símbolos de mendigo."), "rune-stone"],
+  ["Disfraz", "car", null, D("helveczia.Datos._.PreparaYLlevaDisfracesSeTira", "Prepara y lleva disfraces. Se tira cuando se pone en duda."), "duality-mask"],
+  [D("helveczia.UI.ElaborarVeneno", "Elaborar veneno"), "int", VCE, D("helveczia.Datos._.ConfeccionaVenenosSiFallaLaRemesa", "Confecciona venenos. Si falla, la remesa se estropea o la prueba quien la hizo."), "poison-bottle"],
+  [D("helveczia.Datos._.EntrenarAnimales", "Entrenar animales"), "car", null, D("helveczia.Datos._.DomaEnsenaTrucosYCalmaA", "Doma, enseña trucos y calma a las bestias."), "sitting-dog"],
+  ["Equilibrio", "des", V, D("helveczia.Datos._.TerrenoInestableCuerdasFlojasYCornisas", "Terreno inestable, cuerdas flojas y cornisas."), "tightrope"],
+  ["Escalar", "fue", null, D("helveczia.Datos._.ParedesQueSuperanAUnHombre", "Paredes que superan a un hombre común."), "mountain-climbing"],
+  ["Escapismo", "des", V, D("helveczia.Datos._.SeLibraDeLigadurasCadenasY", "Se libra de ligaduras, cadenas y estrecheces."), "breaking-chain"],
+  ["Escuchar", "sab", null, D("helveczia.Datos._.OyeSonidosApenasPerceptiblesYConversacio", "Oye sonidos apenas perceptibles y conversaciones."), "human-ear"],
+  ["Falsificar", "int", V, D("helveczia.Datos._.FalsificaMonedasDocumentosSellosOMercanc", "Falsifica monedas, documentos, sellos o mercancías. Se tira cuando se ponen en duda."), "wax-seal"],
+  ["Juego", "des", null, D("helveczia.Datos._.GanaACartasYDadosY", "Gana a cartas y dados, y nota si otro hace trampas. Destreza o Carisma."), "card-random"],
+  ["Medicina", "sab", null, D("helveczia.Datos._.TrasUnCombateOAccidenteCura", "Tras un combate o accidente cura 1d4 PG, 1d4+2 si es Difícil y 1d4+4 si es Heroica. Trata venenos y enfermedades."), "medical-pack-alt"],
+  ["Montar", "des", null, D("helveczia.Datos._.DirigeLaMonturaEnCombateO", "Dirige la montura en combate o situaciones comprometidas."), "cavalry"],
+  ["Nadar", "fue", null, D("helveczia.Datos._.NadaBienInclusoEnRapidosO", "Nada bien incluso en rápidos o cargando con alguien."), "swimfins"],
+  ["Navegar", "des", null, D("helveczia.Datos._.ManejaYReparaBarcosPequenosBotes", "Maneja y repara barcos pequeños, botes o balsas y evita escollos."), "sailboat"],
+  ["Notar", "sab", null, D("helveczia.Datos._.VeLoQueSoloSeRevela", "Ve lo que solo se revela al experto."), "magnifying-glass"],
+  ["Ocultismo", "int", CE, D("helveczia.Datos._.IdentificaFenomenosMagicosEspiritusYObje", "Identifica fenómenos mágicos, espíritus y objetos mágicos."), "evil-book"],
+  ["Rastrear", "sab", null, D("helveczia.Datos._.SigueRastrosYSacaDeEllos", "Sigue rastros y saca de ellos quién, cuántos, cuándo y a qué paso."), "footprint"],
+  ["Saltar", "fue", null, D("helveczia.Datos._.SaltaObstaculosYQuitaDadosAl", "Salta obstáculos y quita dados al daño por caída: 1 Normal, 2 Difícil, 3 Heroica."), "jump-across"],
+  ["Sigilo", "des", null, D("helveczia.Datos._.MoverseSinRuidoYEsconderCosas", "Moverse sin ruido y esconder cosas, compañeros o a uno mismo."), "cloak-dagger"],
+  ["Supervivencia", "sab", null, D("helveczia.Datos._.OrientarseComerYEncontrarRefugioEn", "Orientarse, comer y encontrar refugio en la espesura."), "campfire"],
+  ["Tasar", "int", null, D("helveczia.Datos._.EstimaElValorDeLasCosas", "Estima el valor de las cosas y detecta falsificaciones."), "price-tag"],
+  ["Trampas", "des", V, D("helveczia.Datos._.ConstruyeDesactivaOSorteaTrampasSi", "Construye, desactiva o sortea trampas. Si falla al desactivar, puede activarse."), "wolf-trap"],
+  ["Leyendas", "sab", [], D("helveczia.Datos._.RecuerdaHistoriasDeLugaresFamiliasY", "Recuerda historias de lugares, familias y organizaciones. Solo con la especialización de vagabundo."), "book-cover"]
 ].map(([nombre, car, clases, texto, glifo]) => ({ nombre, car, clases, texto, glifo }));
 export const habilidad = n => HABILIDADES.find(h => h.nombre === n);
 /** Artesanías y ciencias (28): [1-2, 3-4, 5-6] × 1d12. Con asterisco, usa Inteligencia. */
@@ -173,3 +174,5 @@ export const TRAMPAS = {
 export const RAMAS = [[2, "Las fieras y las aves dieron cuenta de él."], [3, "Se perdió en la espesura y no dejó rastro."], [4, "Lo encontraron con la razón perdida."], [5, "Cayó en manos de saqueadores, o de algo peor. Habrá que liberarlo."], [7, "Lo hallaron vivo al pie de los glaciares, sin nada encima."], [8, "Vagó herido mucho tiempo, pero llegó a su destino."], [9, "Vuelve con un lugar extraño en la memoria."], [99, "Regresa sano y salvo al punto de partida."]];
 export const TIPOS_ITEM = { habilidad: "Habilidad", aptitud: "Aptitud", conjuro: "Conjuro", arma: "Arma", armadura: "Armadura", equipo: "Equipo", estado: "Estado" };
 export const LUGARES_EQUIPO = { equipado: "Equipado", guardado: "Guardado", montura: "Montura" };
+
+registraDatos({ CARACTERISTICAS, SALVACIONES, CD, CLASES, ESPECIALIDADES, APTITUDES_VAGABUNDO, PUEBLOS, FES, HABILIDADES, ARTESANIAS, CIENCIAS, VIRTUDES, ACTOS, GRUPOS, ESTADOS, MODS, PALOS, ESPECIALES, AYUDA_DIABLO, VIAJE, CLIMA, LUGARES, TIPOS_ENCUENTRO, JOYAS, MAGICOS, COMPONENTES, VENENO, TRAMPAS, RAMAS, TIPOS_ITEM, LUGARES_EQUIPO });

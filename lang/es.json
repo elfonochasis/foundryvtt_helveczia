@@ -13,5 +13,1674 @@
       "equipo": "Equipo",
       "estado": "Estado"
     }
+  },
+  "helveczia": {
+    "UI": {
+      "LaCompania": "La compañía",
+      "PedirTirada": "Pedir tirada",
+      "Descansar": "Descansar",
+      "RepartirPx": "Repartir PX",
+      "NuevaAventura": "Nueva aventura",
+      "AbrirLaHojaDeNombre": "Abrir la hoja de {nombre}",
+      "DebeDeudaAlDiablo": ". Debe {deuda} al Diablo",
+      "ValueMaxPg": "{value}/{max} PG",
+      "Ca": "CA",
+      "AsignaACadaJugadorSuPersonaje": "Asigna a cada jugador su personaje y aparecerá aquí.",
+      "ElCamino": "El camino",
+      "Lugar": "Lugar",
+      "Estacion": "Estación",
+      "Encuentro": "Encuentro",
+      "HayEncuentroConUn1En": "Hay encuentro con un 1 en 1d6",
+      "Probar16": "Probar 1/6",
+      "HayEncuentroCon1O2": "Hay encuentro con 1 o 2 en 1d6",
+      "Probar26": "Probar 2/6",
+      "Clima": "Clima",
+      "Acampar": "Acampar",
+      "PoblarHexagono": "Poblar hexágono",
+      "Persecucion": "Persecución",
+      "Caida": "Caída",
+      "SeparadoDeLaCompania": "Separado de la compañía",
+      "LeguasPorDiaUnaLeguaSon": "Leguas por día. Una legua son 5 km",
+      "Terreno": "Terreno",
+      "APie": "A pie",
+      "ACaballo": "A caballo",
+      "EnBarco": "En barco",
+      "TesorosTrampasYVenenos": "Tesoros, trampas y venenos",
+      "TipoDeTesoro": "Tipo de tesoro",
+      "TirarTesoro": "Tirar tesoro",
+      "Trampa": "Trampa",
+      "AtacaALaFichaMarcada": "Ataca a la ficha marcada",
+      "ActivarTrampa": "Activar trampa",
+      "ElaborarVeneno": "Elaborar veneno",
+      "Nombres": "Nombres",
+      "Nacion": "Nación",
+      "SeisParejasAlAzar": "Seis parejas al azar",
+      "ClaseNivelNivel": "{clase}, nivel {nivel}",
+      "Alcance": "Alcance",
+      "Duracion": "Duración",
+      "Area": "Área",
+      "Salvacion": "Salvación",
+      "ManualPagPag": "Manual, pág. {pag}.",
+      "SinModificadores": "Sin modificadores",
+      "ContraCd": ", contra {cd}",
+      "DanoNoLetal": "Daño no letal",
+      "Dano": "Daño",
+      "Nombre": "Nombre",
+      "Mujer": "Mujer",
+      "NombreAlAzar": "Nombre al azar",
+      "TirarTodoDeNuevo": "Tirar todo de nuevo",
+      "Caracteristicas": "Características",
+      "N4d6SinElMenorEnOrden": "4d6 sin el menor, en orden. Quédate con una de las series.",
+      "TirarUnaTerceraSerieSiEl": "Tirar una tercera serie, si el director lo permite",
+      "Clase": "Clase",
+      "N1dDgDePgPorNivel": "1d{dg} de PG por nivel. Armadura: {armadura}. Armas: {armas}.",
+      "Nivel": "Nivel",
+      "Especializacion": "Especialización",
+      "TipoDeArma": "Tipo de arma",
+      "LibroDeConjurosBaseDeNivel": "Libro de conjuros: {base} de nivel 1 y {libres} niveles más a repartir ({unos} de nivel 1).",
+      "DeNivel2": "De nivel 2",
+      "DeNivel3": "De nivel 3",
+      "PuebloYFe": "Pueblo y fe",
+      "Fe": "Fe",
+      "Predestinado": "Predestinado",
+      "Habilidades": "Habilidades",
+      "ElegidasDeTotal": "{elegidas} de {total}",
+      "Artesania": "Artesanía",
+      "Ciencia": "Ciencia",
+      "Fortuna": "Fortuna",
+      "Virtud": "Virtud",
+      "Repetir": "Repetir",
+      "Pg": "PG",
+      "Taleros": "Táleros",
+      "Ataque": "Ataque",
+      "CercaLejos": "cerca / lejos",
+      "PedirPrestamoTaPrestadosYDeber": "Pedir {prestamo} tá prestados y deber el doble",
+      "ArmasConLasQueEmpieza": "Armas con las que empieza",
+      "CrearPersonaje": "Crear personaje",
+      "DanoDano": "Daño: {dano}.",
+      "ContraBlanco": "Contra {blanco}",
+      "SinBlancoMarcaUnaFichaPara": "Sin blanco: marca una ficha para comparar con su CA",
+      "Golpe": "Golpe",
+      "ModificadorAlAtaque": "Modificador al ataque",
+      "ModificadorAlDano": "Modificador al daño",
+      "CaDelBlanco": "CA del blanco",
+      "CaSiSeSabe": "CA, si se sabe",
+      "QuienLaVe": "Quién la ve",
+      "ADosManos": "A dos manos",
+      "Arrojarla": "Arrojarla",
+      "AtaqueFurtivoFurtD6": "Ataque furtivo: +{furt}d6",
+      "PreparadaContraUnaCargaDanoDoble": "Preparada contra una carga: daño doble",
+      "NoLetal": "No letal",
+      "Dificultad": "Dificultad",
+      "OtrosModificadores": "Otros modificadores",
+      "SeTira": "Se tira",
+      "CambiarLaImagen": "Cambiar la imagen",
+      "ManualPagPagina": ". Manual, pág. {pagina}",
+      "Comprar": "Comprar",
+      "DelManual": "Del manual",
+      "Caracteristica": "Característica",
+      "BonificadorPropio": "Bonificador propio",
+      "OficioODisciplina": "Oficio o disciplina",
+      "QuePermite": "Qué permite",
+      "Efecto": "Efecto",
+      "Curacion": "Curación",
+      "UsosDeComponentes": "Usos de componentes",
+      "PreparacionNotable": "Preparación notable",
+      "Componentes": "Componentes",
+      "UnFinalSignificaQueLosMaximos": "Un + final significa que los máximos se repiten y suman",
+      "CriticoDesde": "Crítico desde",
+      "Multiplicador": "Multiplicador",
+      "Manos": "Manos",
+      "Tipo": "Tipo",
+      "Magia": "Magia",
+      "APruebasDeCombate": "A pruebas de combate",
+      "AlcanceEnMetros": "Alcance en metros",
+      "RecargaEnMediasRondas": "Recarga en medias rondas",
+      "Municion": "Munición",
+      "Pesada": "Pesada",
+      "Complemento": "Complemento",
+      "Escudo": "Escudo",
+      "Grupo": "Grupo",
+      "Cantidad": "Cantidad",
+      "CabenPorEspacio": "Caben por espacio",
+      "EspaciosQueOcupa": "Espacios que ocupa",
+      "DondeVa": "Dónde va",
+      "PrecioEnGroschen": "Precio en groschen",
+      "Activo": "Activo",
+      "RondasQueQuedan": "Rondas que quedan",
+      "Notas": "Notas",
+      "Estados": "Estados",
+      "QuitarLabel": "Quitar {label}",
+      "QuedanRondasRondas": "Quedan {rondas} rondas.",
+      "Suspender": "Suspender",
+      "Activar": "Activar",
+      "TerminarNombre": "Terminar {nombre}",
+      "Terminar": "Terminar",
+      "EstePersonajeAunEstaEnBlanco": "Este personaje aún está en blanco.",
+      "VirtudVirtudDe21": "Virtud: {virtud} de 21",
+      "Pecado": "Pecado",
+      "Sacramento": "Sacramento",
+      "BuenaObra": "Buena obra",
+      "CambiarElRetrato": "Cambiar el retrato",
+      "PuntosDeGolpeActuales": "Puntos de golpe actuales",
+      "Escribe5ParaRestarO5": "Escribe -5 para restar o +5 para sumar",
+      "DeMaxPg": "de {max} PG",
+      "Muerto": "Muerto",
+      "InconscienteMuereA5": "Inconsciente. Muere a -5",
+      "NoletalNoLetalesSeCuranCon": "{noLetal} no letales: se curan con unas horas",
+      "Toque": "Toque",
+      "Desprev": "Desprev.",
+      "Acciones": "Acciones",
+      "Listo": "Listo",
+      "Editar": "Editar",
+      "Valor": "Valor",
+      "Perdida": "Perdida",
+      "TiradasDeSalvacion": "Tiradas de salvación",
+      "Iniciativa": "Iniciativa",
+      "Combate": "Combate",
+      "DesarmarDerribarAgarrar": "Desarmar, derribar, agarrar...",
+      "PruebaDeCombate": "Prueba de combate",
+      "Compendio": "Compendio",
+      "AnadirArma": "Añadir arma",
+      "SegundoAtaque": "Segundo ataque",
+      "DeBase": "de base",
+      "AtaqueBasePasadoACa": "Ataque base pasado a CA:",
+      "Quitar1ALaGuardia": "Quitar 1 a la guardia",
+      "Pasar1ALaGuardia": "Pasar 1 a la guardia",
+      "AtacarConNombre": "Atacar con {nombre}",
+      "Atacar": "Atacar",
+      "Recargar": "Recargar",
+      "AtacarConMayusculasSinPreguntar": "Atacar. Con mayúsculas, sin preguntar",
+      "Guardar": "Guardar",
+      "Empunar": "Empuñar",
+      "EliminarNombre": "Eliminar {nombre}",
+      "SinArmasArrastraUnaDesdeEl": "Sin armas. Arrastra una desde el compendio.",
+      "PesadaSoloCuenta1DeDestreza": "Pesada: solo cuenta 1 de Destreza y sobrecarga",
+      "Quitarse": "Quitarse",
+      "Ponerse": "Ponerse",
+      "Aprender": "Aprender",
+      "AbrirNombre": "Abrir {nombre}",
+      "SinHabilidadesEntrenadas": "Sin habilidades entrenadas.",
+      "SinEntrenarLength": "Sin entrenar ({length})",
+      "HabilidadesEspeciales": "Habilidades especiales",
+      "AnadirEspecializacion": "Añadir especialización",
+      "SuerteDelViajeroUsosDeMax": "Suerte del viajero: {usos} de {max} usos esta aventura.",
+      "DestinoAciagoDeEstaAventura2": "Destino aciago de esta aventura: -2 a {aciaga}.",
+      "Conjuros": "Conjuros",
+      "Memorizar": "Memorizar",
+      "Sanar": "Sanar",
+      "Exorcizar": "Exorcizar",
+      "NivelN": "Nivel {n}",
+      "ConSuExtra": "con su extra",
+      "FaltaElExtra": "falta el extra",
+      "LanzarNombre": "Lanzar {nombre}",
+      "Lanzar": "Lanzar",
+      "NivelNivel": "Nivel {nivel}",
+      "ComponentesUsos": ". Componentes: {usos}",
+      "ComponentesDeNombre": "Componentes de {nombre}",
+      "ConseguirComponentes": "Conseguir componentes",
+      "CopiarNombre": "Copiar {nombre}",
+      "CopiarAOtroLibro": "Copiar a otro libro",
+      "ArrastraConjurosDesdeElCompendio": "Arrastra conjuros desde el compendio.",
+      "RecuperarLosExtraGastadosUnaVez": "Recuperar los extra gastados (una vez por semana)",
+      "Experiencia": "Experiencia",
+      "Px": "PX",
+      "DeSigParaSubir": "de {sig} para subir",
+      "NivelMaximo": "Nivel máximo",
+      "SubirDeNivel": "Subir de nivel",
+      "ReponeLosUsosPorAventura": "Repone los usos por aventura",
+      "EmpezarOtraAventura": "Empezar otra aventura",
+      "Riquezas": "Riquezas",
+      "N1TaleroSon10PfenningsO": "1 tálero son 10 pfennings o 100 groschen",
+      "Pfennings": "Pfennings",
+      "Groschen": "Groschen",
+      "Deuda": "Deuda",
+      "Equipamiento": "Equipamiento",
+      "AnadirObjeto": "Añadir objeto",
+      "CargaTotalDeMaxObjetos": "Carga: {total} de {max} objetos.",
+      "Sobrecargado2AAgilidadIniciativaY": "Sobrecargado: -2 a Agilidad, iniciativa y rapidez.",
+      "De8": "de 8",
+      "CambiarDeSitioNombre": "Cambiar de sitio {nombre}",
+      "PasarAOtroSitio": "Pasar a otro sitio",
+      "GastarNombre": "Gastar {nombre}",
+      "UsarCuraCuraPg": "Usar: cura {cura} PG",
+      "GastarUno": "Gastar uno",
+      "CantidadDeNombre": "Cantidad de {nombre}",
+      "Nada": "Nada.",
+      "LaBibliaYLaBaraja": "La Biblia y la baraja",
+      "LaSantaBiblia": "La Santa Biblia",
+      "UsosEstaAventuraBiblia": "Usos esta aventura: {biblia}.",
+      "AbrirlaAlAzar": "Abrirla al azar",
+      "LaBibliaDelDiablo": "La Biblia del Diablo",
+      "PulsaSiEncajaConLaSituacion": ". Pulsa si encaja con la situación",
+      "NoLeDebeNadaAlDiablo": "No le debe nada al Diablo.",
+      "PedirAyuda": "Pedir ayuda",
+      "HacerTrampas": "Hacer trampas",
+      "SaldarLaDeuda": "Saldar la deuda",
+      "Datos": "Datos",
+      "NivelDeLabel": "Nivel de {label}",
+      "EspecializacionDeGuerrero": "Especialización de guerrero",
+      "ArmaPredilectaNivel1": "Arma predilecta, nivel 1",
+      "Nivel3": "Nivel 3",
+      "Nivel5": "Nivel 5",
+      "SiRepiteArma": "Si repite arma",
+      "Pueblo": "Pueblo",
+      "PgSacadosEnLosDados": "PG sacados en los dados",
+      "OtrosPg": "Otros PG",
+      "AjusteALaCa": "Ajuste a la CA",
+      "AjusteAlAtaque": "Ajuste al ataque",
+      "AjusteALaIniciativa": "Ajuste a la iniciativa",
+      "AjusteABravura": "Ajuste a Bravura",
+      "AjusteAAgilidad": "Ajuste a Agilidad",
+      "AjusteATentacion": "Ajuste a Tentación",
+      "Oficio": "Oficio",
+      "Aspecto": "Aspecto",
+      "RehacerConElAsistente": "Rehacer con el asistente",
+      "VidaYMilagros": "Vida y milagros",
+      "ObrasYPecadosLength": "Obras y pecados ({length})",
+      "BorrarLaAnotacionTexto": "Borrar la anotación {texto}",
+      "NivelNiveltextoPxPx": "Nivel {nivelTexto}. {px} PX",
+      "TirarPgYVirtud": "Tirar PG y Virtud",
+      "CurarDelTodo": "Curar del todo",
+      "Ataques": "Ataques",
+      "AnadirAtaque": "Añadir ataque",
+      "Bono": "Bono",
+      "Veces": "Veces",
+      "Critico": "Crítico",
+      "Mult": "Mult.",
+      "Nota": "Nota",
+      "QuitarNombre": "Quitar {nombre}",
+      "SinDano": "sin daño",
+      "NoAtaca": "No ataca.",
+      "AnadirHabilidad": "Añadir habilidad",
+      "Habilidad": "Habilidad",
+      "SumaElBonificadorDeNivel": "Suma el bonificador de nivel",
+      "PruebaDeCaracteristica": "Prueba de característica",
+      "BonificadorDeNivel": "Bonificador de nivel",
+      "Asteriscos": "Asteriscos",
+      "PgMaximos": "PG máximos",
+      "TiradaDeVirtud": "Tirada de Virtud",
+      "Numero": "Número",
+      "LaFichaEs": "La ficha es",
+      "MoralDe2A2": "Moral, de -2 a 2",
+      "Tesoro": "Tesoro",
+      "Especial": "Especial",
+      "PedirSalvacionContraSuVeneno": "Pedir salvación contra su veneno",
+      "NumeroNumero": "Número: {numero}.",
+      "TesoroTesoro": "Tesoro: {tesoro}.",
+      "UnidadDeHombresMoralMoral": "Unidad de {hombres}, moral {moral}.",
+      "HelvecziaPersonaje": "Helvéczia: personaje",
+      "HelvecziaMonstruoOPnj": "Helvéczia: monstruo o PNJ",
+      "HelvecziaObjeto": "Helvéczia: objeto",
+      "AplicarElDanoAMonstruosY": "Aplicar el daño a monstruos y PNJ",
+      "CuandoUnAtaqueAciertaAUna": "Cuando un ataque acierta a una ficha marcada, el daño se aplica solo y se puede deshacer desde el chat. Los personajes siempre lo aplican desde el botón.",
+      "TirarLosPgYLaVirtud": "Tirar los PG y la Virtud al colocar una ficha",
+      "CadaMonstruoOPnjQueLlega": "Cada monstruo o PNJ que llega a una escena tira sus PG (1d8 por nivel) y su Virtud.",
+      "ImportarDeTuManual": "Importar de tu manual",
+      "ElegirPdf": "Elegir PDF",
+      "SacaDeTuPropioPdfLos": "Saca de tu propio PDF los textos íntegros de conjuros, monstruos y objetos, las tablas literarias y la aventura. El sistema no los incluye.",
+      "AlmanaqueDelDirector": "Almanaque del director",
+      "SeleccionaLaFichaDeTuPersonaje": "Selecciona la ficha de tu personaje.",
+      "NameNoTieneNombre": "{name} no tiene «{nombre}».",
+      "DestinoAciago": "Destino aciago",
+      "EnEstaAventuraTiene2A": "En esta aventura tiene -2 a las salvaciones de {label}.",
+      "CompaniaDeMP": "Compañía de {m}: {p}.",
+      "LosAcompananPSeguidores": "Los acompañan {p} seguidores.",
+      "Taleros2": "táleros",
+      "TalerosEnCartasDeCredito": "táleros en cartas de crédito",
+      "Tipo2": "tipo",
+      "Tipos": "tipos",
+      "EquipoOCuriosidadesNP": "Equipo o curiosidades: {n} {p}",
+      "MagicoP": "Mágico: {p}",
+      "PConMecanismo": "{p}, con mecanismo",
+      "TDeDobleTa": "{t} de {doble} tá",
+      "BotiquinMedicinal": "Botiquín medicinal",
+      "MiscelaneaMagica": "Miscelánea mágica",
+      "SeleccionaLaFichaDeQuienSe": "Selecciona la ficha de quien se lo queda.",
+      "Botin": "Botín",
+      "NameGuardaLasMonedasYLas": "{name} guarda las monedas y las cartas de crédito.",
+      "SinClase": "Sin clase",
+      "PrimaveraAvanzadaOVerano": "Primavera avanzada o verano",
+      "OtonoOPrimaveraTemprana": "Otoño o primavera temprana",
+      "Invierno": "Invierno",
+      "Alemanes": "Alemanes",
+      "Italianos": "Italianos",
+      "Franceses": "Franceses",
+      "PedirUnaTirada": "Pedir una tirada",
+      "Que": "Qué",
+      "ElDirectorPideUnaTirada": "El director pide una tirada",
+      "TirarT": "Tirar {t}",
+      "NoHayPersonajesDeJugadores": "No hay personajes de jugadores.",
+      "RepartirExperiencia": "Repartir experiencia",
+      "NivelesDeRetosYOponentesColectivos": "Niveles de retos y oponentes colectivos",
+      "PxSueltosParaTodos": "PX sueltos para todos",
+      "PorHedonismo5PxPorPfenning": "Por hedonismo, 5 PX por pfenning malgastado.",
+      "PuedeSubirDeNivel": " Puede subir de nivel.",
+      "EmpiezaUnaAventura": "Empieza una aventura",
+      "SeReponenLaSuerteDelViajero": "Se reponen la Suerte del viajero, la suerte de David, la Santa Biblia y los exorcismos, y el destino aciago de los húngaros se tirará de nuevo.",
+      "Carta": "carta",
+      "Cartas": "cartas",
+      "NameAunDebeLengthPAl": "{name} aún debe {length} {p} al Diablo.",
+      "ElTiempoDeHoy": "El tiempo de hoy",
+      "PruebaDeEncuentro": "Prueba de encuentro",
+      "NadaOcurre": "Nada ocurre.",
+      "SeleccionaLaFichaDeQuienBusca": "Selecciona la ficha de quien busca dónde acampar.",
+      "BuscarDondeAcampar": "Buscar dónde acampar",
+      "LaNoche": "La noche",
+      "EncuentroEnLaPGuardia": "Encuentro en la {p} guardia.",
+      "LaNochePasaSinNadaResenable": "La noche pasa sin nada reseñable.",
+      "NPruebasDeEncuentro": "{n} pruebas de encuentro.",
+      "Prueba": "prueba",
+      "Pruebas": "pruebas",
+      "NPDeEncuentroEstaNoche": "{n} {p} de encuentro esta noche.",
+      "LaCompaniaEstaCompletamenteASalvo": "La compañía está completamente a salvo.",
+      "RuinaUnLugarFisicoDeInteres": "Ruina: un lugar físico de interés.",
+      "GuaridaUnaGranjaFamiliar": "Guarida: una granja familiar.",
+      "BestiasSalvajes": "Bestias salvajes",
+      "LosMuertos": "Los muertos",
+      "AmigosDelDiablo": "Amigos del Diablo",
+      "Curiosums": "Curiosums",
+      "CosasMaravillosas": "Cosas maravillosas",
+      "GuaridaP": "Guarida: {p}.",
+      "SecundariaT": "Secundaria. {t}",
+      "Hexagono": "Hexágono",
+      "NadaFijoEnEsteHexagono": "Nada fijo en este hexágono.",
+      "ATravesDeRamasYArbustos": "A través de ramas y arbustos",
+      "CampoATraves": "Campo a través",
+      "EsUnCamino": "Es un camino",
+      "EsUnCaminoPrincipal": "Es un camino principal",
+      "VirtudAltaOBaja": "Virtud alta o baja",
+      "TiraTodaLaCompaniaJunta": "Tira toda la compañía junta",
+      "LaCompaniaSePierdeEnLos": "La compañía se pierde en los bosques infinitos y sigue sus aventuras en un lugar desconocido.",
+      "ResultadoT": "Resultado: {t}.",
+      "TesoroTipoP": "Tesoro {tipo}: {p}",
+      "NoHayNadaDeValor": "No hay nada de valor.",
+      "QuedarseLasMonedas": "Quedarse las monedas",
+      "ElaborarUnVeneno": "Elaborar un veneno",
+      "DadosDeDanoSumandoLosDos": "Dados de daño, sumando los dos efectos",
+      "EfectosEspeciales": "Efectos especiales",
+      "InhaladoODeContacto1": "Inhalado o de contacto: 1",
+      "InsipidoOInodoro1": "Insípido o inodoro: 1",
+      "EfectosFunestosParalisisCeguera2Cada": "Efectos funestos (parálisis, ceguera...): 2 cada uno",
+      "PotenteConSalvacionDificil2": "Potente, con salvación Difícil: 2",
+      "VenenoDePPuntos": "Veneno de {p} puntos",
+      "ElaborarVenenoPMateriasPrimasMaterias": "Elaborar veneno, {p}. Materias primas: {materias}. Preparado: {final}.",
+      "Elaborarlo": "Elaborarlo",
+      "HelvecziosValorValor2": "Helvéczios: {valor} / {valor2}",
+      "AlturaEnPies10Son3": "Altura en pies (10' son 3 m)",
+      "DadosQueEvitaSaltar1Normal": "Dados que evita (Saltar: 1 Normal, 2 Difícil, 3 Heroica)",
+      "CaeSinHacerseDano": "Cae sin hacerse daño.",
+      "TotalDeDano": "{total} de daño.",
+      "AplicarTotal": "Aplicar {total}",
+      "AtaqueAtaquePTotalDeDano": "Ataque {ataque}{p}: {total} de daño.",
+      "OLaMitadSiSalva": ", o la mitad si salva",
+      "SiNoSalva": " si no salva",
+      "TotalDeDanoP": "{total} de daño{p}.",
+      "SalvarLabel": "Salvar: {label}",
+      "AplicarLaMitadP": "Aplicar la mitad ({p})",
+      "VenenoBravuraNormal": "Veneno: Bravura Normal",
+      "ContraNombre": "Contra {nombre}.",
+      "LosFugitivosSeZafanDeSus": "Los fugitivos se zafan de sus perseguidores.",
+      "LosPerseguidoresLosAlcanzan": "Los perseguidores los alcanzan.",
+      "NadieSacaVentajaTrasTresRondas": "Nadie saca ventaja. Tras tres rondas sin alcanzarlos, quedan atrás.",
+      "FugitivosAPerseguidoresB": "Fugitivos {a}, perseguidores {b}.",
+      "SeleccionaLaFichaDeQuienLo": "Selecciona la ficha de quien lo elabora.",
+      "ConsiguePDosis": "Consigue {p} dosis.",
+      "SePierdenLosMaterialesNoSirve": "Se pierden los materiales, no sirve o lo prueba quien lo hizo.",
+      "EspecializacionDeVagabundo": "Especialización de vagabundo",
+      "Cual": "Cuál",
+      "YaHaElegidoTodasSusArmas": "Ya ha elegido todas sus armas predilectas.",
+      "ArmaPredilecta": "Arma predilecta",
+      "SiRepiteTipo": "Si repite tipo",
+      "N3AlDano": "+3 al daño",
+      "AprenderUnaHabilidad": "Aprender una habilidad",
+      "OficioODisciplinaSiEsArtesania": "Oficio o disciplina, si es Artesanía o Ciencia",
+      "TerminaElEfectoSobreName": "Termina el efecto sobre {name}.",
+      "NuevoPersonaje": "Nuevo personaje",
+      "AltaNoblezaDeIncognitoConPosesiones": "Alta nobleza, de incógnito, con posesiones por {p} tá.",
+      "NobleCunaTierrasYUnPequeno": "Noble cuna: tierras y un pequeño castillo por {p} tá, seguramente con problemas y deudas.",
+      "FuerzaYConstitucion": "Fuerza y Constitución",
+      "Destreza": "Destreza",
+      "Sabiduria": "Sabiduría",
+      "Inteligencia": "Inteligencia",
+      "HaciaLaAltaVirtud": "Hacia la alta Virtud",
+      "HaciaLaBajaVirtud": "Hacia la baja Virtud",
+      "Nivel2LoHabitual": "Nivel 2, lo habitual",
+      "Nivel1": "Nivel 1",
+      "ArtesaniaAlAzarPCon2": "Artesanía al azar: {p}, con +2 y rango de oficial",
+      "CienciasAlAzarP": "Ciencias al azar: {p}",
+      "Bomba": "Bomba",
+      "Canon": "Cañón",
+      "BarrilDePolvora": "Barril de pólvora",
+      "Puno": "Puño",
+      "LuchaLibreSinRestricciones": "Lucha libre (sin restricciones)",
+      "SoloPuedeElegirTotal": "Solo puede elegir {total}.",
+      "RopaDePlebeyo": "Ropa de plebeyo",
+      "PolvoraYBalas": "Pólvora y balas",
+      "Flechas": "Flechas",
+      "Virotes": "Virotes",
+      "Cebolla": "Cebolla",
+      "LibroNormal": "Libro normal",
+      "LibroDeConjuros": "Libro de conjuros",
+      "LibroCientifico": "Libro científico",
+      "UnVagabundoEligeDosEspecializaciones": "Un vagabundo elige dos especializaciones.",
+      "LasHabilidadesDeVagabundoNoPueden": "Las habilidades de vagabundo no pueden gastarse en Ciencia ni Artesanía.",
+      "DebeDeudaTaEnUnPlazo": "Debe {deuda} tá en un plazo corto.",
+      "LosConjurosInicialesHanSalidoAl": "Los conjuros iniciales han salido al azar.",
+      "NameSeEchaALosCaminos": "{name} se echa a los caminos",
+      "LabelPDeNivelNivel": "{label} {p} de nivel {nivel}.",
+      "AltaVirtud": "Alta Virtud",
+      "ArmaduraMagica": "Armadura mágica",
+      "ArmaduraDeLaVirtud": "Armadura de la Virtud",
+      "DiasDeDescanso": "Días de descanso",
+      "ComidaCopiosaBanoCalienteUOtro": "Comida copiosa, baño caliente u otro placer: 1d3 PG",
+      "PasaUnaSemanaIntentaRecuperarLos": "Pasa una semana: intenta recuperar los conjuros extra",
+      "Con0DiasSonUnasHoras": "Con 0 días son unas horas: basta para curar el daño no letal.",
+      "DescansaLaCompania": "Descansa la compañía",
+      "MisaDelDomingoSeRenuevaEl": "Misa del domingo: se renueva el poder de sanar",
+      "DescansarName": "Descansar, {name}",
+      "SeBebeUnaBotellaDeLicor": "Se bebe una botella de licor: +2 a Bravura",
+      "ChampanOVodka3ABravura": "Champán o vodka: +3 a Bravura",
+      "SeRenuevaSuPoderDeSanar": "Se renueva su poder de sanar.",
+      "AntesEranDeDanoNoLetal": " {antes} eran de daño no letal.",
+      "RecuperaAntesPgAhoraDeMax": "Recupera {antes} PG ({ahora} de {max}).{p}",
+      "Dia": "día",
+      "Dias": "días",
+      "DescansaDiasP": "Descansa {dias} {p}",
+      "UnasHorasDeDescanso": "Unas horas de descanso",
+      "SacramentosName": "Sacramentos, {name}",
+      "VirtudVirtudCambio": "Virtud {virtud} ({cambio}).",
+      "Y1MasPorItaliano": ", y 1 más por italiano",
+      "ObraVirtuosa": "Obra virtuosa",
+      "EjemplosDelManual": "Ejemplos del manual",
+      "Otro": "Otro",
+      "OEscribelo": "O escríbelo",
+      "PuntosSiEsOtro": "Puntos, si es otro",
+      "RompeSusVotosDeClerigo1": "Rompe sus votos de clérigo: 1 punto más",
+      "VirtudVirtudCambioP": "Virtud {virtud} ({cambio}): {p}.",
+      "NadiePasaDelNivel6": "Nadie pasa del nivel 6.",
+      "SubirANivelNuevoName": "Subir a nivel {nuevo}, {name}",
+      "LeFaltanFaltanPxParaEl": "Le faltan {faltan} PX para el nivel {nuevo}.",
+      "NivelEn": "Nivel en",
+      "N1AUnaCaracteristicaMaximo18": "+1 a una característica (máximo 18)",
+      "DadoDePg1dDgTotal": "Dado de PG: 1d{dg} = {total}. PG máximos: {max}.",
+      "EligeUnaEspecializacionDeGuerrero": "Elige una especialización de guerrero.",
+      "EligeDosEspecializacionesDeVagabundo": "Elige dos especializaciones de vagabundo.",
+      "GanaDosCienciasAlAzarY": "Gana dos Ciencias al azar y un libro de conjuros.",
+      "YaPuedeAprenderConjurosEnLugares": "Ya puede aprender conjuros en lugares sagrados.",
+      "ElegirEspecializacion": "Elegir especialización",
+      "ElegirDosEspecializaciones": "Elegir dos especializaciones",
+      "AprendeUnaHabilidadMas": "Aprende una habilidad más.",
+      "EligeOtroTipoDeArmaPredilecta": "Elige otro tipo de arma predilecta.",
+      "ElegirArmaPredilecta": "Elegir arma predilecta",
+      "EligeUnaTerceraEspecializacionDeVagabund": "Elige una tercera especialización de vagabundo.",
+      "MemorizaPConjuros": "Memoriza {p} conjuros.",
+      "PuedeObtenerUnDoctorado6Puntos": "Puede obtener un doctorado: 6 puntos a repartir entre Ciencias (3 como mucho en cada una) o una nueva.",
+      "SeConvierteEnMaestroDeSu": "Se convierte en maestro de su oficio.",
+      "NivelNuevo": "Nivel {nuevo}",
+      "CartaTapada": "Carta tapada",
+      "NecesitaUnaBarajaDeCartasEn": "Necesita una baraja de cartas en su equipo.",
+      "PonerLasCartasSobreElCorazon": "Poner las cartas sobre el corazón",
+      "AlAcabarLaAventuraHabraQue": "Al acabar la aventura habrá que saldar la deuda en la encrucijada.",
+      "NameEscondeNPSobreEl": "{name} esconde {n} {p} sobre el corazón. {p2}",
+      "LaManoDelDiablo": "La mano del Diablo",
+      "VuelveALaBarajaP": " (vuelve a la baraja {p})",
+      "SiAlgunaCartaEncajaConLa": "Si alguna carta encaja con la situación en que se pidió ayuda, descártala desde la hoja sin coste.",
+      "NombreEncajaConLaSituacionY": "{nombre}: encaja con la situación y vuelve a la baraja sin coste.",
+      "NoLeDebeNingunaCartaAl": "No le debe ninguna carta al Diablo.",
+      "HacerTrampasAlDiablo": "Hacer trampas al Diablo",
+      "MirarUnaCarta": "Mirar una carta",
+      "PCartaP2": "{p}.ª carta{p2}",
+      "ValePuntosPuntosCierraloParaQuedartela": "Vale {puntos} puntos. Ciérralo para quedártela, o cámbiala por otra sin verla.",
+      "VeintiunoInvitaLaCasa": "Veintiuno: invita la casa",
+      "TPuntosElDiabloCobra": "{t} puntos: el Diablo cobra",
+      "RecuperaLasCartasSinPagarNi": "Recupera las cartas sin pagar ni sufrir consecuencias.",
+      "DebeHacerleUnGranServicioVender": "Debe hacerle un gran servicio, vender su alma por contrato o irse derecho al Infierno.",
+      "SaldarLaDeudaCartaPDe": "Saldar la deuda: carta {p} de {length}",
+      "PagaCon": "Paga con",
+      "PecadosPuntosDeVirtud": "Pecados: puntos de Virtud",
+      "TalerosCincoVeces": "Táleros, cinco veces",
+      "TalerosDiezVeces": "Táleros, diez veces",
+      "Plata": "Plata",
+      "OfreceSinVerlaLasCartasValen": "Ofrece sin verla. Las cartas valen 1 o 3; si igualas o superas el valor, el Diablo acepta y se queda la oferta entera.",
+      "DeudaConElDiabloNombre": "Deuda con el Diablo: {nombre}",
+      "NoTieneTantoDinero": "No tiene tanto dinero.",
+      "NoBastaElDirectorDecideQue": "No basta: el director decide qué pide el Diablo.",
+      "EnLaEncrucijada": "En la encrucijada",
+      "AunDebeLengthP": "Aún debe {length} {p}.",
+      "DeudaSaldada": "Deuda saldada.",
+      "NecesitaUnaBibliaEnSuEquipo": "Necesita una Biblia en su equipo.",
+      "UnaVez": "una vez",
+      "ConPSoloPuedeAbrirlaP2": "Con {p} solo puede abrirla {p2} por aventura.",
+      "YEsDelViejoTestamento": "y es del Viejo Testamento, ",
+      "AbreElLibroPorDondeSe": "Abre el libro por donde se separe y lee el primer versículo en que se posen los ojos. Si el director lo ve aplicable, {p}salva a la compañía del peligro o lo mitiga. Lleva una ronda completa.",
+      "UsosEstaAventuraPDeMax": "Usos esta aventura: {p} de {max}.",
+      "EliminarName": "Eliminar {name}",
+      "EliminarNameDeName2": "¿Eliminar «{name}» de {name2}?",
+      "SeleccionaLaFichaDeQuienCompra": "Selecciona la ficha de quien compra.",
+      "ComprarName": "Comprar {name}",
+      "Cuantos": "Cuántos",
+      "NameTienePCuestaPrecio": "{name} tiene {p}. Cuesta {precio}.",
+      "NoLeLlegaSonN": "No le llega: son {n}.",
+      "Servicios": "Servicios",
+      "Edificios": "Edificios",
+      "NamePagaNPorName2P": "{name} paga {n} por {name2}{p}.",
+      "NoLeQuedaName": "No le queda {name}.",
+      "SeReponenLosUsosPorAventura": "Se reponen los usos por aventura.",
+      "NoLetal2": "no letal",
+      "Formacion": "formación",
+      "Leyendas": "Leyendas",
+      "VuelveALaBarajaP2": ". Vuelve a la baraja {p}",
+      "CuerpoACuerpo": "Cuerpo a cuerpo",
+      "N1AlAtaqueYSuerteEn": "+1 al ataque y suerte en cartas y dados. No aprende conjuros de clérigo.",
+      "NiVentajasNiAtaduras": "Ni ventajas ni ataduras.",
+      "N1ALasSalvacionesNoAprende": "+1 a las salvaciones. No aprende conjuros de estudiante.",
+      "BibliaDeVirtud": "{biblia} de {virtud}",
+      "Ninguna": "Ninguna",
+      "SinIndicar": "Sin indicar",
+      "Sigilo": "Sigilo",
+      "VecesPorRonda": "{veces} por ronda",
+      "Individuo": "Individuo",
+      "Una": "Una",
+      "UnaODos": "Una o dos",
+      "Dos": "Dos",
+      "Clerigo": "Clérigo",
+      "Estudiante": "Estudiante",
+      "Ambos": "Ambos",
+      "PuedeSerNoLetal": "Puede ser no letal",
+      "IgnoraLaArmadura": "Ignora la armadura",
+      "DobleContraQuienCarga": "Doble contra quien carga",
+      "N2CaEnFormacion": "+2 CA en formación",
+      "FallaConUn1": "Falla con un 1",
+      "DanaAVarios": "Daña a varios",
+      "SeGastaAlUsarla": "Se gasta al usarla",
+      "ConAltaVirtudNoSePueden": "Con alta Virtud no se pueden aprender conjuros de estudiante.",
+      "ConBajaVirtudNoSePueden": "Con baja Virtud no se pueden aprender conjuros de clérigo.",
+      "Dificil": " Difícil",
+      "SalvarNP": "Salvar: {n}{p}",
+      "DanoActor": "Daño {actor}",
+      "CurarActor": "Curar {actor}",
+      "AplicarEfecto": "Aplicar efecto",
+      "Tirar": "Tirar",
+      "ClerigoYEstudiante": "Clérigo y estudiante",
+      "NameNoEstaEnLaMemoria": "{name} no está en la memoria.",
+      "LanzarName": "Lanzar {name}",
+      "ElManualNoLosIndica": "el manual no los indica",
+      "ExtraSinComponentesSiSonCorrientes": "Extra sin componentes, si son corrientes: pide Tentación",
+      "ComponentesP": "Componentes: {p}",
+      "LoHanHeridoOInterrumpidoO": "Lo han herido o interrumpido, o lanza en plena acción: pide Tentación",
+      "EnSueloSagradoPideTentacion": "En suelo sagrado: pide Tentación",
+      "LoLanzaComoLegoPideTentacion": "Lo lanza como lego: pide Tentación",
+      "FaltanComponentesParaName": "Faltan componentes para {name}.",
+      "SoloLosConjurosExtraPuedenPrescindir": "Solo los conjuros extra pueden prescindir de los componentes.",
+      "SinComponentes": "sin componentes",
+      "PorP": "Por: {p}.",
+      "ElConjuroSale": "El conjuro sale.",
+      "ElConjuroSePierdeSinEfecto": "El conjuro se pierde sin efecto.",
+      "SinComponentes2": "Sin componentes.",
+      "ComponentesQuedanUsos": "Componentes: quedan {usos}.",
+      "AnotarElPecado2DeVirtud": "Anotar el pecado: -2 de Virtud",
+      "UsarConjurosDeEstudiante": "Usar conjuros de estudiante",
+      "SeleccionaLasFichasQueSalvan": "Selecciona las fichas que salvan.",
+      "SufreLaMitadDelDano": "Sufre la mitad del daño.",
+      "QuedaP": "Queda {p}.",
+      "ConjuroDano": "{conjuro}: daño",
+      "NivelYDestreza18Bono": "Nivel y Destreza 18 {bono}",
+      "LaFalangeSeRompeEnLa": "La falange se rompe en la cerradura",
+      "LlegaAGrado": "Llega a {grado}",
+      "NoLlegaANormal": "No llega a Normal",
+      "MarcaOSeleccionaAQuienRecibe": "Marca o selecciona a quien recibe el efecto.",
+      "ParaName": "Para {name}.",
+      "RecibirElEfecto": "Recibir el efecto",
+      "PierdeTotalRondas": "Pierde {total} rondas.",
+      "ArrastraAntesConjurosALaHoja": "Arrastra antes conjuros a la hoja desde el compendio.",
+      "AprenderConjurosName": "Aprender conjuros, {name}",
+      "SanadosGastadosEnCurar": " ({sanados} gastados en curar)",
+      "NingunoPorNivel": "ninguno por nivel",
+      "UnoDeNivelN": "uno de nivel {n}",
+      "UnEstudianteMemorizaAlDiaTantos": " Un estudiante memoriza al día tantos niveles de conjuro como su nivel ({estudiante}).",
+      "ExtraSemanal": "Extra semanal",
+      "SaleMarcadaLaUltimaPreparacion": "Sale marcada la última preparación.",
+      "EspaciosPExtraP2P3": "Espacios: {p}. Extra: {p2}.{p3}",
+      "Conjuro": "Conjuro",
+      "Extra": "Extra",
+      "NivelNCabenSanadosYHas": "Nivel {n}: caben {sanados} y has puesto {n2}.",
+      "NivelNSoloPuedeTenerExtramax": "Nivel {n}: solo puede tener {extraMax} extra.",
+      "ConjurosAprendidos": "Conjuros aprendidos",
+      "AprendidosNivelesDeConjuroDiasP": "{aprendidos} niveles de conjuro: {dias} {p} de estudio.",
+      "RecuperarName": "Recuperar {name}",
+      "VuelveALaMemoria": "Vuelve a la memoria.",
+      "NoPuedeUsarloHastaDentroDe": "No puede usarlo hasta dentro de una semana.",
+      "ComponentesDeName": "Componentes de {name}",
+      "ElManualNoIndicaCuales": "El manual no indica cuáles.",
+      "Como": "Cómo",
+      "FabricarlosConMateriasPrimasP": "Fabricarlos con materias primas ({p})",
+      "ComprarElComponenteYaHechoP": "Comprar el componente ya hecho ({p})",
+      "LosHaEncontrado": "Los ha encontrado",
+      "DescontarElDinero": "Descontar el dinero",
+      "AlgunosConjurosMarcanSuPropioPrecio": "Algunos conjuros marcan su propio precio o número de usos: ajústalo después en el conjuro.",
+      "NoTieneBastanteDinero": "No tiene bastante dinero.",
+      "ComponentesName": "Componentes: {name}",
+      "Uso": "uso",
+      "Usos": "usos",
+      "ConsigueTotalPTieneUsos": "Consigue {total} {p}. Tiene {usos}.",
+      "SoloLosClerigosSananAsi": "Solo los clérigos sanan así.",
+      "NoLeQuedanEspaciosVaciosSe": "No le quedan espacios vacíos. Se renuevan tras la misa del domingo.",
+      "SanarName": "Sanar, {name}",
+      "NivelNN2D6PgQuedan": "Nivel {n}: {n2}d6 PG (quedan {libres})",
+      "CuraAlMarcadoOSiNo": "Cura al marcado o, si no hay nadie, al propio clérigo.",
+      "SanadoPorName": "Sanado por {name}",
+      "SoloLosClerigosExorcizan": "Solo los clérigos exorcizan.",
+      "YaNoPuedeExorcizarMasEn": "Ya no puede exorcizar más en esta aventura.",
+      "EnElNombreDeDiosOrdena": "En el nombre de Dios, ordena a la criatura infernal que cese y huya. Salva Tentación o escapa aterrada.",
+      "SalvarTentacion": "Salvar: Tentación",
+      "CopiarName": "Copiar {name}",
+      "LeLlevaAlMenosUnaSemana": "Le lleva al menos una semana.",
+      "TirarEnSecretoSiLaErrata": "Tirar en secreto si la errata es peligrosa (1/6)",
+      "ErrataEnConjuro": "Errata en {conjuro}",
+      "IntroduceUnaComplicacionOUnPeligro": "Introduce una complicación o un peligro al lanzarlo.",
+      "EsUnErrorMenorSinPeligro": "Es un error menor sin peligro.",
+      "NoSePudoCrearNombre": "No se pudo crear {nombre}.",
+      "Tres": "Tres",
+      "Cuatro": "Cuatro",
+      "Cinco": "Cinco",
+      "Seis": "Seis",
+      "Siete": "Siete",
+      "Ocho": "Ocho",
+      "Nueve": "Nueve",
+      "Diez": "Diez",
+      "ElLoco": "El Loco:",
+      "HelvecziaPagPagImportadaDeTu": "Helvéczia, pág. {pag}. Importada de tu manual.",
+      "ArchivoPdf": "Archivo PDF",
+      "TextoIntegroDeConjurosMonstruosY": "Texto íntegro de conjuros, monstruos y objetos",
+      "TablasOciosidadTarotLibrosAldeasDiligenc": "Tablas: ociosidad, tarot, libros, aldeas, diligencia y espesuras",
+      "LaAventuraLosSieteBribonesComo": "La aventura «Los siete bribones», como diario",
+      "ElManualEnteroComoDiarios": "El manual entero, como diarios",
+      "EligeTuPdfDelManualBasico": "Elige tu PDF del Manual Básico de Helvéczia. Se lee en este ordenador y se guarda en tu carpeta de datos.",
+      "AbriendoElManual": "Abriendo el manual",
+      "NameNoPareceElManualBasico": "{name} no parece el Manual Básico: se esperaban {PAGINAS} páginas y tiene {numPages}.",
+      "NoSePudoGuardarNameComprueba": "No se pudo guardar {name}. Comprueba que tu usuario puede subir archivos.",
+      "LeyendoLosTextos": "Leyendo los textos",
+      "LeyendoLasTablas": "Leyendo las tablas",
+      "HelvecziaManual": "Helvéczia: manual",
+      "PaginaP": "Página {p}",
+      "ManualImportado": "Manual importado.",
+      "ConTanBajaVirtudLaConfesion": "Con tan baja Virtud, la confesión no tiene efecto.",
+      "ParaSalirDeLaMuyBaja": "Para salir de la muy baja Virtud hace falta una obra de 3 puntos.",
+      "ParaSalirDeLaBajaVirtud": "Para salir de la baja Virtud hace falta una obra de 2 puntos o una confesión exhaustiva.",
+      "Dificil2": "Difícil",
+      "SinRecarga": "sin recarga",
+      "PTa": "{p} tá",
+      "NDeLargo": "{n} de {largo}",
+      "SiElPersonajeTieneNivel5": "si el personaje tiene nivel 5 o 6",
+      "AlimentoAmargoSiEsVeneno": "Alimento amargo, si es veneno",
+      "PeonzaEnVezDeLaCa": "Peonza, en vez de la CA",
+      "ClaveSinEntrenar": "{clave}, sin entrenar",
+      "SobrecargadoRapidezOPrecision": "Sobrecargado: rapidez o precisión",
+      "BrebajeCosaco": "Brebaje cosaco",
+      "SuerteDelViajero": "Suerte del viajero",
+      "NoControlasAEstePersonaje": "No controlas a este personaje.",
+      "SinDificultad": "Sin dificultad",
+      "UnaVez2": "Una vez",
+      "DosVecesLaMejorSuerteDe": "Dos veces, la mejor (suerte de David, {david})",
+      "DosVecesLaPeorInfortunioDe": "Dos veces, la peor (infortunio de Lot)",
+      "GanaNameTotalContraTotal2": "Gana {name} ({total} contra {total2})",
+      "GanaNombreTotalContraTotal2": "Gana {nombre} ({total} contra {total2})",
+      "EmpateTotalContraTotal2HacenFalta": "Empate ({total} contra {total2}): hacen falta 5 puntos",
+      "ExitoRotundo": "Éxito rotundo",
+      "FalloGrave": "Fallo grave",
+      "PruebaEnfrentada": "Prueba enfrentada",
+      "ExitoLlegaAGrado": "Éxito, llega a {grado}",
+      "Exito": "Éxito",
+      "Responder": "Responder",
+      "SuerteDelViajero2YPasa": "Suerte del viajero: +2 y pasa",
+      "CurarGradoPg": "Curar {grado} PG",
+      "Medicina": "Medicina",
+      "Total2PSuperaLaDificultad": "{total} + 2 = {p}: supera la dificultad {cd}.",
+      "UsosEstaAventuraSuerteDeMax": "Usos esta aventura: {suerte} de {max}.",
+      "SeleccionaLaFichaDeQuienResponde": "Selecciona la ficha de quien responde.",
+      "ResponderName": "Responder, {name}",
+      "MarcaOSeleccionaAQuienQuieres": "Marca o selecciona a quien quieres curar.",
+      "ParaNameFormulaPg": "Para {name}: {formula} PG.",
+      "RecibirLaCuracion": "Recibir la curación",
+      "RecuperaAntesPgAhoraDeMax2": "Recupera {antes} PG ({ahora} de {max}).",
+      "HaMuerto": "Ha muerto.",
+      "QuedaInconsciente": "Queda inconsciente.",
+      "Deshacer": "Deshacer",
+      "LeQuedaAlgoDeVida": "¿Le queda algo de vida?",
+      "PasarSobraAlSiguiente": "Pasar {sobra} al siguiente",
+      "MuerteInstantanea": "Muerte instantánea",
+      "NameMuereEnElActo": "{name} muere en el acto.",
+      "MarcaOSeleccionaAQuienRecibe2": "Marca o selecciona a quien recibe el daño.",
+      "MarcaAlSiguienteEnemigo": "Marca al siguiente enemigo.",
+      "AunRespira": "Aún respira",
+      "LeQuedanTotalHorasDeVida": "Le quedan {total} horas de vida.",
+      "N16HaSalidoUn1": "1/6: ha salido un 1.",
+      "AferrarseALaVida": "Aferrarse a la vida",
+      "ViviraTotalDiasTiempoParaLa": "Vivirá {total} días: tiempo para la extremaunción y el testamento.",
+      "UnaPruebaDificilDeMedicinaO": "Una prueba Difícil de Medicina o de Tentación también le daría 1d6 días.",
+      "NameRecibeNDeDano": "{name} recibe {n} de daño.",
+      "Aplicar": "Aplicar",
+      "NombreHayQueRecargar": "{nombre}: hay que recargar.",
+      "NoQuedaMunicionParaNombre": "No queda munición para {nombre}.",
+      "AtaqueNormal": "Ataque normal",
+      "SegundoAtaquePDeBase": "Segundo ataque ({p} de base)",
+      "AtaqueExtraDeHusar1De": "Ataque extra de húsar (+1 de base)",
+      "BajaVirtud": "Baja Virtud",
+      "ALaCarga": "A la carga",
+      "OcultoPorSorpresa": "Oculto, por sorpresa",
+      "MuyOcultoPorSorpresa": "Muy oculto, por sorpresa",
+      "FueraDeAlcance": "Fuera de alcance",
+      "DisparoRapidoSinRecargaCompleta": "Disparo rápido, sin recarga completa",
+      "FrancotiradorEnVezDeRecargarAntes": "Francotirador (en vez de recargar antes)",
+      "Punteria": "puntería",
+      "ArmaDeteriorada": "Arma deteriorada",
+      "SinDanoPropio": "sin daño propio",
+      "PasadoACa": "Pasado a CA",
+      "Maestria": "Maestría",
+      "NoLetalConArmaInadecuada": "No letal con arma inadecuada",
+      "ComparaloConLaCa": " (compáralo con la CA)",
+      "NoLlega": ", no llega",
+      "ConfirmarCriticoTotalBonoBono2P": "Confirmar crítico: {total} {bono} = {bono2}{p}.",
+      "SeSalva": ", se salva",
+      "MuerteInstantaneaTotalBonoBono2P": "Muerte instantánea: {total} {bono} = {bono2}{p}.",
+      "SeEncasquillaHayQueLimpiarla": "se encasquilla: hay que limpiarla",
+      "Explota1d6DeDanoAQuien": "explota: 1d6+ de daño a quien la usa",
+      "ElArmaPOLaBala": "El arma {p}, o la bala da a un compañero. El director decide.",
+      "QuedaExpuestoPierdePieUOtra": "Queda expuesto, pierde pie u otra desventaja, a juicio del director.",
+      "CriticoMult": "Crítico ×{mult}",
+      "DaACaTotal": "Da a CA {total}",
+      "ArmaMagica": "Arma mágica",
+      "PerforanteIgnoraLaArmadura": "Perforante: ignora la armadura.",
+      "AdemasNota": "Además: {nota}.",
+      "PuedeDanarAVariosObjetivosCercanos": "Puede dañar a varios objetivos cercanos.",
+      "AplicarANombre": "Aplicar a {nombre}",
+      "AplicarALosMarcados": "Aplicar a los marcados",
+      "EfectoNota": "Efecto: {nota}.",
+      "EvitarElFuegoAgilidad": "Evitar el fuego (Agilidad)",
+      "RecargarP": "Recargar: {p}.",
+      "RecargarRecarga": "Recargar: {recarga}.",
+      "EvitarElFuego": "Evitar el fuego",
+      "ElDisparoNoLeDaLos": "El disparo no le da. Los siguientes en esta ronda son Difíciles.",
+      "ElDisparoLeDa": "El disparo le da.",
+      "VenenoBravuraCd": "Veneno: Bravura {cd}",
+      "SeleccionaAQuienHaSidoEnvenenado": "Selecciona a quien ha sido envenenado.",
+      "ContraElVeneno": "Contra el veneno",
+      "EfectoSecundarioDelVeneno": "Efecto secundario del veneno",
+      "EfectoSecundarioPocoDespues": "Efecto secundario, poco después",
+      "EvitaElEfecto": "Evita el efecto.",
+      "SufreAhora": "Sufre: {ahora}.",
+      "AplicarNDeDano": "Aplicar {n} de daño",
+      "ElVenenoCausaDadosN": "El veneno causa {dados} = {n}.",
+      "PierdeNDeQue": "Pierde {n} de {que}.",
+      "VenenoName": "Veneno: {name}",
+      "EfectoPrimarioAhoraSecundarioLuego": "Efecto primario: {ahora}. Secundario: {luego}.",
+      "PruebaDeCombateName": "Prueba de combate, {name}",
+      "SinModificadores2": "sin modificadores",
+      "QueIntenta": "Qué intenta",
+      "N1d20PP2HayQueSuperar": "1d20 {p} ({p2}). Hay que superar al rival por 5 o más.",
+      "QueRespondaElRival": "Que responda el rival",
+      "EmpateTotalContraTotal2": "Empate ({total} contra {total2})",
+      "RecargaName": "Recarga: {name}",
+      "TardaRecargaOPSiRenuncia": "Tarda {recarga}, o {p} si renuncia al +2 de puntería.",
+      "TardaRecarga": "Tarda {recarga}."
+    },
+    "Datos": {
+      "_": {
+        "Helveczia": "Helvéczia",
+        "AbrirCerraduras": "Abrir cerraduras",
+        "AbreCerradurasMecanicasConLlavesFalsas": "Abre cerraduras mecánicas con llaves falsas y sabotea o entiende máquinas delicadas.",
+        "TocarUnInstrumentoFarsasYOtros": "Tocar un instrumento, farsas y otros espectáculos.",
+        "MezclaAcidosTinturasMedicinasYComponente": "Mezcla ácidos, tinturas, medicinas y componentes, casi siempre con laboratorio. Identifica venenos y elixires.",
+        "UnOficioConSuGremioOficial": "Un oficio con su gremio. Oficial a nivel 3; maestro a nivel 5 o 6 con obra maestra y banquete.",
+        "Astrologia": "Astrología",
+        "SituaALaCompaniaEnEl": "Sitúa a la compañía en el mapa y hace horóscopos. Pide calendario y noche despejada.",
+        "HurtaObjetosPequenosSiFallaLevanta": "Hurta objetos pequeños. Si falla, levanta sospechas o lo pillan.",
+        "VersadoEnUnaDisciplinaEscogida": "Versado en una disciplina escogida.",
+        "Criptografia": "Criptografía",
+        "DescifraOPreparaEscritosEnClave": "Descifra o prepara escritos en clave o en otras lenguas. Los vagabundos leen además los símbolos de mendigo.",
+        "PreparaYLlevaDisfracesSeTira": "Prepara y lleva disfraces. Se tira cuando se pone en duda.",
+        "ConfeccionaVenenosSiFallaLaRemesa": "Confecciona venenos. Si falla, la remesa se estropea o la prueba quien la hizo.",
+        "EntrenarAnimales": "Entrenar animales",
+        "DomaEnsenaTrucosYCalmaA": "Doma, enseña trucos y calma a las bestias.",
+        "TerrenoInestableCuerdasFlojasYCornisas": "Terreno inestable, cuerdas flojas y cornisas.",
+        "ParedesQueSuperanAUnHombre": "Paredes que superan a un hombre común.",
+        "SeLibraDeLigadurasCadenasY": "Se libra de ligaduras, cadenas y estrecheces.",
+        "OyeSonidosApenasPerceptiblesYConversacio": "Oye sonidos apenas perceptibles y conversaciones.",
+        "FalsificaMonedasDocumentosSellosOMercanc": "Falsifica monedas, documentos, sellos o mercancías. Se tira cuando se ponen en duda.",
+        "GanaACartasYDadosY": "Gana a cartas y dados, y nota si otro hace trampas. Destreza o Carisma.",
+        "TrasUnCombateOAccidenteCura": "Tras un combate o accidente cura 1d4 PG, 1d4+2 si es Difícil y 1d4+4 si es Heroica. Trata venenos y enfermedades.",
+        "DirigeLaMonturaEnCombateO": "Dirige la montura en combate o situaciones comprometidas.",
+        "NadaBienInclusoEnRapidosO": "Nada bien incluso en rápidos o cargando con alguien.",
+        "ManejaYReparaBarcosPequenosBotes": "Maneja y repara barcos pequeños, botes o balsas y evita escollos.",
+        "VeLoQueSoloSeRevela": "Ve lo que solo se revela al experto.",
+        "IdentificaFenomenosMagicosEspiritusYObje": "Identifica fenómenos mágicos, espíritus y objetos mágicos.",
+        "SigueRastrosYSacaDeEllos": "Sigue rastros y saca de ellos quién, cuántos, cuándo y a qué paso.",
+        "SaltaObstaculosYQuitaDadosAl": "Salta obstáculos y quita dados al daño por caída: 1 Normal, 2 Difícil, 3 Heroica.",
+        "MoverseSinRuidoYEsconderCosas": "Moverse sin ruido y esconder cosas, compañeros o a uno mismo.",
+        "OrientarseComerYEncontrarRefugioEn": "Orientarse, comer y encontrar refugio en la espesura.",
+        "EstimaElValorDeLasCosas": "Estima el valor de las cosas y detecta falsificaciones.",
+        "ConstruyeDesactivaOSorteaTrampasSi": "Construye, desactiva o sortea trampas. Si falla al desactivar, puede activarse.",
+        "RecuerdaHistoriasDeLugaresFamiliasY": "Recuerda historias de lugares, familias y organizaciones. Solo con la especialización de vagabundo."
+      },
+      "CARACTERISTICAS": {
+        "fue": "Fuerza",
+        "des": "Destreza",
+        "con": "Constitución",
+        "int": "Inteligencia",
+        "sab": "Sabiduría",
+        "car": "Carisma"
+      },
+      "SALVACIONES": {
+        "bravura": {
+          "label": "Bravura"
+        },
+        "agilidad": {
+          "label": "Agilidad"
+        },
+        "tentacion": {
+          "label": "Tentación"
+        }
+      },
+      "CD": {
+        "12": "Normal",
+        "18": "Difícil",
+        "24": "Heroica"
+      },
+      "CLASES": {
+        "guerrero": {
+          "label": "Guerrero"
+        },
+        "vagabundo": {
+          "label": "Vagabundo",
+          "armadura": "Solo ligera"
+        },
+        "clerigo": {
+          "label": "Clérigo",
+          "armadura": "No permitida: hábito o casaca como mucho",
+          "armas": "Solo varas y bastones, en defensa propia"
+        },
+        "estudiante": {
+          "label": "Estudiante",
+          "armadura": "Solo ligera"
+        }
+      },
+      "ESPECIALIDADES": {
+        "soldado": {
+          "label": "Soldado",
+          "texto": "+1 al ataque base, con lo que gana el segundo ataque a nivel 5. Si reduce a un oponente a 0 PG, el daño sobrante pasa al siguiente."
+        },
+        "maestro": {
+          "label": "Maestro de armas",
+          "texto": "En cada nivel impar, +2 al daño con un tipo de arma. Escogido dos veces: +3 al daño o +1 a golpear. Tres veces: ambos."
+        },
+        "campeon": {
+          "label": "Campeón",
+          "texto": "Tira 1d12 para los PG y recibe +1 a todas las tiradas de salvación."
+        },
+        "duelista": {
+          "label": "Duelista",
+          "texto": "Puede pasar ataque base a CA, para sí o para una persona más por nivel impar. Usa Destreza cuerpo a cuerpo si es mejor. +2 a pruebas de combate. Solo armadura ligera."
+        },
+        "husar": {
+          "label": "Húsar",
+          "texto": "A caballo, un ataque extra cada ronda con +1 de ataque base."
+        },
+        "francotirador": {
+          "label": "Francotirador",
+          "texto": "Con armas de fuego y proyectiles, +2 al ataque o recarga más rápida, a elegir cada vez. Solo armadura ligera."
+        }
+      },
+      "APTITUDES_VAGABUNDO": {
+        "iniciativa": {
+          "label": "Iniciativa mejorada",
+          "texto": "+4 a las tiradas de iniciativa."
+        },
+        "leyendas": {
+          "label": "Leyendas",
+          "texto": "Gana la habilidad Leyendas (SAB). Normal: información general; Difícil: específica; Heroica: hasta secretos profundos."
+        },
+        "furtivo": {
+          "label": "Ataque furtivo",
+          "texto": "Contra un oponente desprevenido, +1d6 de daño por cada nivel impar (3d6 a nivel 5). Vale a distancia y, con el instrumento adecuado, puede incapacitar en vez de matar."
+        },
+        "suerte": {
+          "label": "Suerte del viajero",
+          "texto": "+2 a una salvación o iniciativa, 1d3 veces por aventura, antes o después de tirar. El 1d3 se tira tras el primer uso."
+        },
+        "habilidades": {
+          "label": "Habilidades de vagabundo",
+          "texto": "Cuatro habilidades más de encubrimiento, subterfugio, hurto o enriquecimiento. Nunca Ciencia ni Artesanía."
+        }
+      },
+      "PUEBLOS": {
+        "aleman": {
+          "label": "Alemán",
+          "rasgos": {
+            "0": "Una Artesanía más, al azar, con +2 y rango de oficial.",
+            "1": "Maestro de ese oficio a nivel 4."
+          }
+        },
+        "frances": {
+          "label": "Francés",
+          "rasgos": {
+            "0": "+1 a la CA y a las salvaciones de Agilidad."
+          }
+        },
+        "italiano": {
+          "label": "Italiano",
+          "rasgos": {
+            "0": "Recupera 1 punto más de Virtud con cada confesión.",
+            "1": "Empieza con 1d6 tá más y tiene +2 a Juego, incluso sin entrenar.",
+            "2": "Regla umbra: dos italianos tienen 1/6 de ser enemigos mortales."
+          }
+        },
+        "checo": {
+          "label": "Checo",
+          "rasgos": {
+            "0": "Guerreros y vagabundos: +2 al daño con armas de fuego y ballestas.",
+            "1": "Clérigos y estudiantes: una Ciencia más y doctorado a nivel 4."
+          }
+        },
+        "holandes": {
+          "label": "Holandés",
+          "rasgos": {
+            "0": "+2 a Navegar y Tasar.",
+            "1": "Empieza con 1d3+1 cebollas."
+          }
+        },
+        "ingles": {
+          "label": "Inglés",
+          "rasgos": {
+            "0": "+2 a las salvaciones de Tentación."
+          }
+        },
+        "gitano": {
+          "label": "Gitano",
+          "rasgos": {
+            "0": "+2 a las salvaciones de Agilidad."
+          }
+        },
+        "hungaro": {
+          "label": "Húngaro",
+          "rasgos": {
+            "0": "+2 al ataque y a la CA cuerpo a cuerpo.",
+            "1": "-2 a una salvación al azar en cada aventura, que se tira la primera vez que hace falta."
+          }
+        },
+        "judio": {
+          "label": "Judío",
+          "rasgos": {
+            "0": "Suerte de David: con Virtud alta, hasta dos veces por aventura tira dos veces en una prueba de vida o muerte y se queda la mejor.",
+            "1": "Infortunio de Lot: con Virtud baja, el DJ puede hacerle tirar dos veces en una ocasión y quedarse la peor."
+          }
+        },
+        "cosaco": {
+          "label": "Cosaco",
+          "rasgos": {
+            "0": "Con una botella de licor, +2 a Bravura hasta el final de la escena (+3 si es champán o vodka). En rondas posteriores, -2 al ataque y a las pruebas de Destreza.",
+            "1": "Tira dos veces en las complicaciones de interludio y se queda la más escandalosa."
+          }
+        },
+        "polaco": {
+          "label": "Polaco",
+          "rasgos": {
+            "0": "+2 al ataque y a la CA cuerpo a cuerpo.",
+            "1": "Envía a casa al menos la mitad de su dinero."
+          }
+        },
+        "espanol": {
+          "label": "Español",
+          "rasgos": {
+            "0": "+2 a las salvaciones de Bravura y Tentación.",
+            "1": "En toda ocasión despilfarra un cuarto de su dinero."
+          }
+        },
+        "sueco": {
+          "label": "Sueco",
+          "rasgos": {
+            "0": "+1 a las salvaciones de Bravura y 1 PG más por nivel.",
+            "1": "Mala reputación fuera de su patria."
+          }
+        }
+      },
+      "FES": {
+        "catolico": "Católica",
+        "calvinista": "Calvinista",
+        "judio": "Judía"
+      },
+      "ARTESANIAS": {
+        "0": {
+          "0": "Alfarero",
+          "1": "Apotecario*",
+          "2": "Armero",
+          "3": "Barbero",
+          "4": "Buhonero",
+          "5": "Candelero",
+          "6": "Cantero",
+          "7": "Carnicero",
+          "8": "Carpintero",
+          "9": "Carpintero",
+          "10": "Cerrajero",
+          "11": "Cervecero"
+        },
+        "1": {
+          "0": "Cobrador de impuestos*",
+          "1": "Cocinero",
+          "2": "Costurero",
+          "3": "Curtidor",
+          "4": "Encuadernador",
+          "5": "Escribano*",
+          "6": "Herrero",
+          "7": "Impresor",
+          "8": "Jabonero",
+          "9": "Joyero",
+          "10": "Mercero*",
+          "11": "Minero"
+        },
+        "2": {
+          "0": "Molinero",
+          "1": "Notario*",
+          "2": "Orfebre",
+          "3": "Panadero",
+          "4": "Pescador",
+          "5": "Porteador",
+          "6": "Posadero",
+          "7": "Relojero",
+          "8": "Sastre",
+          "9": "Vidriero",
+          "10": "Vinatero*",
+          "11": "Zapatero"
+        }
+      },
+      "CIENCIAS": {
+        "0": {
+          "0": "Mineralogía",
+          "1": "Numerología",
+          "2": "Pilocatábasis",
+          "3": "Poyesis",
+          "4": "Quiropterología",
+          "5": "Sofismo",
+          "6": "Teología",
+          "7": "Teoría del vacío",
+          "8": "Teoría dramática",
+          "9": "Teoría etérea",
+          "10": "Teoría musical",
+          "11": "Tetrapiloctomía"
+        },
+        "1": {
+          "0": "Geometría",
+          "1": "Geomorfología",
+          "2": "Heráldica",
+          "3": "Hermenéutica",
+          "4": "Herpetología",
+          "5": "Historia",
+          "6": "Historia clásica",
+          "7": "Humorismo",
+          "8": "Ley clásica",
+          "9": "Ley moderna",
+          "10": "Magnetismo animal",
+          "11": "Metafísica"
+        },
+        "2": {
+          "0": "Álgebra",
+          "1": "Anatomía",
+          "2": "Aritmética",
+          "3": "Arquitectura",
+          "4": "Balística",
+          "5": "Botánica",
+          "6": "Entomología",
+          "7": "Estética",
+          "8": "Filosofía",
+          "9": "Filosofía clásica",
+          "10": "Filosofía moral",
+          "11": "Frenología"
+        }
+      },
+      "VIRTUDES": {
+        "0": {
+          "0": "Humildad",
+          "1": "Soberbia"
+        },
+        "1": {
+          "0": "Caridad",
+          "1": "Avaricia"
+        },
+        "2": {
+          "0": "Castidad",
+          "1": "Lujuria"
+        },
+        "3": {
+          "0": "Benevolencia",
+          "1": "Envidia"
+        },
+        "4": {
+          "0": "Templanza",
+          "1": "Gula"
+        },
+        "5": {
+          "0": "Paciencia",
+          "1": "Ira"
+        },
+        "6": {
+          "0": "Diligencia",
+          "1": "Pereza"
+        }
+      },
+      "ACTOS": {
+        "virtud": {
+          "1": {
+            "0": "Dar de comer al hambriento",
+            "1": "Devolver a alguien lo suyo",
+            "2": "Perdonar un pecado ajeno",
+            "3": "Leer con diligencia escritos religiosos"
+          },
+          "2": {
+            "0": "Ayudar a alguien en grave peligro",
+            "1": "Disuadir a alguien de pecar",
+            "2": "Entregar malhechores a la autoridad",
+            "3": "Trabajar para la Madre Iglesia",
+            "4": "Renunciar a una posesión importante",
+            "5": "Soportar un menoscabo sin queja"
+          },
+          "3": {
+            "0": "Salvar a un inocente de un grave peligro",
+            "1": "Sacrificar riqueza y salud por los demás",
+            "2": "Devolver al buen camino a un réprobo"
+          },
+          "6": {
+            "0": "Morir por una causa noble",
+            "1": "Arrepentirse y recibir la extremaunción",
+            "2": "Un acto de heroísmo legendario"
+          }
+        },
+        "pecado": {
+          "1": {
+            "0": "Robar",
+            "1": "Saquear a los muertos",
+            "2": "Alardear de heroísmos falsos",
+            "3": "Atacar y batir a un rival",
+            "4": "Carne o vino en viernes"
+          },
+          "2": {
+            "0": "Usar conjuros de estudiante",
+            "1": "Matar en una pelea",
+            "2": "Matar a un enemigo que se rinde",
+            "3": "Actos carnales corruptos",
+            "4": "Difundir opiniones libertinas",
+            "5": "Usar en vano el nombre del Señor"
+          },
+          "3": {
+            "0": "Maldecir a alguien",
+            "1": "Robar el último pan a quien sufre",
+            "2": "Actos carnales aberrantes",
+            "3": "Atormentar o matar inocentes",
+            "4": "Falso testimonio en un asunto grave"
+          },
+          "6": {
+            "0": "Firmar un pacto con el Demonio",
+            "1": "Matar al padre, a un hermano o a un benefactor",
+            "2": "Renunciar a la Providencia"
+          }
+        }
+      },
+      "GRUPOS": {
+        "espadas": "Espadas",
+        "asta": "Armas de asta",
+        "romas": "Armas romas",
+        "hachas": "Hachas y picos",
+        "dagas": "Dagas",
+        "fuego": "Armas de fuego",
+        "proyectil": "Arcos y ballestas",
+        "otras": "Otras"
+      },
+      "ESTADOS": {
+        "inconsciente": {
+          "label": "Inconsciente"
+        },
+        "sorprendido": {
+          "label": "Sorprendido",
+          "nota": "Pierde Destreza y escudo en la CA (45)"
+        },
+        "cargando": {
+          "label": "A la carga",
+          "nota": "+2 al ataque; pierde Destreza y escudo en la CA hasta el final de la ronda (45)"
+        },
+        "montado": {
+          "label": "Montado"
+        },
+        "formacion": {
+          "label": "En formación",
+          "nota": "+2 CA con armas de asta (34)"
+        },
+        "evitafuego": {
+          "label": "Evitando el fuego",
+          "nota": "Solo se mueve: salva Agilidad para esquivar disparos (49)"
+        },
+        "cobertura": {
+          "label": "Cobertura menor"
+        },
+        "oscuridad": {
+          "label": "Oscuridad completa"
+        },
+        "aspillera": {
+          "label": "Protección casi completa"
+        },
+        "derribado": {
+          "label": "Derribado"
+        },
+        "atrapado": {
+          "label": "Atrapado"
+        },
+        "asustado": {
+          "label": "Asustado"
+        },
+        "dormido": {
+          "label": "Dormido"
+        },
+        "paralizado": {
+          "label": "Paralizado"
+        },
+        "envenenado": {
+          "label": "Envenenado"
+        }
+      },
+      "MODS": {
+        "todo": "A todas las tiradas",
+        "ataque": "Ataque",
+        "dano": "Daño",
+        "salvaciones": "Salvaciones",
+        "iniciativa": "Iniciativa",
+        "habilidades": "Habilidades y características"
+      },
+      "PALOS": {
+        "corazon": {
+          "label": "Rojo"
+        },
+        "hoja": {
+          "label": "Verde"
+        },
+        "calabaza": {
+          "label": "Calabaza"
+        },
+        "bellota": {
+          "label": "Bellota"
+        }
+      },
+      "ESPECIALES": {
+        "corazon-as": {
+          "0": "Primavera",
+          "1": "en poblado"
+        },
+        "corazon-ober": {
+          "0": "Geszler Hermann"
+        },
+        "corazon-unter": {
+          "0": "Kuoni pásztor",
+          "1": "a los pobres"
+        },
+        "calabaza-as": {
+          "0": "Verano",
+          "1": "en un campo"
+        },
+        "calabaza-ober": {
+          "0": "Strüszi vadász",
+          "1": "en un viaje"
+        },
+        "calabaza-unter": {
+          "0": "Reding Itell",
+          "1": "por la ley"
+        },
+        "hoja-as": {
+          "0": "Otoño",
+          "1": "en un bosque"
+        },
+        "hoja-ober": {
+          "0": "Rudenz Ulrich",
+          "1": "en un ardid"
+        },
+        "hoja-unter": {
+          "1": "en negociaciones"
+        },
+        "bellota-as": {
+          "0": "Invierno",
+          "1": "en las montañas"
+        },
+        "bellota-ober": {
+          "0": "Tell Vilmos",
+          "1": "en grave peligro"
+        },
+        "bellota-unter": {
+          "0": "Harras Rudolf",
+          "1": "en combate"
+        }
+      },
+      "AYUDA_DIABLO": {
+        "1": {
+          "0": "Suerte menor",
+          "1": "Un pequeño extra, o cambia a su favor una circunstancia menor. Sospechoso, pero natural."
+        },
+        "2": {
+          "0": "Suerte superior",
+          "1": "Ayuda directa que asiste de forma significativa o abre el camino. La interferencia se nota."
+        },
+        "3": {
+          "0": "Intervención directa",
+          "1": "Un gran logro o un beneficio extraordinario, con gran clamor y brujería a la vista."
+        }
+      },
+      "VIAJE": {
+        "0": {
+          "0": "Fácil"
+        },
+        "1": {
+          "1": "bosques, colinas, río abajo"
+        },
+        "2": {
+          "0": "Difícil",
+          "1": "montañas, pantanos, río arriba"
+        },
+        "3": {
+          "1": "alta montaña, glaciar"
+        }
+      },
+      "CLIMA": {
+        "0": "Soleado y despejado",
+        "1": "Nubes ligeras y brisa",
+        "2": "Encapotado y ventoso",
+        "3": "Lluvia ligera",
+        "4": "Lluvia fuerte",
+        "5": "Tormenta eléctrica",
+        "6": "Aguanieve",
+        "7": "Nevada"
+      },
+      "LUGARES": {
+        "civilizacion": {
+          "label": "Civilización"
+        },
+        "caminos": {
+          "label": "Caminos"
+        },
+        "espesura": {
+          "label": "Espesura"
+        },
+        "dejados": {
+          "label": "Lugares dejados de la mano de Dios"
+        }
+      },
+      "TIPOS_ENCUENTRO": {
+        "0": {
+          "0": "Aldeanos",
+          "1": "Viajeros",
+          "2": "Montañeses",
+          "3": "Aventureros"
+        },
+        "1": {
+          "0": "Bestias salvajes",
+          "1": "Los muertos",
+          "2": "Amigos del Diablo",
+          "3": "Curiosums",
+          "4": "Cosas maravillosas"
+        }
+      },
+      "JOYAS": {
+        "2": {
+          "0": "Corona o diadema"
+        },
+        "4": {
+          "0": "Objeto de arte"
+        },
+        "8": {
+          "0": "Histórico"
+        },
+        "9": {
+          "0": "Espectáculo natural"
+        },
+        "10": {
+          "0": "Objeto eclesiástico"
+        }
+      },
+      "MAGICOS": {
+        "1": {
+          "1": "Objeto de ocultismo (no mágico)"
+        },
+        "2": {
+          "1": "Botiquín medicinal"
+        },
+        "3": {
+          "1": "Componente de conjuro"
+        },
+        "4": {
+          "1": "Libro de conjuros"
+        },
+        "5": {
+          "1": "Armadura mágica"
+        },
+        "6": {
+          "1": "Arma mágica"
+        },
+        "7": {
+          "1": "Talismán menor"
+        },
+        "8": {
+          "1": "Talismán mayor"
+        },
+        "11": {
+          "1": "Miscelánea mágica"
+        }
+      },
+      "COMPONENTES": {
+        "2": {
+          "1": "5 tá"
+        },
+        "3": {
+          "0": "5 tá",
+          "1": "15 tá"
+        }
+      },
+      "VENENO": {
+        "0": {
+          "2": "Dados de daño (1d6 cada uno)"
+        },
+        "1": {
+          "2": "Efecto especial"
+        },
+        "2": {
+          "2": "Inhalado o de contacto"
+        },
+        "3": {
+          "2": "Insípido o inodoro"
+        },
+        "4": {
+          "2": "Efecto funesto (parálisis, ceguera...)"
+        },
+        "5": {
+          "2": "Potente (salvación Difícil)"
+        }
+      },
+      "TRAMPAS": {
+        "aguja": {
+          "label": "Aguja envenenada"
+        },
+        "cable": {
+          "label": "Cable trampa",
+          "nota": "Si falla, suele activar otra trampa."
+        },
+        "cepo": {
+          "label": "Cepo",
+          "nota": "Escapar pide una prueba Difícil de Fuerza."
+        },
+        "filo": {
+          "label": "Filo pendular"
+        },
+        "pinchos": {
+          "label": "Foso con pinchos",
+          "nota": "La caída va aparte: 1d6 por cada 10'."
+        },
+        "techo": {
+          "label": "Techo inestable"
+        },
+        "flechas": {
+          "label": "Trampa de flechas",
+          "nota": "Suele tener 3 o 4 recargas."
+        }
+      },
+      "RAMAS": {
+        "0": {
+          "1": "Las fieras y las aves dieron cuenta de él."
+        },
+        "1": {
+          "1": "Se perdió en la espesura y no dejó rastro."
+        },
+        "2": {
+          "1": "Lo encontraron con la razón perdida."
+        },
+        "3": {
+          "1": "Cayó en manos de saqueadores, o de algo peor. Habrá que liberarlo."
+        },
+        "4": {
+          "1": "Lo hallaron vivo al pie de los glaciares, sin nada encima."
+        },
+        "5": {
+          "1": "Vagó herido mucho tiempo, pero llegó a su destino."
+        },
+        "6": {
+          "1": "Vuelve con un lugar extraño en la memoria."
+        },
+        "7": {
+          "1": "Regresa sano y salvo al punto de partida."
+        }
+      },
+      "TIPOS_ITEM": {
+        "aptitud": "Aptitud",
+        "conjuro": "Conjuro",
+        "arma": "Arma",
+        "armadura": "Armadura",
+        "equipo": "Equipo"
+      },
+      "LUGARES_EQUIPO": {
+        "equipado": "Equipado",
+        "guardado": "Guardado",
+        "montura": "Montura"
+      },
+      "SACRAMENTOS": {
+        "confesion": {
+          "0": "Confesión y comunión"
+        },
+        "exhaustiva": {
+          "0": "Confesión exhaustiva"
+        },
+        "indulgencia": {
+          "0": "Indulgencia (unos 2d6+3 tá)"
+        },
+        "extremauncion": {
+          "0": "Arrepentimiento y extremaunción"
+        },
+        "semanal": {
+          "0": "Confesión semanal calvinista"
+        },
+        "eucaristia": {
+          "0": "Eucaristía calvinista"
+        }
+      },
+      "NUEVO": {
+        "arma": "Arma nueva",
+        "armadura": "Protección nueva",
+        "equipo": "Objeto nuevo",
+        "conjuro": "Conjuro nuevo",
+        "aptitud": "Aptitud nueva"
+      },
+      "DIARIOS": {
+        "0": {
+          "0": "Manual: reglas de los jugadores"
+        },
+        "1": {
+          "0": "Manual: conjuros"
+        },
+        "2": {
+          "0": "Manual: noticia de Helvéczia"
+        },
+        "3": {
+          "0": "Manual: almanaque del director"
+        },
+        "4": {
+          "0": "Aventura: Los siete bribones"
+        },
+        "5": {
+          "0": "Manual: monstruos y tesoros"
+        }
+      },
+      "TABLAS": {
+        "0": {
+          "t": "El precio de la ociosidad"
+        },
+        "1": {
+          "t": "Catálogo de posesiones preciadas"
+        },
+        "2": {
+          "t": "Catálogo de libros"
+        },
+        "3": {
+          "t": "Ayuda para aventuras en las espesuras"
+        },
+        "4": {
+          "t": "Esta aldea es famosa por"
+        },
+        "5": {
+          "t": "Extrañas costumbres"
+        },
+        "6": {
+          "t": "En la diligencia: quién"
+        },
+        "7": {
+          "t": "En la diligencia: cómo es"
+        },
+        "8": {
+          "t": "En la diligencia: qué hace"
+        },
+        "9": {
+          "t": "Las cartas del tarot",
+          "partes": {
+            "0": {
+              "0": "de espadas"
+            },
+            "1": {
+              "0": "de copas"
+            },
+            "2": {
+              "0": "de oros"
+            },
+            "3": {
+              "0": "de bastos"
+            }
+          }
+        }
+      },
+      "NOMBRES": {
+        "aleman": {
+          "0": "Aaron;Adolf;Albert;Albin;Ambrosius;Andreas;Anselm;Anton;Augustus;Balthazar;Barnabas;Benedict;Bernd;Bernhard;Berthold;Blasius;Burkhard;Casimir;Christian;Christoph;Dietrich;Eberhard;Eilert;Elias;Engelbert;Erasmus;Erhard;Ernest;Eugene;Ferdinand;Franz;Friedrich;Gabriel;Gaspar;Gebhard;Gedeon;Gerhard;Gernot;Gottfried;Gotthard;Gotthelf;Gottlieb;Gotz;Gregor;Gregorius;Gustav;Gunther;Heimpold;Heinrich;Helmut;Hermann;Hubert;Ignatz;Jakob;Jan;Joachim;Jobst;Johan;Johannes;Joist;Jonathan;Joseph;Jurgen;Karl;Klaus;Konrad;Lazarus;Leopold;Lorenz;Ludwig;Markus;Matthias;Maximillian;Melchior;Michael;Moritz;Nathaniel;Nicodemus;Otto;Paul;Richard;Rudolf;Rupert;Rudiger;Samuel;Sebald;Servatius;Siegfried;Sigismund;Stephan;Theobald;Theodor;Tobias;Ulrich;Volker;Wendelin;Werner;Wilhelm;Wilibald;Zacharias",
+          "1": "Abigail;Adelheid;Agatha;Agnes;Albrade;Amalia;Andrea;Angela;Angelica;Anna;Anneken;Annelise;Annemarie;Astrid;Aurelia;Beatha;Beatrix;Bertha;Bettina;Birgit;Brunnhilde;Carolina;Catharina;Catrina;Cecilia;Charlotte;Clara;Edeltraud;Eleonora;Elisabeth;Elsa;Emilie;Engell;Erika;Esther;Eva;Frida;Friederica;Gerda;Gertrude;Greta;Gretel;Gude;Gudrun;Hedwig;Heide;Helga;Herta;Hildegonde;Hille;Ilona;Ilseke;Ingrid;Irma;Irmel;Irmgard;Isolde;Johanna;Julia;Juliana;Jutta;Karoline;Kriemhilde;Kristine;Kunigunda;Laura;Lena;Lisalotte;Lisbeth;Louisa;Lucretia;Lydia;Lyse;Margaretha;Maria;Maria Magdalena;Marianne;Martha;Mathilde;Metten;Metze;Ortrud;Philippina;Regina;Rike;Rosa;Rosamund;Rosina;Sabina;Sara;Sieglinde;Sigrid;Silke;Susanna;Theodora;Theresia;Ulrica;Ursula;Veronica;Wilhelmina",
+          "2": "Albrecht;Ammann;App;Bachmann;Bader;Bauer;Baumann;Beck;Berger;Braun;Brunner;Burkhard;Dietrich;Engelfrid;Esslinger;Felder;Forster;Frei;Fuchs;Furrer;Ganz;Geiger;Gerach;Gerber;Giering;Graf;Grob;Gross;Gut;Haas;Häfliger;Hafner;Hartmann;Hauser;Hecht;Herzog;Hirt;Hodel;Hofer;Holliger;Hotz;Huber;Kammermann;Kappeller;Kessler;Knecht;Kohler;Kunz;Kung;Lang;Laub;Lehmann;Maier;Maurer;Meister;Mettler;Muller;Neuhaus;Nusplinger;Ortenberg;Pfister;Probst;Richenbach;Ritter;Roos;Roth;Schäfer;Schaub;Schenk;Scherer;Schmid;Schmidt;Schneider;Schuler;Schumacher;Schwarz;Spielmann;Spiesmacher;Spreng;Stalder;Steiger;Steiner;Stilhartz;Stocker;Strub;Studer;Sturzinger;Tischmesser;Vogel;von Vilingen;Walder;Walter;Wegmann;Weiss;Wicht;Winkler;Wirth;Wolf;Ziegler;Zimmermann",
+          "3": "Altherr;Altenburger;Attiger;Baumgartner;Binder;Bircher;Bissig;Blättler;Blochlinger;Bolliger;Bosshard;Buhler;Dannacher;Degen;Dengler;Dieth;Durler;Eggler;Eggwiller;Ehrenzeller;Eicher;Engemann;Epp;Fehr;Fritschi;Frohlich;Gebert;Gerung;Gfeller;Gisler;Glaus;Glinz;Gottlinger;Greminger;Gresch;Grobli;Gsell;Gugelmann;Gygax;Hagenburger;Halder;Haltmeyer;Häuselmann;Hausknecht;Heitz;Herger;Hildbrand;Hofstetter;Hurlimann;Imhof;Leu;Locher;Lutz;Luscher;Luthi;Maag;Mattli;Mehr;Messerli;Mettler;Mittelholzer;Muller;Ott;Rebmann;Regli;Reimann;Riedweg;Rietmann;Rothmund;Rugg;Schaffner;Schärer;Schlatter;Schlegel;Schopfer;Sporri;Stadelmann;Stauffer;Stockli;Stossel;Studer;Stutz;Thommen;Truttmann;Vogt;Vollmar;Vogeli;Walder;Wartmann;Wehrli;Weniger;Wettstein;Weyermann;Widmer;Wipfli;Wirth;Wyrsch;Wyss;Zollinger;Zweifel"
+        },
+        "italiano": {
+          "0": "Adamo;Agnolo;Agostino;Alberico;Aldo;Alessandro;Alessio;Ambrogio;Andrea;Angelo;Antonio;Armando;Arnaldo;Arrigo;Arturo;Averardo;Bartolomeo;Bastiano;Benedetto;Benozzo;Bertino;Bindo;Bruno;Camillo;Carlo;Cesare;Chimento;Claudio;Cristoforo;Domenico;Donato;Ennio;Enrico;Ercole;Ernesto;Fabrizio;Fausto;Ferdinando;Fiorentino;Francesco;Fulvio;Gaetano;Gasparo;Giacinto;Giacomo;Giancarlo;Gianfrancesco;Gianluigi;Gilberto;Gioffre;Giorgio;Giovanni;Girolamo;Giuseppe;Guglielmo;Guido;Jacopo;Lazzaro;Lodovico;Lorenzo;Luca;Luciano;Luigi;Marcello;Marco;Mariano;Mario;Massimo;Matteo;Maurizio;Moreno;Niccolo;Nunzio;Orlando;Ottavio;Pandolfo;Pasquale;Patrizio;Pierluigi;Pietro;Raimondo;Riccardo;Ruggiero;Sabatino;Salvadore;Sebastiano;Sergio;Sigismondo;Silvestro;Silvio;Spinello;Stefano;Stoldo;Taddeo;Tommaso;Ubaldo;Uberto;Ugo;Umberto;Virgilio",
+          "1": "Adriana;Agnella;Agnese;Albina;Alessandra;Alessia;Annamaria;Antonella;Antonia;Aurelia;Barbara;Beatrice;Bella;Bianca;Camilla;Carlotta;Cassandra;Cecilia;Chiara;Cristina;Donatella;Eleanora;Elisabetta;Euphemia;Fabrizia;Federica;Fiametta;Filippa;Flavia;Francesca;Franceschina;Francheta;Gianna;Ginevra;Giovanna;Giulia;Giulietta;Gloria;Griselda;Helena;Ilaria;Imelda;Iolanda;Ippolita;Isabella;Isotta;Julia;Laura;Lauretta;Letizia;Lidia;Livia;Lorena;Lorenza;Loretta;Lucia;Lucrezia;Luisa;Madelena;Marcella;Maria;Marietta;Marissa;Marta;Martinella;Melissa;Monica;Morena;Morella;Nezetta;Nina;Olimpia;Olivia;Ornelia;Paola;Patrizia;Paula;Raffaella;Regina;Renata;Roberta;Romana;Rosalia;Rosina;Rossella;Roxana;Sandra;Serafina;Sibilla;Silvia;Simona;Simonetta;Sophia;Stella;Valentina;Valeria;Verona;Veronica;Vincenza;Vittoria",
+          "2": "Abagio;Acerbi;Acordolo;Albarenno;Albergati;Albiso;Augeri;Avonal;Babilonio;Baldovinetti;Barba;Barbachollo;Barbamachollo;Barbazini;Barberan;Barbigia;Barozzi;Bellego;Bellini;Bernasconi;Bianchi;Bieri;Bondimier;Buglione;Calandrini;Calbi;Calbo;Calderara;Caldogne;Callocci;Calvane;Calvenzano;Calza;Canepa;Contarini;Corner;Crivelli;da Leze;da Vigo;de Abondiolis;de Accora;de Alberinis;de Albiate;de Calis;de Calvino;de Fidellis;de Filago;de Fino;de Priuli;de Rossi;Donado;Falier;Farnese;Filiarchi;Fiolario;Fioravanti;Fiorino;Fonte;Foscarini;Gioffre;Giustiniani;Gradenigo;Grimaldi;Grimani;Gritti;La Tella;Lanzone;Larocca;Lonero;Longo;Loredan;Luppi;Marcello;Marchesani;Marin;Mariotti;Mauroceno;Mazzara;Memo;Menditto;Mocenigo;Monteleone;Morini;Morosini;Pasqua;Pellitteri;Porzio;Querini;Riccoboni;Roncone;Rosso;Scalera;Spizega;Tessitore;Trevisan;Vellucci;Vetrone;Vitelli;Zambrano;Zorzi",
+          "3": "Alfieri;Ambrosini;Ballinari;Balzari;Barenco;Beltrami;Berla;Bernardi;Bernasocchi;Bertina;Besler;Biasca;Bodinoli;Bonoli;Bonzanigo;Borghi;Borgo-Caratti;Brentini;Bruga;Bulloni;Calanchini;Capezzoli;Carmine;Cattaneo;Cauzza;Christofanini;Cippa;Cusa;Delgrande;Dolcini;Farinelli;Flori;Gabani;Galli;Ghisla;Gianini;Giovanetti;Grossi;Guglielmini;Guidi;Guidinetti;Laffranchi;Laffranchini;Lavizzari;Lentini;Leona;Luis;Lussi;Malaguerra;Maletti;Mantelli;Mariotti;Martignoli;Mazzucchelli;Micheletti;Minetta;Minotti;Molinari;Morelli;Moretti;Muggiasca;Nadi;Negrini;Odone;Ostini;Pacciorini;Palla;Paolini;Pedotti;Pedrazzoli;Pellanda;Pellini;Peretti;Pessi;Pini;Ponzio;Raspini;Ravizza;Re;Respini;Rossi;Rusconi;Sacchi;Sacchi;Sartorio;Scarpellini;Scolari;Snozzi;Solari;Taddei;Taragnoli;Tatti;Tognacca;Tonini;Traversi;Valentini;Vanazzi;Varrone;Zanetti;Zanini"
+        },
+        "frances": {
+          "0": "Adenet;Agenor;Allain;Ambrose;Anselme;Arnalt;Aubin;Benoist;Bernard;Bertin;Blaise;Bossu;Cedric;Charles;Claude;Clement;Denis;Drouet;Edmond;Edouard;Ernault;Etienne;Fabrice;Felix;Fernand;Floquart;Francois;Frederic;Gaspard;Gaston;Gaultier;Gerard;Gerome;Gilbert;Gilet;Gilles;Guibert;Guieffroy;Guillaume;Guiot;Guy;Heliot;Hierome;Hilaire;Honore;Huget;Hugh;Hughes;Hugo;Huguet;Imbert;Jacob;Jacques;Jacquet;Jaquemin;Jean;Jean-*;Jean-*;Jean-*;Jean-*;Jehan;Julien;Justin;Lazare;Lothaire;Louis;Loys;Luc;Marc;Marcel;Mathelot;Mathieu;Maximillien;Medard;Michel;Nicolaus;Octave;Odo;Olivier;Pascal;Patrick;Paul;Perrin;Philippe;Pierre;Raoul;Remy;Rene;Reynard;Richart;Robert;Rogier;Roland;Simon;Stephane;Theophile;Victor;Vincent;Yves;Yvonnet",
+          "1": "Adele;Agathe;Agnes;Alice;Amelie;Angelique;Anne;Anne-Marie;Annes;Annette;Arlette;Aurelie;Beatrice;Belle;Belsant;Benedicta;Benedicte;Bertha;Blanche;Blanchefleur;Brigitte;Camille;Cecilia;Celine;Charlotte;Christine;Claire;Clara;Claricia;Clemence;Colette;Danielle;Delphine;Dominique;Dorothee;Edith;Eleanor;Eliane;Elisabeth;Elodie;Emma;Eugenie;Eva;Eve;Fleurette;Florine;Francoise;Genevieve;Geraldine;Gillota;Giselle;Gisla;Godelina;Helena;Heloise;Hermine;Isabel;Jaqueline;Jeanne;Jeannette;Joelle;Jolene;Julie;Juliette;Justine;Leonore;Lucie;Madelaine;Manon;Marceline;Margot;Marianne;Marie;Marie-Claude;Marine;Maryse;Matildis;Michelle;Monique;Noemie;Odette;Odile;Paulette;Pauline;Renee;Sabine;Severine;Simone;Stephanie;Suzanne;Sylvie;Therese;Valerie;Veronique;Violette;Vivienne;Ysoude;Yvette;Yvonne;Zoe",
+          "2": "Favre;Affre;Allard;Allemand;Arceneaux;Astier;Bacque;Badeux;Barbet;Baudet;Beaumont;Beauregard;Berger;Besnard;Bittencourt;Blouet;Boissieu;Bonhomme;Bossuet;Boulet;Bourcier;Bourgeois;Brazier;Bruneau;Carpentier;Carre;Chapelle;Choffard;Clerisseau;Cochin;Cormier;Cortot;Coupain;Courbet;Crepin;Cuvier;D'Amboise;de Perigon;de Venteillon;de Verley;de Villepin;Delannoy;Delaplace;des Lys;Dimont;Droz;du Marais;Duchemin;Fouche;Gachet;Gerin;Girardot;Gounelle;Granet;Granier;Grenier;Jacquier;Jeannin;Kleber;Lafaille;Laffitte;Lalande;Lavaud;Lazard;le Chaudronnier;le Morve;Lecocq;Leroux;Levasseur;Levesque;Levett;Loup;Maspier;Masson;Mauvaissoir;Mazzal;Menetries;Messier;Moitessier;Morand;Piaget;Picard;Poussin;Quint;Renier;Renou;Rochette;Rossignol;Rouanet;Rouzet;Saint-Meran;Saint-Yves;Seyres;Thevenet;Thibault;Toussaint;Trintignant;Vaugrenard;Verany;Villefort",
+          "3": "Ausset;Bechet;Beranger;Berard;Berdez;Blanchenay;Blanchet;Boisot;Borel;Borgeaud;Bossy;Bressenel;Bridel;Burnat;Carrard;Chastellain;Chauvet;Chevallier;Conod;Correvon;Creux;Cuenoud;Daccord;de Blonay;de Bons;de Cerjat;de Coppet;de Crousaz;de Dompierre;de Joffrey;de la Harpe;de Loys;de Morsier;de Roguin;Delajoux;Delavigne;Delisle;Despland;Destraz;Doxat;Duplessis;Dupuget;Duthon;Duvoisin;Fatio;Favrat;Fevot;Fraisse;Gantin;Gaudard;Gendroz;Gilliard;Grivel;Groux;Guex;Henrioud;Hugonnet;Husson;La Salle;Lambert;Leresche;Maillard;Mandrot;Marcuard;Maret;Masset;Mercier;Michod;Monnerat;Monneron;Monnier;Morel;Muret;Ney;Nicollier;Panchaud;Papon;Paschoud;Penel;Peneveyre;Perret;Peytrignet;Pilloud;Reboul;Regis;Rosset;Rossier;Roulet;Savary;Sordet;Specht;Taillens;Tapernoux;Tarin;Tornier;Trincard;Villard;Villommet;Vulliemin;Willommet"
+        }
+      },
+      "TRAMOS": {
+        "baja": "Baja Virtud",
+        "media": "Virtud media",
+        "alta": "Alta Virtud"
+      }
+    }
   }
 }

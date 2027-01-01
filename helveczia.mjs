@@ -12,9 +12,10 @@ import { abrirAlmanaque, refrescarAlmanaque } from "./module/almanaque.mjs";
 import { cargarTextos, importarManual } from "./module/manual.mjs";
 import { miPersonaje } from "./module/tarjetas.mjs";
 import { registrarSoporte } from "./module/soporte.mjs";
+import { t as tr, D } from "./module/i18n.mjs";
 
 const { ID, RUTA } = C;
-registrarSoporte({ id: ID, tipo: "system", titulo: "Helvéczia", repo: "https://github.com/elfonochasis/foundryvtt_helveczia" });
+registrarSoporte({ id: ID, tipo: "system", titulo: D("helveczia.Datos._.Helveczia", "Helvéczia"), repo: "https://github.com/elfonochasis/foundryvtt_helveczia" });
 
 Hooks.once("init", () => {
   game.helveczia = { config: C, tirar, atacar, lanzar, descansar, abrirAlmanaque, crear: a => new Creacion(a).render({ force: true }), macro };
@@ -36,17 +37,17 @@ Hooks.once("init", () => {
 
   const { DocumentSheetConfig } = foundry.applications.apps;
   const hoja = (doc, clase, types, label) => DocumentSheetConfig.registerSheet(doc, ID, clase, { types, makeDefault: true, label });
-  hoja(Actor, HojaPersonaje, ["personaje"], "Helvéczia: personaje");
-  hoja(Actor, HojaPnj, ["pnj"], "Helvéczia: monstruo o PNJ");
-  hoja(Item, HojaObjeto, Object.keys(ITEMS), "Helvéczia: objeto");
+  hoja(Actor, HojaPersonaje, ["personaje"], tr("helveczia.UI.HelvecziaPersonaje"));
+  hoja(Actor, HojaPnj, ["pnj"], tr("helveczia.UI.HelvecziaMonstruoOPnj"));
+  hoja(Item, HojaObjeto, Object.keys(ITEMS), tr("helveczia.UI.HelvecziaObjeto"));
 
   const ajuste = (clave, name, hint) => game.settings.register(ID, clave, { scope: "world", config: true, type: Boolean, default: true, name, hint });
-  ajuste("danoAutomatico", "Aplicar el daño a monstruos y PNJ", "Cuando un ataque acierta a una ficha marcada, el daño se aplica solo y se puede deshacer desde el chat. Los personajes siempre lo aplican desde el botón.");
-  ajuste("tirarPnj", "Tirar los PG y la Virtud al colocar una ficha", "Cada monstruo o PNJ que llega a una escena tira sus PG (1d8 por nivel) y su Virtud.");
+  ajuste("danoAutomatico", tr("helveczia.UI.AplicarElDanoAMonstruosY"), tr("helveczia.UI.CuandoUnAtaqueAciertaAUna"));
+  ajuste("tirarPnj", tr("helveczia.UI.TirarLosPgYLaVirtud"), tr("helveczia.UI.CadaMonstruoOPnjQueLlega"));
   game.settings.register(ID, "textos", { scope: "world", config: false, type: Number, default: 0 });
   game.settings.registerMenu(ID, "importarManual", {
-    name: "Importar de tu manual", label: "Elegir PDF", icon: "fa-solid fa-book-open", restricted: true,
-    hint: "Saca de tu propio PDF los textos íntegros de conjuros, monstruos y objetos, las tablas literarias y la aventura. El sistema no los incluye.",
+    name: tr("helveczia.UI.ImportarDeTuManual"), label: tr("helveczia.UI.ElegirPdf"), icon: "fa-solid fa-book-open", restricted: true,
+    hint: tr("helveczia.UI.SacaDeTuPropioPdfLos"),
     type: class extends foundry.applications.api.ApplicationV2 { async render() { importarManual(); return this; } }
   });
   return foundry.applications.handlebars.loadTemplates(["parte-estados", "chat-botones"].map(t => `${RUTA}/templates/${t}.hbs`));
@@ -63,16 +64,16 @@ Hooks.on("createToken", (ficha, opciones, usuario) => { if (usuario === game.use
 Hooks.on("getSceneControlButtons", controles => {
   const tokens = controles.tokens;
   if (!tokens?.tools) return;
-  tokens.tools.helvecziaAlmanaque = { name: "helvecziaAlmanaque", title: "Almanaque del director", icon: "fa-solid fa-book-atlas", order: 90, button: true, visible: game.user.isGM, onChange: () => abrirAlmanaque() };
-  tokens.tools.helvecziaDescanso = { name: "helvecziaDescanso", title: "Descansar", icon: "fa-solid fa-bed", order: 91, button: true, visible: true, onChange: () => { const pj = miPersonaje(); return pj ? descansar(pj) : void ui.notifications.warn("Selecciona la ficha de tu personaje."); } };
+  tokens.tools.helvecziaAlmanaque = { name: "helvecziaAlmanaque", title: tr("helveczia.UI.AlmanaqueDelDirector"), icon: "fa-solid fa-book-atlas", order: 90, button: true, visible: game.user.isGM, onChange: () => abrirAlmanaque() };
+  tokens.tools.helvecziaDescanso = { name: "helvecziaDescanso", title: tr("helveczia.UI.Descansar"), icon: "fa-solid fa-bed", order: 91, button: true, visible: true, onChange: () => { const pj = miPersonaje(); return pj ? descansar(pj) : void ui.notifications.warn(tr("helveczia.UI.SeleccionaLaFichaDeTuPersonaje")); } };
 });
 
 /** Usa un objeto desde la barra de macros. */
 function macro(tipo, nombre) {
   const actor = miPersonaje();
-  if (!actor) return void ui.notifications.warn("Selecciona la ficha de tu personaje.");
+  if (!actor) return void ui.notifications.warn(tr("helveczia.UI.SeleccionaLaFichaDeTuPersonaje"));
   const item = actor.items.find(i => i.type === tipo && i.name === nombre);
-  if (!item) return void ui.notifications.warn(`${actor.name} no tiene «${nombre}».`);
+  if (!item) return void ui.notifications.warn(tr("helveczia.UI.NameNoTieneNombre", { name: actor.name, nombre }));
   if (tipo === "arma") return atacar(actor, item);
   if (tipo === "habilidad") return tirar(actor, "habilidad", nombre);
   if (tipo === "conjuro") return lanzar(actor, item);

@@ -1,16 +1,16 @@
-<p class="hz-formula"><strong>1d20 {{bono}}</strong> Daño: {{dano}}. {{#if blanco}}Contra {{blanco}}{{#if dist}}, a {{dist}} m{{/if}}{{else}}Sin blanco: marca una ficha para comparar con su CA{{/if}}{{#if municion}}. {{municion}}{{/if}}</p>
-{{#if golpes}}<label class="hz-campo"><span>Golpe</span><select name="golpe">{{selectOptions golpes selected="1"}}</select></label>{{/if}}
+<p class="hz-formula"><strong>1d20 {{bono}}</strong> {{localize "helveczia.UI.DanoDano" dano=dano}} {{#if blanco}}{{localize "helveczia.UI.ContraBlanco" blanco=blanco}}{{#if dist}}, a {{dist}} m{{/if}}{{else}}{{localize "helveczia.UI.SinBlancoMarcaUnaFichaPara"}}{{/if}}{{#if municion}}. {{municion}}{{/if}}</p>
+{{#if golpes}}<label class="hz-campo"><span>{{localize "helveczia.UI.Golpe"}}</span><select name="golpe">{{selectOptions golpes selected="1"}}</select></label>{{/if}}
 <div class="hz-campos">
-  <label class="hz-campo"><span>Modificador al ataque</span><input type="number" name="mod" value="0"></label>
-  <label class="hz-campo"><span>Modificador al daño</span><input type="number" name="modDano" value="0"></label>
-  {{#if gm}}<label class="hz-campo"><span>CA del blanco</span><input type="number" name="ca" value="{{ca}}"></label>{{else}}{{#unless blanco}}<label class="hz-campo"><span>CA, si se sabe</span><input type="number" name="ca" value=""></label>{{/unless}}{{/if}}
-  <label class="hz-campo"><span>Quién la ve</span><select name="modo">{{selectOptions modos selected=modo}}</select></label>
+  <label class="hz-campo"><span>{{localize "helveczia.UI.ModificadorAlAtaque"}}</span><input type="number" name="mod" value="0"></label>
+  <label class="hz-campo"><span>{{localize "helveczia.UI.ModificadorAlDano"}}</span><input type="number" name="modDano" value="0"></label>
+  {{#if gm}}<label class="hz-campo"><span>{{localize "helveczia.UI.CaDelBlanco"}}</span><input type="number" name="ca" value="{{ca}}"></label>{{else}}{{#unless blanco}}<label class="hz-campo"><span>{{localize "helveczia.UI.CaSiSeSabe"}}</span><input type="number" name="ca" value=""></label>{{/unless}}{{/if}}
+  <label class="hz-campo"><span>{{localize "helveczia.UI.QuienLaVe"}}</span><select name="modo">{{selectOptions modos selected=modo}}</select></label>
 </div>
 <div class="hz-marcas">
   {{#each extras}}<label class="hz-check"><input type="checkbox" name="extra" value="{{i}}" {{checked puesta}}> {{label}}: {{v}}</label>{{/each}}
-  {{#if manos12}}<label class="hz-check"><input type="checkbox" name="dos" checked> A dos manos</label>{{/if}}
-  {{#if w.arrojadiza}}<label class="hz-check"><input type="checkbox" name="arrojar" {{checked arrojar}}> Arrojarla</label>{{/if}}
-  {{#if furt}}<label class="hz-check"><input type="checkbox" name="furtivo" {{checked furtivo}}> Ataque furtivo: +{{furt}}d6</label>{{/if}}
-  {{#if preparada}}<label class="hz-check"><input type="checkbox" name="preparada"> Preparada contra una carga: daño doble</label>{{/if}}
-  <label class="hz-check"><input type="checkbox" name="noLetal" {{checked noLetal}}> No letal</label>
+  {{#if manos12}}<label class="hz-check"><input type="checkbox" name="dos" checked> {{localize "helveczia.UI.ADosManos"}}</label>{{/if}}
+  {{#if w.arrojadiza}}<label class="hz-check"><input type="checkbox" name="arrojar" {{checked arrojar}}> {{localize "helveczia.UI.Arrojarla"}}</label>{{/if}}
+  {{#if furt}}<label class="hz-check"><input type="checkbox" name="furtivo" {{checked furtivo}}> {{localize "helveczia.UI.AtaqueFurtivoFurtD6" furt=furt}}</label>{{/if}}
+  {{#if preparada}}<label class="hz-check"><input type="checkbox" name="preparada"> {{localize "helveczia.UI.PreparadaContraUnaCargaDanoDoble"}}</label>{{/if}}
+  <label class="hz-check"><input type="checkbox" name="noLetal" {{checked noLetal}}> {{localize "helveczia.UI.NoLetal"}}</label>
 </div>
