@@ -11,6 +11,7 @@ import { textoDelManual } from "./manual.mjs";
 import { aviso, campo, esc, miPersonaje, pregunta } from "./tarjetas.mjs";
 import { t as tr, registraDatos } from "./i18n.mjs";
 
+import { delFormulario, listaViva } from "./guardado.mjs";
 const { ID, RUTA } = C;
 const { DialogV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -36,6 +37,8 @@ export function relativo(texto, actual) {
 const sinSaltos = html => html.querySelectorAll("textarea:is(.hz-titulo, .hz-linea)").forEach(t => t.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); t.blur(); } }));
 
 class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = {
     classes: [ID, "hz-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
@@ -171,8 +174,8 @@ export class HojaPnj extends HojaBase {
       ataque(ev, el) { return atacar(this.actor, this.actor.system.ataques[Number(el.dataset.i)], { rapido: ev.shiftKey }); },
       caracteristica(ev) { return tirar(this.actor, "caracteristica", "fue", { titulo: tr("helveczia.UI.PruebaDeCaracteristica"), rapido: ev.shiftKey }); },
       tirarPG() { return this.actor.tirarPnj(); }, reponer() { return this.actor.cambiarPG(this.actor.system.pg.max); },
-      fila(ev, el) { const k = el.dataset.que; return this.actor.update({ [`system.${k}`]: [...this.actor.toObject().system[k], k === "ataques" ? { nombre: tr("helveczia.UI.Ataque"), dano: "1d6" } : { nombre: tr("helveczia.UI.Sigilo"), valor: 1 }] }); },
-      quitarFila(ev, el) { const k = el.dataset.que; return this.actor.update({ [`system.${k}`]: this.actor.toObject().system[k].filter((_, i) => i !== Number(el.dataset.i)) }); },
+      fila(ev, el) { const k = el.dataset.que; return this.actor.update({ [`system.${k}`]: [...listaViva(this, `system.${k}`), k === "ataques" ? { nombre: tr("helveczia.UI.Ataque"), dano: "1d6" } : { nombre: tr("helveczia.UI.Sigilo"), valor: 1 }] }); },
+      quitarFila(ev, el) { const k = el.dataset.que; return this.actor.update({ [`system.${k}`]: listaViva(this, `system.${k}`).filter((_, i) => i !== Number(el.dataset.i)) }); },
       lanzar(ev, el) { return lanzar(this.actor, this.item(el)); }
     }
   };
@@ -197,6 +200,8 @@ export class HojaPnj extends HojaBase {
 }
 
 export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = { classes: [ID, "hz-hoja", "hz-objeto"], position: { width: 520, height: 580 }, window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false }, actions: { elegirImagen, comprar } };
   static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
   async _onRender(ctx, o) {
