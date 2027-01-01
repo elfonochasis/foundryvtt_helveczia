@@ -1,6 +1,7 @@
 /** Modelos de datos de actores y objetos. */
 import * as C from "./config.mjs";
 import * as R from "./reglas.mjs";
+import { t as tr } from "./i18n.mjs";
 const f = foundry.data.fields;
 const num = (initial = 0, o = {}) => new f.NumberField({ required: true, nullable: false, integer: true, initial, ...o });
 const nulo = () => new f.NumberField({ required: true, nullable: true, integer: true, initial: null });
@@ -79,7 +80,7 @@ export class PersonajeData extends Base {
     const sb = R.salvacionesBase(n, esp), mag = Math.max(0, ...armaduras.map(x => x.magia));
     const gloria = virtud || estados.some(x => x.clave === "armaduraVirtud") ? (this.virtud >= 21 ? 3 : this.virtud >= 17 ? 2 : this.virtud >= 14 ? 1 : 0) : 0;
     this.salvaciones = Object.fromEntries(Object.entries(C.SALVACIONES).map(([k, s]) => {
-      const partes = [["Clase", sb[k]], [C.ABREV[s.car], m[s.car]], [C.PUEBLOS[this.pueblo]?.label, p[k] ?? 0], ["Alta Virtud", this.tramo === "alta" ? 1 : 0], ["Armadura mágica", k === "bravura" ? mag : 0], ["Sobrecarga", k === "agilidad" && e.sobrecargado ? -2 : 0], ["Destino aciago", this.aventura.aciaga === k ? -2 : 0], ["Armadura de la Virtud", gloria], ["Estados", de("salvaciones") + de("todo") + estados.reduce((t, x) => t + (x.salva[k] ?? 0), 0)], ["Ajuste", this.ajustes[k]]].filter(([, v]) => v);
+      const partes = [["Clase", sb[k]], [C.ABREV[s.car], m[s.car]], [C.PUEBLOS[this.pueblo]?.label, p[k] ?? 0], [tr("helveczia.UI.AltaVirtud"), this.tramo === "alta" ? 1 : 0], [tr("helveczia.UI.ArmaduraMagica"), k === "bravura" ? mag : 0], ["Sobrecarga", k === "agilidad" && e.sobrecargado ? -2 : 0], [tr("helveczia.UI.DestinoAciago"), this.aventura.aciaga === k ? -2 : 0], [tr("helveczia.UI.ArmaduraDeLaVirtud"), gloria], ["Estados", de("salvaciones") + de("todo") + estados.reduce((t, x) => t + (x.salva[k] ?? 0), 0)], ["Ajuste", this.ajustes[k]]].filter(([, v]) => v);
       return [k, { total: partes.reduce((t, [, v]) => t + v, 0), partes }];
     }));
     this.estadoMods = { ataque: de("ataque") + de("todo"), dano: de("dano"), habilidades: de("habilidades") + de("todo") };

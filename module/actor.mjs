@@ -2,6 +2,7 @@
 import * as C from "./config.mjs";
 import * as R from "./reglas.mjs";
 import { aviso, tira } from "./tarjetas.mjs";
+import { t as tr } from "./i18n.mjs";
 
 export class HZActor extends Actor {
   static getDefaultArtwork(d) { const img = C.icono(d.type === "pnj" ? "act-pnj" : "act-personaje"); return { img, texture: { src: img } }; }
@@ -24,7 +25,7 @@ export class HZActor extends Actor {
   /** Valor de una habilidad con su desglose. Sin entrenar solo cuenta la característica (26). */
   habilidad(nombre, car) {
     const item = this.items.find(i => i.type === "habilidad" && (i.name === nombre || i.system.clave === nombre && !i.system.foco));
-    if (!this.esPJ) { const h = this.system.habilidades.find(x => x.nombre === nombre); return { item: null, entrenada: !!h, valor: h?.valor ?? this.system.nivel.bono, partes: [[h ? "Habilidad" : "Bonificador de nivel", h?.valor ?? this.system.nivel.bono]] }; }
+    if (!this.esPJ) { const h = this.system.habilidades.find(x => x.nombre === nombre); return { item: null, entrenada: !!h, valor: h?.valor ?? this.system.nivel.bono, partes: [[h ? "Habilidad" : tr("helveczia.UI.BonificadorDeNivel"), h?.valor ?? this.system.nivel.bono]] }; }
     const s = this.system, clave = item?.system.clave || nombre, k = car ?? item?.system.car ?? C.habilidad(clave)?.car ?? "int";
     const partes = [["Nivel", item ? s.nivel : 0], [C.ABREV[k], s.mods[k]], [C.PUEBLOS[s.pueblo]?.label, C.PUEBLOS[s.pueblo]?.mods.habilidades?.[clave] ?? 0], ["Bonificador", item?.system.bono ?? 0], ["Estados", s.estadoMods.habilidades]].filter(([, v]) => v);
     return { item, entrenada: !!item, car: k, valor: partes.reduce((t, [, v]) => t + v, 0), partes, clave };
@@ -58,7 +59,7 @@ export class HZActor extends Actor {
     if (!this.esPJ || this.system.pueblo !== "hungaro" || this.system.aventura.aciaga) return;
     const k = Object.keys(C.SALVACIONES)[(await tira("1d3")).total - 1];
     await this.update({ "system.aventura.aciaga": k });
-    await aviso(this, "Destino aciago", `En esta aventura tiene -2 a las salvaciones de ${C.SALVACIONES[k].label}.`, { pag: 19 });
+    await aviso(this, tr("helveczia.UI.DestinoAciago"), tr("helveczia.UI.EnEstaAventuraTiene2A", { label: C.SALVACIONES[k].label }), { pag: 19 });
   }
   /** PNJ recién puestos en la escena: tira PG y Virtud. */
   async tirarPnj() {

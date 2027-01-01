@@ -1,9 +1,9 @@
 <article class="hz-tarjeta" data-res="{{resultado.[0]}}">
   <header><h3><span>{{titulo}}</span></h3>{{#if sub}}<p>{{sub}}</p>{{/if}}</header>
   <div class="hz-dado"><span class="hz-d20">{{dado}}</span>{{#if descartado}}<s>{{descartado}}</s>{{/if}}<strong>{{total}}</strong><em>{{resultado.[1]}}</em></div>
-  <p class="hz-cuenta">{{#if desglose}}{{desglose}}{{else}}Sin modificadores{{/if}}{{#if cd}}, contra {{cd}}{{/if}}.</p>
+  <p class="hz-cuenta">{{#if desglose}}{{desglose}}{{else}}{{localize "helveczia.UI.SinModificadores"}}{{/if}}{{#if cd}}{{localize "helveczia.UI.ContraCd" cd=cd}}{{/if}}.</p>
   {{#if texto}}<p>{{texto}}</p>{{/if}}
-  {{#if dano}}<div class="hz-dano"><strong>{{dano.n}}</strong><span>{{#if dano.noLetal}}Daño no letal{{else}}Daño{{/if}}<small>{{dano.formula}}{{#if dano.detalle}}. {{dano.detalle}}{{/if}}</small></span></div>{{/if}}
+  {{#if dano}}<div class="hz-dano"><strong>{{dano.n}}</strong><span>{{#if dano.noLetal}}{{localize "helveczia.UI.DanoNoLetal"}}{{else}}{{localize "helveczia.UI.Dano"}}{{/if}}<small>{{dano.formula}}{{#if dano.detalle}}. {{dano.detalle}}{{/if}}</small></span></div>{{/if}}
   {{#each lineas}}<p>{{this}}</p>{{/each}}
   {{> "systems/helveczia/templates/chat-botones.hbs"}}
 </article>

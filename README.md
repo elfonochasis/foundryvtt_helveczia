@@ -22,6 +22,8 @@ https://github.com/elfonochasis/foundryvtt_helveczia/releases/latest/download/sy
 
 Cada commit en `main` publica una versión nueva y Foundry avisa de la actualización.
 
+La [wiki](https://github.com/elfonochasis/foundryvtt_helveczia/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
 ## La hoja
 
 Una página del manual, en tinta negra sobre blanco y con su orla de xilografía, dentro de una ventana azul noche como la cubierta. Las casillas siguen la hoja oficial: total = [ base ] + [ bonificador ]. La lámina de la clase, los PG y la CA quedan siempre a la vista. En la regla de la Virtud, del 1 al 21, la compañía cabalga entre el Diablo y la iglesia con cada pecado y cada buena obra. Las decisiones están en [`DESIGN.md`](DESIGN.md).
@@ -84,6 +86,10 @@ El sistema no reparte la prosa del manual, sus tablas literarias, sus ilustracio
 - **Variantes sin estadísticas completas** (san bernardo, komondor, polilla lunar, topo de hierro, pato mecánico...): los valores que faltan salen de la regla de la página 147.
 - **Monstruos sin perfil** (curiosum, fantasma, bruja, garaboncio, paria y algunas plantas) no tienen CA ni ataques: el manual los deja en manos del director.
 - **Maestro de armas:** el manual pone tres ejemplos de tipos de arma; el reparto de las demás es del sistema.
+
+## Traducir
+
+Todo el texto del sistema está en `lang/es.json`. Para traducirlo, copia ese archivo como `lang/xx.json` (con el código del idioma), traduce los textos sin tocar las claves ni lo que va entre llaves, como `{nombre}`, y añádelo a `languages` en `system.json`. Los pasos y detalles están en la [wiki](https://github.com/elfonochasis/foundryvtt_helveczia/wiki/Traducir). Las traducciones son bienvenidas como *pull request*.
 
 ## Soporte y otros sistemas
 

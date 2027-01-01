@@ -1,149 +1,149 @@
 <div class="hz-pagina"><div class="hz-pliego hz-hoja-pj {{#if muerto}}muerto{{/if}}">
   <header class="hz-cabecera">
-    <div class="hz-letrero"><i aria-hidden="true">~</i><textarea class="hz-titulo" name="name" rows="1" aria-label="Nombre" {{#unless editable}}disabled{{/unless}}>{{actor.name}}</textarea><i aria-hidden="true">~</i></div>
+    <div class="hz-letrero"><i aria-hidden="true">~</i><textarea class="hz-titulo" name="name" rows="1" aria-label="{{localize "helveczia.UI.Nombre"}}" {{#unless editable}}disabled{{/unless}}>{{actor.name}}</textarea><i aria-hidden="true">~</i></div>
     <p>{{titulo}}{{#if pueblo}}, {{pueblo}}{{/if}}{{#if s.oficio}}, {{s.oficio}}{{/if}}</p>
   </header>
 
-  {{#if sinCrear}}<div class="hz-crear"><p>Este personaje aún está en blanco.</p><button type="button" class="hz-boton hz-principal" data-action="crear"><i class="fa-solid fa-dice" aria-hidden="true"></i> Crear personaje</button></div>{{/if}}
+  {{#if sinCrear}}<div class="hz-crear"><p>{{localize "helveczia.UI.EstePersonajeAunEstaEnBlanco"}}</p><button type="button" class="hz-boton hz-principal" data-action="crear"><i class="fa-solid fa-dice" aria-hidden="true"></i> {{localize "helveczia.UI.CrearPersonaje"}}</button></div>{{/if}}
 
-  <section class="hz-camino" data-tramo="{{s.tramo}}" style="--v:{{s.virtud}}" aria-label="Virtud: {{s.virtud}} de 21">
+  <section class="hz-camino" data-tramo="{{s.tramo}}" style="--v:{{s.virtud}}" aria-label="{{localize "helveczia.UI.VirtudVirtudDe21" virtud=s.virtud}}">
     <div class="hz-paisaje" aria-hidden="true"><i class="hz-demonio"></i><i class="hz-iglesia"></i><i class="hz-compania"></i></div>
     <i class="hz-regla" aria-hidden="true"></i>
     <ol class="hz-hitos" aria-hidden="true">{{#each hitos}}<li class="{{#if puesto}}puesto{{/if}}">{{n}}</li>{{/each}}</ol>
     <div class="hz-camino-pie"><p><strong>{{tramo}}:</strong> {{efecto}}</p>
-      {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="virtud" data-que="pecado">Pecado</button><button type="button" class="hz-enlace" data-action="virtud" data-que="sacramento">Sacramento</button><button type="button" class="hz-enlace" data-action="virtud" data-que="virtud">Buena obra</button></span>{{/if}}</div>
+      {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="virtud" data-que="pecado">{{localize "helveczia.UI.Pecado"}}</button><button type="button" class="hz-enlace" data-action="virtud" data-que="sacramento">{{localize "helveczia.UI.Sacramento"}}</button><button type="button" class="hz-enlace" data-action="virtud" data-que="virtud">{{localize "helveczia.UI.BuenaObra"}}</button></span>{{/if}}</div>
   </section>
 
   <aside class="hz-lado">
-    <button type="button" class="hz-lamina" data-action="elegirImagen" aria-label="Cambiar el retrato"><img src="{{retrato}}" alt=""></button>
+    <button type="button" class="hz-lamina" data-action="elegirImagen" aria-label="{{localize "helveczia.UI.CambiarElRetrato"}}"><img src="{{retrato}}" alt=""></button>
     <div class="hz-pg" style="--pct:{{pg.pct}}%">
-      <span class="hz-cifra"><input type="text" inputmode="numeric" value="{{pg.value}}" data-relativo="system.pg.value" aria-label="Puntos de golpe actuales" data-tooltip="Escribe -5 para restar o +5 para sumar" {{#unless editable}}disabled{{/unless}}><span>de {{pg.max}} PG</span></span>
+      <span class="hz-cifra"><input type="text" inputmode="numeric" value="{{pg.value}}" data-relativo="system.pg.value" aria-label="{{localize "helveczia.UI.PuntosDeGolpeActuales"}}" data-tooltip="{{localize "helveczia.UI.Escribe5ParaRestarO5"}}" {{#unless editable}}disabled{{/unless}}><span>{{localize "helveczia.UI.DeMaxPg" max=pg.max}}</span></span>
       <i class="hz-barra" aria-hidden="true"></i>
-      {{#if muerto}}<strong class="hz-alerta">Muerto</strong>{{else}}{{#if inconsciente}}<strong class="hz-alerta">Inconsciente. Muere a -5</strong>{{/if}}{{/if}}
-      {{#if s.pg.noLetal}}<small>{{s.pg.noLetal}} no letales: se curan con unas horas</small>{{/if}}
+      {{#if muerto}}<strong class="hz-alerta">{{localize "helveczia.UI.Muerto"}}</strong>{{else}}{{#if inconsciente}}<strong class="hz-alerta">{{localize "helveczia.UI.InconscienteMuereA5"}}</strong>{{/if}}{{/if}}
+      {{#if s.pg.noLetal}}<small>{{localize "helveczia.UI.NoletalNoLetalesSeCuranCon" noLetal=s.pg.noLetal}}</small>{{/if}}
     </div>
     <dl class="hz-defensa">
-      <div class="hz-ca" data-tooltip="{{caPartes}}"><dt>CA</dt><dd>{{s.ca.total}}</dd></div>
-      <div><dt>Toque</dt><dd>{{s.ca.toque}}</dd></div><div><dt>Desprev.</dt><dd>{{s.ca.desprevenido}}</dd></div>
+      <div class="hz-ca" data-tooltip="{{caPartes}}"><dt>{{localize "helveczia.UI.Ca"}}</dt><dd>{{s.ca.total}}</dd></div>
+      <div><dt>{{localize "helveczia.UI.Toque"}}</dt><dd>{{s.ca.toque}}</dd></div><div><dt>{{localize "helveczia.UI.Desprev"}}</dt><dd>{{s.ca.desprevenido}}</dd></div>
     </dl>
-    {{#if editable}}<nav class="hz-herramientas" aria-label="Acciones">
-      <button type="button" class="hz-boton hz-principal" data-action="descansar"><i class="fa-solid fa-bed" aria-hidden="true"></i> Descansar</button>
-      <button type="button" class="hz-boton" data-action="editar" aria-pressed="{{#if edicion}}true{{else}}false{{/if}}"><i class="fa-solid {{#if edicion}}fa-check{{else}}fa-pen{{/if}}" aria-hidden="true"></i> {{#if edicion}}Listo{{else}}Editar{{/if}}</button>
+    {{#if editable}}<nav class="hz-herramientas" aria-label="{{localize "helveczia.UI.Acciones"}}">
+      <button type="button" class="hz-boton hz-principal" data-action="descansar"><i class="fa-solid fa-bed" aria-hidden="true"></i> {{localize "helveczia.UI.Descansar"}}</button>
+      <button type="button" class="hz-boton" data-action="editar" aria-pressed="{{#if edicion}}true{{else}}false{{/if}}"><i class="fa-solid {{#if edicion}}fa-check{{else}}fa-pen{{/if}}" aria-hidden="true"></i> {{#if edicion}}{{localize "helveczia.UI.Listo"}}{{else}}{{localize "helveczia.UI.Editar"}}{{/if}}</button>
     </nav>{{/if}}
   </aside>
 
   <div class="hz-cuerpo">
     <div class="hz-dos hz-numeros">
-      <section class="hz-bloque"><h2><span class="hz-t">Características</span></h2>
+      <section class="hz-bloque"><h2><span class="hz-t">{{localize "helveczia.UI.Caracteristicas"}}</span></h2>
         <ul class="hz-casillas">{{#each caracteristicas}}<li class="{{#if perdida}}mermada{{/if}}"><button type="button" data-action="caracteristica" data-k="{{k}}" {{#if perdida}}data-tooltip="Ha perdido {{perdida}}"{{/if}}><span>{{label}}</span><b>{{total}}</b><i>{{mod}}</i></button>
-          {{#if ../edicion}}<label>Valor <input type="number" min="0" max="18" name="system.caracteristicas.{{k}}.value" value="{{base.value}}"></label><label>Perdida <input type="number" min="0" name="system.caracteristicas.{{k}}.perdida" value="{{base.perdida}}"></label>{{/if}}</li>{{/each}}</ul></section>
-      <section class="hz-bloque"><h2><span class="hz-t">Tiradas de salvación</span></h2>
+          {{#if ../edicion}}<label>{{localize "helveczia.UI.Valor"}} <input type="number" min="0" max="18" name="system.caracteristicas.{{k}}.value" value="{{base.value}}"></label><label>{{localize "helveczia.UI.Perdida"}} <input type="number" min="0" name="system.caracteristicas.{{k}}.perdida" value="{{base.perdida}}"></label>{{/if}}</li>{{/each}}</ul></section>
+      <section class="hz-bloque"><h2><span class="hz-t">{{localize "helveczia.UI.TiradasDeSalvacion"}}</span></h2>
         <ul class="hz-casillas">{{#each salvaciones}}<li><button type="button" data-action="salvacion" data-k="{{k}}" data-tooltip="{{partes}}"><span>{{label}}</span><b>{{total}}</b><em>= <i>{{base}}</i> + <i>{{bonif}}</i></em></button></li>{{/each}}
-          <li><button type="button" data-action="iniciativa"><span>Iniciativa</span><b>{{iniciativa}}</b><em></em></button></li></ul></section>
+          <li><button type="button" data-action="iniciativa"><span>{{localize "helveczia.UI.Iniciativa"}}</span><b>{{iniciativa}}</b><em></em></button></li></ul></section>
     </div>
 
     {{> "systems/helveczia/templates/parte-estados.hbs"}}
 
     <section class="hz-bloque">
-      <h2><span class="hz-t">Combate</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="maniobra" data-tooltip="Desarmar, derribar, agarrar...">Prueba de combate</button><button type="button" class="hz-enlace" data-action="compendio" data-pack="equipo">Compendio</button><button type="button" class="hz-icono" data-action="nuevo" data-tipo="arma" aria-label="Añadir arma"><i class="fa-solid fa-plus"></i></button></span>{{/if}}</h2>
-      <div class="hz-ataques">{{#each ataques}}<p><span>{{label}}</span> <b>{{total}}</b> = <i>{{base}}</i> + <i>{{bonif}}</i></p>{{/each}}{{#if segundo}}<p><span>Segundo ataque</span> <b>{{segundo}}</b> de base</p>{{/if}}</div>
-      {{#if duelista}}<p class="hz-guardia">Ataque base pasado a CA: <button type="button" class="hz-icono" data-action="guardia" data-d="-1" aria-label="Quitar 1 a la guardia"><i class="fa-solid fa-minus"></i></button><strong>{{s.guardia}}</strong><button type="button" class="hz-icono" data-action="guardia" data-d="1" aria-label="Pasar 1 a la guardia"><i class="fa-solid fa-plus"></i></button></p>{{/if}}
+      <h2><span class="hz-t">{{localize "helveczia.UI.Combate"}}</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="maniobra" data-tooltip="{{localize "helveczia.UI.DesarmarDerribarAgarrar"}}">{{localize "helveczia.UI.PruebaDeCombate"}}</button><button type="button" class="hz-enlace" data-action="compendio" data-pack="equipo">{{localize "helveczia.UI.Compendio"}}</button><button type="button" class="hz-icono" data-action="nuevo" data-tipo="arma" aria-label="{{localize "helveczia.UI.AnadirArma"}}"><i class="fa-solid fa-plus"></i></button></span>{{/if}}</h2>
+      <div class="hz-ataques">{{#each ataques}}<p><span>{{label}}</span> <b>{{total}}</b> = <i>{{base}}</i> + <i>{{bonif}}</i></p>{{/each}}{{#if segundo}}<p><span>{{localize "helveczia.UI.SegundoAtaque"}}</span> <b>{{segundo}}</b> {{localize "helveczia.UI.DeBase"}}</p>{{/if}}</div>
+      {{#if duelista}}<p class="hz-guardia">{{localize "helveczia.UI.AtaqueBasePasadoACa"}} <button type="button" class="hz-icono" data-action="guardia" data-d="-1" aria-label="{{localize "helveczia.UI.Quitar1ALaGuardia"}}"><i class="fa-solid fa-minus"></i></button><strong>{{s.guardia}}</strong><button type="button" class="hz-icono" data-action="guardia" data-d="1" aria-label="{{localize "helveczia.UI.Pasar1ALaGuardia"}}"><i class="fa-solid fa-plus"></i></button></p>{{/if}}
       <ul class="hz-lista hz-armas">
         {{#each armas}}<li data-item-id="{{id}}" draggable="true" class="{{#unless enMano}}apagado{{/unless}}">
-          <button type="button" class="hz-img" data-action="atacar" aria-label="Atacar con {{nombre}}" data-tooltip="Atacar"><img src="{{img}}" alt=""></button>
+          <button type="button" class="hz-img" data-action="atacar" aria-label="{{localize "helveczia.UI.AtacarConNombre" nombre=nombre}}" data-tooltip="{{localize "helveczia.UI.Atacar"}}"><img src="{{img}}" alt=""></button>
           <button type="button" class="hz-nombre-item" data-action="abrir"><strong>{{nombre}}{{#if (gt s.cantidad 1)}} ({{s.cantidad}}){{/if}}</strong>{{#if detalle}}<small>{{detalle}}</small>{{/if}}</button>
-          {{#if descargada}}<button type="button" class="hz-enlace" data-action="recargar">Recargar</button>{{/if}}
-          <button type="button" class="hz-ataque" data-action="atacar" data-tooltip="Atacar. Con mayúsculas, sin preguntar"><strong>{{ataque}}</strong><span>{{dano}}<small>{{critico}}</small></span></button>
-          <span class="hz-fila">{{#unless s.natural}}<button type="button" class="hz-icono" data-action="poner" aria-label="{{#if enMano}}Guardar{{else}}Empuñar{{/if}} {{nombre}}" data-tooltip="{{#if enMano}}Guardar{{else}}Empuñar{{/if}}"><i class="fa-solid {{#if enMano}}fa-hand-fist{{else}}fa-box-archive{{/if}}"></i></button>{{/unless}}<button type="button" class="hz-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button></span>
-        </li>{{else}}<li class="hz-vacio">Sin armas. Arrastra una desde el compendio.</li>{{/each}}
+          {{#if descargada}}<button type="button" class="hz-enlace" data-action="recargar">{{localize "helveczia.UI.Recargar"}}</button>{{/if}}
+          <button type="button" class="hz-ataque" data-action="atacar" data-tooltip="{{localize "helveczia.UI.AtacarConMayusculasSinPreguntar"}}"><strong>{{ataque}}</strong><span>{{dano}}<small>{{critico}}</small></span></button>
+          <span class="hz-fila">{{#unless s.natural}}<button type="button" class="hz-icono" data-action="poner" aria-label="{{#if enMano}}{{localize "helveczia.UI.Guardar"}}{{else}}{{localize "helveczia.UI.Empunar"}}{{/if}} {{nombre}}" data-tooltip="{{#if enMano}}{{localize "helveczia.UI.Guardar"}}{{else}}{{localize "helveczia.UI.Empunar"}}{{/if}}"><i class="fa-solid {{#if enMano}}fa-hand-fist{{else}}fa-box-archive{{/if}}"></i></button>{{/unless}}<button type="button" class="hz-icono" data-action="borrar" aria-label="{{localize "helveczia.UI.EliminarNombre" nombre=nombre}}"><i class="fa-solid fa-trash"></i></button></span>
+        </li>{{else}}<li class="hz-vacio">{{localize "helveczia.UI.SinArmasArrastraUnaDesdeEl"}}</li>{{/each}}
         {{#each armaduras}}<li data-item-id="{{id}}" draggable="true" class="{{#unless s.puesta}}apagado{{/unless}}">
           <span class="hz-img"><img src="{{img}}" alt=""></span>
-          <button type="button" class="hz-nombre-item" data-action="abrir"><strong>{{nombre}}</strong>{{#if s.pesada}}<small>Pesada: solo cuenta 1 de Destreza y sobrecarga</small>{{/if}}</button>
-          <span class="hz-ataque"><strong>{{ca}}</strong><span>CA</span></span>
-          <span class="hz-fila"><button type="button" class="hz-icono" data-action="poner" aria-label="{{#if s.puesta}}Quitarse{{else}}Ponerse{{/if}} {{nombre}}" data-tooltip="{{#if s.puesta}}Quitarse{{else}}Ponerse{{/if}}"><i class="fa-solid {{#if s.puesta}}fa-shield-halved{{else}}fa-box-archive{{/if}}"></i></button><button type="button" class="hz-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button></span>
+          <button type="button" class="hz-nombre-item" data-action="abrir"><strong>{{nombre}}</strong>{{#if s.pesada}}<small>{{localize "helveczia.UI.PesadaSoloCuenta1DeDestreza"}}</small>{{/if}}</button>
+          <span class="hz-ataque"><strong>{{ca}}</strong><span>{{localize "helveczia.UI.Ca"}}</span></span>
+          <span class="hz-fila"><button type="button" class="hz-icono" data-action="poner" aria-label="{{#if s.puesta}}{{localize "helveczia.UI.Quitarse"}}{{else}}{{localize "helveczia.UI.Ponerse"}}{{/if}} {{nombre}}" data-tooltip="{{#if s.puesta}}{{localize "helveczia.UI.Quitarse"}}{{else}}{{localize "helveczia.UI.Ponerse"}}{{/if}}"><i class="fa-solid {{#if s.puesta}}fa-shield-halved{{else}}fa-box-archive{{/if}}"></i></button><button type="button" class="hz-icono" data-action="borrar" aria-label="{{localize "helveczia.UI.EliminarNombre" nombre=nombre}}"><i class="fa-solid fa-trash"></i></button></span>
         </li>{{/each}}
       </ul>
     </section>
 
     <section class="hz-bloque">
-      <h2><span class="hz-t">Habilidades</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="aprender" data-que="habilidad">Aprender</button><button type="button" class="hz-enlace" data-action="compendio" data-pack="habilidades">Compendio</button></span>{{/if}}</h2>
-      <ul class="hz-habilidades">{{#each entrenadas}}<li data-item-id="{{id}}" draggable="true"><button type="button" data-action="habilidad" data-k="{{nombre}}" data-tooltip="{{partes}}"><img src="{{img}}" alt=""><span>{{nombre}}</span><b>{{valor}}</b><em>= <i>{{base}}</i> + <i>{{bonif}}</i></em></button>{{#if ../edicion}}<button type="button" class="hz-icono" data-action="abrir" aria-label="Abrir {{nombre}}"><i class="fa-solid fa-pen"></i></button><button type="button" class="hz-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</li>{{else}}<li class="hz-vacio">Sin habilidades entrenadas.</li>{{/each}}</ul>
-      {{#if libres.length}}<details data-sync="d1" class="hz-libres"><summary>Sin entrenar ({{libres.length}})</summary><ul>{{#each libres}}<li><button type="button" data-action="habilidad" data-k="{{nombre}}" data-tooltip="{{texto}}"><span>{{nombre}}</span> <strong>{{valor}}</strong></button></li>{{/each}}</ul></details>{{/if}}
+      <h2><span class="hz-t">{{localize "helveczia.UI.Habilidades"}}</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="aprender" data-que="habilidad">{{localize "helveczia.UI.Aprender"}}</button><button type="button" class="hz-enlace" data-action="compendio" data-pack="habilidades">{{localize "helveczia.UI.Compendio"}}</button></span>{{/if}}</h2>
+      <ul class="hz-habilidades">{{#each entrenadas}}<li data-item-id="{{id}}" draggable="true"><button type="button" data-action="habilidad" data-k="{{nombre}}" data-tooltip="{{partes}}"><img src="{{img}}" alt=""><span>{{nombre}}</span><b>{{valor}}</b><em>= <i>{{base}}</i> + <i>{{bonif}}</i></em></button>{{#if ../edicion}}<button type="button" class="hz-icono" data-action="abrir" aria-label="{{localize "helveczia.UI.AbrirNombre" nombre=nombre}}"><i class="fa-solid fa-pen"></i></button><button type="button" class="hz-icono" data-action="borrar" aria-label="{{localize "helveczia.UI.EliminarNombre" nombre=nombre}}"><i class="fa-solid fa-trash"></i></button>{{/if}}</li>{{else}}<li class="hz-vacio">{{localize "helveczia.UI.SinHabilidadesEntrenadas"}}</li>{{/each}}</ul>
+      {{#if libres.length}}<details data-sync="d1" class="hz-libres"><summary>{{localize "helveczia.UI.SinEntrenarLength" length=libres.length}}</summary><ul>{{#each libres}}<li><button type="button" data-action="habilidad" data-k="{{nombre}}" data-tooltip="{{texto}}"><span>{{nombre}}</span> <strong>{{valor}}</strong></button></li>{{/each}}</ul></details>{{/if}}
     </section>
 
     {{#if aptitudes.length}}<section class="hz-bloque">
-      <h2><span class="hz-t">Habilidades especiales</span> {{#if editable}}{{#if s.niveles.vagabundo}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="aprender" data-que="aptitud">Añadir especialización</button></span>{{/if}}{{/if}}</h2>
-      <ul class="hz-aptitudes">{{#each aptitudes}}<li {{#if id}}data-item-id="{{id}}"{{/if}}><img src="{{img}}" alt=""><p>{{#if nombre}}<strong>{{nombre}}.</strong> {{/if}}{{texto}}</p>{{#if id}}{{#if ../edicion}}<button type="button" class="hz-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}</li>{{/each}}</ul>
-      {{#if suerte}}<p class="hz-secundario">Suerte del viajero: {{suerte.usos}} de {{suerte.max}} usos esta aventura.</p>{{/if}}
-      {{#if aciaga}}<p class="hz-secundario">Destino aciago de esta aventura: -2 a {{aciaga}}.</p>{{/if}}
+      <h2><span class="hz-t">{{localize "helveczia.UI.HabilidadesEspeciales"}}</span> {{#if editable}}{{#if s.niveles.vagabundo}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="aprender" data-que="aptitud">{{localize "helveczia.UI.AnadirEspecializacion"}}</button></span>{{/if}}{{/if}}</h2>
+      <ul class="hz-aptitudes">{{#each aptitudes}}<li {{#if id}}data-item-id="{{id}}"{{/if}}><img src="{{img}}" alt=""><p>{{#if nombre}}<strong>{{nombre}}.</strong> {{/if}}{{texto}}</p>{{#if id}}{{#if ../edicion}}<button type="button" class="hz-icono" data-action="borrar" aria-label="{{localize "helveczia.UI.EliminarNombre" nombre=nombre}}"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/if}}</li>{{/each}}</ul>
+      {{#if suerte}}<p class="hz-secundario">{{localize "helveczia.UI.SuerteDelViajeroUsosDeMax" usos=suerte.usos max=suerte.max}}</p>{{/if}}
+      {{#if aciaga}}<p class="hz-secundario">{{localize "helveczia.UI.DestinoAciagoDeEstaAventura2" aciaga=aciaga}}</p>{{/if}}
     </section>{{/if}}
 
     {{#if conMagia}}<section class="hz-bloque hz-magia">
-      <h2><span class="hz-t">Conjuros</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="memorizar">Memorizar</button>{{#if clerigo}}<button type="button" class="hz-enlace" data-action="sanar">Sanar</button><button type="button" class="hz-enlace" data-action="exorcizar">Exorcizar</button>{{/if}}<button type="button" class="hz-enlace" data-action="compendio" data-pack="conjuros">Compendio</button></span>{{/if}}</h2>
-      <ul class="hz-memoria">{{#each memoria}}<li><span>Nivel {{n}}</span>{{#each casillas}}<i class="{{this}}"></i>{{/each}}{{#if extraMax}}<small>{{#if extras}}con su extra{{else}}falta el extra{{/if}}</small>{{/if}}</li>{{/each}}</ul>
+      <h2><span class="hz-t">{{localize "helveczia.UI.Conjuros"}}</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="memorizar">{{localize "helveczia.UI.Memorizar"}}</button>{{#if clerigo}}<button type="button" class="hz-enlace" data-action="sanar">{{localize "helveczia.UI.Sanar"}}</button><button type="button" class="hz-enlace" data-action="exorcizar">{{localize "helveczia.UI.Exorcizar"}}</button>{{/if}}<button type="button" class="hz-enlace" data-action="compendio" data-pack="conjuros">{{localize "helveczia.UI.Compendio"}}</button></span>{{/if}}</h2>
+      <ul class="hz-memoria">{{#each memoria}}<li><span>{{localize "helveczia.UI.NivelN" n=n}}</span>{{#each casillas}}<i class="{{this}}"></i>{{/each}}{{#if extraMax}}<small>{{#if extras}}{{localize "helveczia.UI.ConSuExtra"}}{{else}}{{localize "helveczia.UI.FaltaElExtra"}}{{/if}}</small>{{/if}}</li>{{/each}}</ul>
       <ul class="hz-lista">{{#each conjuros}}<li data-item-id="{{id}}" draggable="true" class="{{#unless listo}}apagado{{/unless}}">
-        <button type="button" class="hz-img" data-action="lanzar" aria-label="Lanzar {{nombre}}" data-tooltip="Lanzar"><img src="{{img}}" alt=""></button>
-        <button type="button" class="hz-nombre-item" data-action="abrir"><strong>{{nombre}}</strong><small>Nivel {{s.nivel}}{{#if estado}}. {{estado}}{{/if}}{{#if conUsos}}. Componentes: {{s.usos}}{{/if}}</small></button>
-        <span class="hz-fila">{{#if listo}}<button type="button" class="hz-enlace" data-action="lanzar">Lanzar</button>{{/if}}{{#if conUsos}}<button type="button" class="hz-icono" data-action="componentes" aria-label="Componentes de {{nombre}}" data-tooltip="Conseguir componentes"><i class="fa-solid fa-flask"></i></button><button type="button" class="hz-icono" data-action="copiar" aria-label="Copiar {{nombre}}" data-tooltip="Copiar a otro libro"><i class="fa-solid fa-feather"></i></button>{{/if}}<button type="button" class="hz-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button></span>
-      </li>{{else}}<li class="hz-vacio">Arrastra conjuros desde el compendio.</li>{{/each}}</ul>
-      {{#if editable}}<button type="button" class="hz-enlace" data-action="extras">Recuperar los extra gastados (una vez por semana)</button>{{/if}}
+        <button type="button" class="hz-img" data-action="lanzar" aria-label="{{localize "helveczia.UI.LanzarNombre" nombre=nombre}}" data-tooltip="{{localize "helveczia.UI.Lanzar"}}"><img src="{{img}}" alt=""></button>
+        <button type="button" class="hz-nombre-item" data-action="abrir"><strong>{{nombre}}</strong><small>{{localize "helveczia.UI.NivelNivel" nivel=s.nivel}}{{#if estado}}. {{estado}}{{/if}}{{#if conUsos}}{{localize "helveczia.UI.ComponentesUsos" usos=s.usos}}{{/if}}</small></button>
+        <span class="hz-fila">{{#if listo}}<button type="button" class="hz-enlace" data-action="lanzar">{{localize "helveczia.UI.Lanzar"}}</button>{{/if}}{{#if conUsos}}<button type="button" class="hz-icono" data-action="componentes" aria-label="{{localize "helveczia.UI.ComponentesDeNombre" nombre=nombre}}" data-tooltip="{{localize "helveczia.UI.ConseguirComponentes"}}"><i class="fa-solid fa-flask"></i></button><button type="button" class="hz-icono" data-action="copiar" aria-label="{{localize "helveczia.UI.CopiarNombre" nombre=nombre}}" data-tooltip="{{localize "helveczia.UI.CopiarAOtroLibro"}}"><i class="fa-solid fa-feather"></i></button>{{/if}}<button type="button" class="hz-icono" data-action="borrar" aria-label="{{localize "helveczia.UI.EliminarNombre" nombre=nombre}}"><i class="fa-solid fa-trash"></i></button></span>
+      </li>{{else}}<li class="hz-vacio">{{localize "helveczia.UI.ArrastraConjurosDesdeElCompendio"}}</li>{{/each}}</ul>
+      {{#if editable}}<button type="button" class="hz-enlace" data-action="extras">{{localize "helveczia.UI.RecuperarLosExtraGastadosUnaVez"}}</button>{{/if}}
     </section>{{/if}}
 
     <div class="hz-dos">
     <section class="hz-bloque">
-      <h2><span class="hz-t">Experiencia</span> </h2>
-      <div class="hz-px" style="--pct:{{px.pct}}%"><label>PX <input type="text" inputmode="numeric" value="{{px.v}}" data-relativo="system.px" {{#unless editable}}disabled{{/unless}}></label><span>{{#if px.sig}}de {{px.sig}} para subir{{else}}Nivel máximo{{/if}}</span><i class="hz-barra" aria-hidden="true"></i></div>
-      {{#if editable}}<span class="hz-fila">{{#if px.puede}}<button type="button" class="hz-boton hz-principal" data-action="subir">Subir de nivel</button>{{else}}{{#if edicion}}<button type="button" class="hz-boton" data-action="subir">Subir de nivel</button>{{/if}}{{/if}}<button type="button" class="hz-enlace" data-action="aventura" data-tooltip="Repone los usos por aventura">Empezar otra aventura</button></span>{{/if}}
+      <h2><span class="hz-t">{{localize "helveczia.UI.Experiencia"}}</span> </h2>
+      <div class="hz-px" style="--pct:{{px.pct}}%"><label>{{localize "helveczia.UI.Px"}} <input type="text" inputmode="numeric" value="{{px.v}}" data-relativo="system.px" {{#unless editable}}disabled{{/unless}}></label><span>{{#if px.sig}}{{localize "helveczia.UI.DeSigParaSubir" sig=px.sig}}{{else}}{{localize "helveczia.UI.NivelMaximo"}}{{/if}}</span><i class="hz-barra" aria-hidden="true"></i></div>
+      {{#if editable}}<span class="hz-fila">{{#if px.puede}}<button type="button" class="hz-boton hz-principal" data-action="subir">{{localize "helveczia.UI.SubirDeNivel"}}</button>{{else}}{{#if edicion}}<button type="button" class="hz-boton" data-action="subir">{{localize "helveczia.UI.SubirDeNivel"}}</button>{{/if}}{{/if}}<button type="button" class="hz-enlace" data-action="aventura" data-tooltip="{{localize "helveczia.UI.ReponeLosUsosPorAventura"}}">{{localize "helveczia.UI.EmpezarOtraAventura"}}</button></span>{{/if}}
     </section>
     <section class="hz-bloque">
-      <h2><span class="hz-t">Riquezas</span> </h2>
+      <h2><span class="hz-t">{{localize "helveczia.UI.Riquezas"}}</span> </h2>
       <div class="hz-bolsa">
-        <label data-tooltip="1 tálero son 10 pfennings o 100 groschen">Táleros <input type="text" inputmode="numeric" value="{{s.monedas.ta}}" data-relativo="system.monedas.ta" {{#unless editable}}disabled{{/unless}}></label>
-        <label>Pfennings <input type="text" inputmode="numeric" value="{{s.monedas.pfg}}" data-relativo="system.monedas.pfg" {{#unless editable}}disabled{{/unless}}></label>
-        <label>Groschen <input type="text" inputmode="numeric" value="{{s.monedas.gr}}" data-relativo="system.monedas.gr" {{#unless editable}}disabled{{/unless}}></label>
-        <label>Deuda <input type="text" inputmode="numeric" value="{{s.deuda}}" data-relativo="system.deuda" {{#unless editable}}disabled{{/unless}}></label>
+        <label data-tooltip="{{localize "helveczia.UI.N1TaleroSon10PfenningsO"}}">{{localize "helveczia.UI.Taleros"}} <input type="text" inputmode="numeric" value="{{s.monedas.ta}}" data-relativo="system.monedas.ta" {{#unless editable}}disabled{{/unless}}></label>
+        <label>{{localize "helveczia.UI.Pfennings"}} <input type="text" inputmode="numeric" value="{{s.monedas.pfg}}" data-relativo="system.monedas.pfg" {{#unless editable}}disabled{{/unless}}></label>
+        <label>{{localize "helveczia.UI.Groschen"}} <input type="text" inputmode="numeric" value="{{s.monedas.gr}}" data-relativo="system.monedas.gr" {{#unless editable}}disabled{{/unless}}></label>
+        <label>{{localize "helveczia.UI.Deuda"}} <input type="text" inputmode="numeric" value="{{s.deuda}}" data-relativo="system.deuda" {{#unless editable}}disabled{{/unless}}></label>
       </div>
     </section>
     </div>
 
     <section class="hz-bloque">
-      <h2><span class="hz-t">Equipamiento</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="compendio" data-pack="equipo">Compendio</button><button type="button" class="hz-icono" data-action="nuevo" data-tipo="equipo" aria-label="Añadir objeto"><i class="fa-solid fa-plus"></i></button></span>{{/if}}</h2>
-      <p class="{{#if s.carga.sobrecargado}}hz-alerta{{else}}hz-secundario{{/if}}">Carga: {{s.carga.total}} de {{s.carga.max}} objetos.{{#if s.carga.sobrecargado}} Sobrecargado: -2 a Agilidad, iniciativa y rapidez.{{/if}}</p>
-      <div class="hz-carga">{{#each columnas}}<div><h3>{{label}} <small>{{usados}}{{#unless (eq k "montura")}} de 8{{/unless}}</small></h3>
-        <ul class="hz-cosas">{{#each cosas}}<li data-item-id="{{id}}" draggable="true"><button type="button" class="hz-img" data-action="lugar" aria-label="Cambiar de sitio {{nombre}}" data-tooltip="Pasar a otro sitio"><img src="{{img}}" alt=""></button><button type="button" class="hz-nombre-item" data-action="abrir">{{nombre}}</button>{{#unless equipable}}{{#unless ../../edicion}}<button type="button" class="hz-icono" data-action="usar" aria-label="Gastar {{nombre}}" data-tooltip="{{#if s.cura}}Usar: cura {{s.cura}} PG{{else}}Gastar uno{{/if}}"><i class="fa-solid {{#if s.cura}}fa-heart{{else}}fa-minus{{/if}}"></i></button>{{/unless}}<input type="number" min="0" value="{{s.cantidad}}" data-campo="system.cantidad" aria-label="Cantidad de {{nombre}}">{{#if ../../edicion}}<button type="button" class="hz-icono" data-action="borrar" aria-label="Eliminar {{nombre}}"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/unless}}</li>{{else}}<li class="hz-vacio">Nada.</li>{{/each}}</ul></div>{{/each}}</div>
+      <h2><span class="hz-t">{{localize "helveczia.UI.Equipamiento"}}</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="compendio" data-pack="equipo">{{localize "helveczia.UI.Compendio"}}</button><button type="button" class="hz-icono" data-action="nuevo" data-tipo="equipo" aria-label="{{localize "helveczia.UI.AnadirObjeto"}}"><i class="fa-solid fa-plus"></i></button></span>{{/if}}</h2>
+      <p class="{{#if s.carga.sobrecargado}}hz-alerta{{else}}hz-secundario{{/if}}">{{localize "helveczia.UI.CargaTotalDeMaxObjetos" total=s.carga.total max=s.carga.max}}{{#if s.carga.sobrecargado}} {{localize "helveczia.UI.Sobrecargado2AAgilidadIniciativaY"}}{{/if}}</p>
+      <div class="hz-carga">{{#each columnas}}<div><h3>{{label}} <small>{{usados}}{{#unless (eq k "montura")}} {{localize "helveczia.UI.De8"}}{{/unless}}</small></h3>
+        <ul class="hz-cosas">{{#each cosas}}<li data-item-id="{{id}}" draggable="true"><button type="button" class="hz-img" data-action="lugar" aria-label="{{localize "helveczia.UI.CambiarDeSitioNombre" nombre=nombre}}" data-tooltip="{{localize "helveczia.UI.PasarAOtroSitio"}}"><img src="{{img}}" alt=""></button><button type="button" class="hz-nombre-item" data-action="abrir">{{nombre}}</button>{{#unless equipable}}{{#unless ../../edicion}}<button type="button" class="hz-icono" data-action="usar" aria-label="{{localize "helveczia.UI.GastarNombre" nombre=nombre}}" data-tooltip="{{#if s.cura}}{{localize "helveczia.UI.UsarCuraCuraPg" cura=s.cura}}{{else}}{{localize "helveczia.UI.GastarUno"}}{{/if}}"><i class="fa-solid {{#if s.cura}}fa-heart{{else}}fa-minus{{/if}}"></i></button>{{/unless}}<input type="number" min="0" value="{{s.cantidad}}" data-campo="system.cantidad" aria-label="{{localize "helveczia.UI.CantidadDeNombre" nombre=nombre}}">{{#if ../../edicion}}<button type="button" class="hz-icono" data-action="borrar" aria-label="{{localize "helveczia.UI.EliminarNombre" nombre=nombre}}"><i class="fa-solid fa-trash"></i></button>{{/if}}{{/unless}}</li>{{else}}<li class="hz-vacio">{{localize "helveczia.UI.Nada"}}</li>{{/each}}</ul></div>{{/each}}</div>
     </section>
 
     <section class="hz-bloque hz-libros">
-      <h2><span class="hz-t">La Biblia y la baraja</span> </h2>
+      <h2><span class="hz-t">{{localize "helveczia.UI.LaBibliaYLaBaraja"}}</span> </h2>
       <div class="hz-dos">
-        <div><h3>La Santa Biblia</h3><p>Usos esta aventura: {{biblia}}.</p>{{#if editable}}<button type="button" class="hz-boton" data-action="biblia"><i class="fa-solid fa-book-bible" aria-hidden="true"></i> Abrirla al azar</button>{{/if}}</div>
-        <div><h3>La Biblia del Diablo</h3>{{#if cartas.length}}<div class="hz-naipes">{{#each cartas}}<button type="button" data-action="descartar" data-i="{{i}}" {{#unless gm}}disabled{{/unless}} data-tooltip="{{nombre}}{{#if gm}}. Pulsa si encaja con la situación{{/if}}"><img src="{{img}}" alt="{{nombre}}"></button>{{/each}}</div>{{else}}<p>No le debe nada al Diablo.</p>{{/if}}
-          {{#if editable}}<span class="hz-fila"><button type="button" class="hz-boton" data-action="diablo"><i class="fa-solid fa-fire" aria-hidden="true"></i> Pedir ayuda</button>{{#if cartas.length}}<button type="button" class="hz-enlace" data-action="trampas">Hacer trampas</button><button type="button" class="hz-enlace" data-action="saldar">Saldar la deuda</button>{{/if}}</span>{{/if}}</div>
+        <div><h3>{{localize "helveczia.UI.LaSantaBiblia"}}</h3><p>{{localize "helveczia.UI.UsosEstaAventuraBiblia" biblia=biblia}}</p>{{#if editable}}<button type="button" class="hz-boton" data-action="biblia"><i class="fa-solid fa-book-bible" aria-hidden="true"></i> {{localize "helveczia.UI.AbrirlaAlAzar"}}</button>{{/if}}</div>
+        <div><h3>{{localize "helveczia.UI.LaBibliaDelDiablo"}}</h3>{{#if cartas.length}}<div class="hz-naipes">{{#each cartas}}<button type="button" data-action="descartar" data-i="{{i}}" {{#unless gm}}disabled{{/unless}} data-tooltip="{{nombre}}{{#if gm}}{{localize "helveczia.UI.PulsaSiEncajaConLaSituacion"}}{{/if}}"><img src="{{img}}" alt="{{nombre}}"></button>{{/each}}</div>{{else}}<p>{{localize "helveczia.UI.NoLeDebeNadaAlDiablo"}}</p>{{/if}}
+          {{#if editable}}<span class="hz-fila"><button type="button" class="hz-boton" data-action="diablo"><i class="fa-solid fa-fire" aria-hidden="true"></i> {{localize "helveczia.UI.PedirAyuda"}}</button>{{#if cartas.length}}<button type="button" class="hz-enlace" data-action="trampas">{{localize "helveczia.UI.HacerTrampas"}}</button><button type="button" class="hz-enlace" data-action="saldar">{{localize "helveczia.UI.SaldarLaDeuda"}}</button>{{/if}}</span>{{/if}}</div>
       </div>
     </section>
 
 
     {{#if edicion}}<section class="hz-bloque hz-campos">
-      <h2><span class="hz-t">Datos</span> </h2>
-      {{#each niveles}}<label class="hz-campo"><span>Nivel de {{label}}</span><input type="number" min="0" max="6" name="system.niveles.{{k}}" value="{{n}}"></label>{{/each}}
-      <label class="hz-campo"><span>Especialización de guerrero</span><select name="system.especialidad">{{selectOptions op.esp selected=fuente.especialidad}}</select></label>
-      {{#if maestro}}<label class="hz-campo"><span>Arma predilecta, nivel 1</span><select name="system.maestria.a">{{selectOptions op.grupos selected=fuente.maestria.a}}</select></label><label class="hz-campo"><span>Nivel 3</span><select name="system.maestria.b">{{selectOptions op.grupos selected=fuente.maestria.b}}</select></label><label class="hz-campo"><span>Nivel 5</span><select name="system.maestria.c">{{selectOptions op.grupos selected=fuente.maestria.c}}</select></label><label class="hz-campo"><span>Si repite arma</span><select name="system.maestria.eleccion">{{selectOptions op.eleccion selected=fuente.maestria.eleccion}}</select></label>{{/if}}
-      <label class="hz-campo"><span>Pueblo</span><select name="system.pueblo">{{selectOptions op.pueblos selected=fuente.pueblo}}</select></label>
-      <label class="hz-campo"><span>Fe</span><select name="system.fe">{{selectOptions op.fes selected=fuente.fe}}</select></label>
-      {{#if calvinista}}<label class="hz-campo"><span>Predestinado</span><select name="system.predestinado">{{selectOptions op.pred selected=fuente.predestinado}}</select></label>{{/if}}
-      <label class="hz-campo"><span>Virtud</span><input type="number" min="1" max="21" name="system.virtud" value="{{fuente.virtud}}"></label>
-      <label class="hz-campo"><span>PG sacados en los dados</span><input type="number" min="0" name="system.pg.dados" value="{{fuente.pg.dados}}"></label><label class="hz-campo"><span>Otros PG</span><input type="number" name="system.pg.otro" value="{{fuente.pg.otro}}"></label>
-      <label class="hz-campo"><span>Ajuste a la CA</span><input type="number" name="system.ajustes.ca" value="{{fuente.ajustes.ca}}"></label><label class="hz-campo"><span>Ajuste al ataque</span><input type="number" name="system.ajustes.ataque" value="{{fuente.ajustes.ataque}}"></label><label class="hz-campo"><span>Ajuste a la iniciativa</span><input type="number" name="system.ajustes.iniciativa" value="{{fuente.ajustes.iniciativa}}"></label>
-      <label class="hz-campo"><span>Ajuste a Bravura</span><input type="number" name="system.ajustes.bravura" value="{{fuente.ajustes.bravura}}"></label><label class="hz-campo"><span>Ajuste a Agilidad</span><input type="number" name="system.ajustes.agilidad" value="{{fuente.ajustes.agilidad}}"></label><label class="hz-campo"><span>Ajuste a Tentación</span><input type="number" name="system.ajustes.tentacion" value="{{fuente.ajustes.tentacion}}"></label>
-      <label class="hz-campo"><span>Oficio</span><input type="text" name="system.oficio" value="{{fuente.oficio}}"></label><label class="hz-campo hz-ancho"><span>Aspecto</span><input type="text" name="system.aspecto" value="{{fuente.aspecto}}"></label>
-      <button type="button" class="hz-boton hz-ancho" data-action="crear">Rehacer con el asistente</button>
+      <h2><span class="hz-t">{{localize "helveczia.UI.Datos"}}</span> </h2>
+      {{#each niveles}}<label class="hz-campo"><span>{{localize "helveczia.UI.NivelDeLabel" label=label}}</span><input type="number" min="0" max="6" name="system.niveles.{{k}}" value="{{n}}"></label>{{/each}}
+      <label class="hz-campo"><span>{{localize "helveczia.UI.EspecializacionDeGuerrero"}}</span><select name="system.especialidad">{{selectOptions op.esp selected=fuente.especialidad}}</select></label>
+      {{#if maestro}}<label class="hz-campo"><span>{{localize "helveczia.UI.ArmaPredilectaNivel1"}}</span><select name="system.maestria.a">{{selectOptions op.grupos selected=fuente.maestria.a}}</select></label><label class="hz-campo"><span>{{localize "helveczia.UI.Nivel3"}}</span><select name="system.maestria.b">{{selectOptions op.grupos selected=fuente.maestria.b}}</select></label><label class="hz-campo"><span>{{localize "helveczia.UI.Nivel5"}}</span><select name="system.maestria.c">{{selectOptions op.grupos selected=fuente.maestria.c}}</select></label><label class="hz-campo"><span>{{localize "helveczia.UI.SiRepiteArma"}}</span><select name="system.maestria.eleccion">{{selectOptions op.eleccion selected=fuente.maestria.eleccion}}</select></label>{{/if}}
+      <label class="hz-campo"><span>{{localize "helveczia.UI.Pueblo"}}</span><select name="system.pueblo">{{selectOptions op.pueblos selected=fuente.pueblo}}</select></label>
+      <label class="hz-campo"><span>{{localize "helveczia.UI.Fe"}}</span><select name="system.fe">{{selectOptions op.fes selected=fuente.fe}}</select></label>
+      {{#if calvinista}}<label class="hz-campo"><span>{{localize "helveczia.UI.Predestinado"}}</span><select name="system.predestinado">{{selectOptions op.pred selected=fuente.predestinado}}</select></label>{{/if}}
+      <label class="hz-campo"><span>{{localize "helveczia.UI.Virtud"}}</span><input type="number" min="1" max="21" name="system.virtud" value="{{fuente.virtud}}"></label>
+      <label class="hz-campo"><span>{{localize "helveczia.UI.PgSacadosEnLosDados"}}</span><input type="number" min="0" name="system.pg.dados" value="{{fuente.pg.dados}}"></label><label class="hz-campo"><span>{{localize "helveczia.UI.OtrosPg"}}</span><input type="number" name="system.pg.otro" value="{{fuente.pg.otro}}"></label>
+      <label class="hz-campo"><span>{{localize "helveczia.UI.AjusteALaCa"}}</span><input type="number" name="system.ajustes.ca" value="{{fuente.ajustes.ca}}"></label><label class="hz-campo"><span>{{localize "helveczia.UI.AjusteAlAtaque"}}</span><input type="number" name="system.ajustes.ataque" value="{{fuente.ajustes.ataque}}"></label><label class="hz-campo"><span>{{localize "helveczia.UI.AjusteALaIniciativa"}}</span><input type="number" name="system.ajustes.iniciativa" value="{{fuente.ajustes.iniciativa}}"></label>
+      <label class="hz-campo"><span>{{localize "helveczia.UI.AjusteABravura"}}</span><input type="number" name="system.ajustes.bravura" value="{{fuente.ajustes.bravura}}"></label><label class="hz-campo"><span>{{localize "helveczia.UI.AjusteAAgilidad"}}</span><input type="number" name="system.ajustes.agilidad" value="{{fuente.ajustes.agilidad}}"></label><label class="hz-campo"><span>{{localize "helveczia.UI.AjusteATentacion"}}</span><input type="number" name="system.ajustes.tentacion" value="{{fuente.ajustes.tentacion}}"></label>
+      <label class="hz-campo"><span>{{localize "helveczia.UI.Oficio"}}</span><input type="text" name="system.oficio" value="{{fuente.oficio}}"></label><label class="hz-campo hz-ancho"><span>{{localize "helveczia.UI.Aspecto"}}</span><input type="text" name="system.aspecto" value="{{fuente.aspecto}}"></label>
+      <button type="button" class="hz-boton hz-ancho" data-action="crear">{{localize "helveczia.UI.RehacerConElAsistente"}}</button>
     </section>{{/if}}
 
     <section class="hz-bloque">
-      <h2><span class="hz-t">Vida y milagros</span> </h2>
+      <h2><span class="hz-t">{{localize "helveczia.UI.VidaYMilagros"}}</span> </h2>
       {{#if s.aspecto}}<p>{{s.aspecto}}</p>{{/if}}
       {{#if editable}}<prose-mirror name="system.notas" value="{{fuente.notas}}" data-document-uuid="{{actor.uuid}}" toggled>{{{notasHTML}}}</prose-mirror>{{else}}{{{notasHTML}}}{{/if}}
-      {{#if pecados.length}}<details data-sync="d2" class="hz-pecados"><summary>Obras y pecados ({{pecados.length}})</summary><ul>{{#each pecados}}<li class="{{#if malo}}malo{{/if}}"><strong>{{p}}</strong> <span>{{texto}}</span>{{#if ../edicion}}<button type="button" class="hz-icono" data-action="borrarPecado" data-i="{{i}}" aria-label="Borrar la anotación {{texto}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>{{/each}}</ul></details>{{/if}}
+      {{#if pecados.length}}<details data-sync="d2" class="hz-pecados"><summary>{{localize "helveczia.UI.ObrasYPecadosLength" length=pecados.length}}</summary><ul>{{#each pecados}}<li class="{{#if malo}}malo{{/if}}"><strong>{{p}}</strong> <span>{{texto}}</span>{{#if ../edicion}}<button type="button" class="hz-icono" data-action="borrarPecado" data-i="{{i}}" aria-label="{{localize "helveczia.UI.BorrarLaAnotacionTexto" texto=texto}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>{{/each}}</ul></details>{{/if}}
     </section>
     <i class="hz-floron" aria-hidden="true"></i>
   </div>

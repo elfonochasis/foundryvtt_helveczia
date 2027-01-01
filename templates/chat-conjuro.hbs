@@ -1,8 +1,8 @@
 <article class="hz-tarjeta hz-tarjeta-conjuro">
-  <header><img src="{{img}}" alt=""><div><h3>{{titulo}}</h3><p>{{clase}}, nivel {{nivel}}</p></div></header>
-  <dl><div><dt>Alcance</dt><dd>{{alcance}}</dd></div><div><dt>Duración</dt><dd>{{duracion}}</dd></div><div><dt>Área</dt><dd>{{area}}</dd></div><div><dt>Salvación</dt><dd>{{salvacion}}</dd></div></dl>
+  <header><img src="{{img}}" alt=""><div><h3>{{titulo}}</h3><p>{{localize "helveczia.UI.ClaseNivelNivel" clase=clase nivel=nivel}}</p></div></header>
+  <dl><div><dt>{{localize "helveczia.UI.Alcance"}}</dt><dd>{{alcance}}</dd></div><div><dt>{{localize "helveczia.UI.Duracion"}}</dt><dd>{{duracion}}</dd></div><div><dt>{{localize "helveczia.UI.Area"}}</dt><dd>{{area}}</dd></div><div><dt>{{localize "helveczia.UI.Salvacion"}}</dt><dd>{{salvacion}}</dd></div></dl>
   <p>{{efecto}}</p>
   {{#each lineas}}<p class="hz-cuenta">{{this}}</p>{{/each}}
-  {{#if pag}}<p class="hz-cuenta">Manual, pág. {{pag}}.</p>{{/if}}
+  {{#if pag}}<p class="hz-cuenta">{{localize "helveczia.UI.ManualPagPag" pag=pag}}</p>{{/if}}
   {{> "systems/helveczia/templates/chat-botones.hbs"}}
 </article>

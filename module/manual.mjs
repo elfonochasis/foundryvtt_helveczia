@@ -4,6 +4,7 @@
  */
 import { ID, slug } from "./config.mjs";
 import { campo, casilla, pregunta } from "./tarjetas.mjs";
+import { t as tr, registraDatos } from "./i18n.mjs";
 
 const CARPETA = `${ID}-manual`, PAGINAS = 208, MEDIO = 298;
 /** Diarios: [título, primera y última página del PDF, solo director]. */
@@ -78,39 +79,39 @@ export async function cargarTextos() {
 }
 
 const lienzo = (w, h) => Object.assign(document.createElement("canvas"), { width: Math.round(w), height: Math.round(h) });
-const webp = (c, nombre) => new Promise((r, no) => c.toBlob(b => (b ? r(new File([b], nombre, { type: "image/webp" })) : no(new Error(`No se pudo crear ${nombre}.`))), "image/webp", 0.82));
+const webp = (c, nombre) => new Promise((r, no) => c.toBlob(b => (b ? r(new File([b], nombre, { type: "image/webp" })) : no(new Error(tr("helveczia.UI.NoSePudoCrearNombre", { nombre })))), "image/webp", 0.82));
 
 export function datosTabla(t, filasDePagina) {
   let results = [];
-  for (const [sufijo, cols] of t.partes) for (const c of cols) for (const f of filasDePagina(c)) results.push(t.cartas ? (sufijo ? `${{ "02": "Dos", "03": "Tres", "04": "Cuatro", "05": "Cinco", "06": "Seis", "07": "Siete", "08": "Ocho", "09": "Nueve", 10: "Diez" }[f.n] ?? f.n} ${sufijo}: ${f.t}` : `${f.n === "El Loco" ? "El Loco:" : f.n} ${f.t}`) : f.t);
-  return { name: t.t, formula: `1d${results.length}`, description: `<p>Helvéczia, pág. ${t.pag}. Importada de tu manual.</p>`, results: results.map((x, i) => ({ type: "text", name: "", description: x, weight: 1, range: [i + 1, i + 1] })) };
+  for (const [sufijo, cols] of t.partes) for (const c of cols) for (const f of filasDePagina(c)) results.push(t.cartas ? (sufijo ? `${{ "02": tr("helveczia.UI.Dos"), "03": tr("helveczia.UI.Tres"), "04": tr("helveczia.UI.Cuatro"), "05": tr("helveczia.UI.Cinco"), "06": tr("helveczia.UI.Seis"), "07": tr("helveczia.UI.Siete"), "08": tr("helveczia.UI.Ocho"), "09": tr("helveczia.UI.Nueve"), 10: tr("helveczia.UI.Diez") }[f.n] ?? f.n} ${sufijo}: ${f.t}` : `${f.n === "El Loco" ? tr("helveczia.UI.ElLoco") : f.n} ${f.t}`) : f.t);
+  return { name: t.t, formula: `1d${results.length}`, description: `<p>${tr("helveczia.UI.HelvecziaPagPagImportadaDeTu", { pag: t.pag })}</p>`, results: results.map((x, i) => ({ type: "text", name: "", description: x, weight: 1, range: [i + 1, i + 1] })) };
 }
 
 export async function importarManual() {
-  const v = await pregunta({ titulo: "Importar de tu manual", ok: "Importar", icono: "fa-solid fa-book-open", ancho: 470, contenido: `<p>Elige tu PDF del Manual Básico de Helvéczia. Se lee en este ordenador y se guarda en tu carpeta de datos.</p>${campo("Archivo PDF", `<input type="file" name="pdf" accept="application/pdf">`)}
-    ${casilla("textos", "Texto íntegro de conjuros, monstruos y objetos", true)}${casilla("tablas", "Tablas: ociosidad, tarot, libros, aldeas, diligencia y espesuras", true)}${casilla("aventura", "La aventura «Los siete bribones», como diario", true)}${casilla("paginas", "El manual entero, como diarios")}` });
+  const v = await pregunta({ titulo: tr("helveczia.UI.ImportarDeTuManual"), ok: "Importar", icono: "fa-solid fa-book-open", ancho: 470, contenido: `<p>${tr("helveczia.UI.EligeTuPdfDelManualBasico")}</p>${campo(tr("helveczia.UI.ArchivoPdf"), `<input type="file" name="pdf" accept="application/pdf">`)}
+    ${casilla("textos", tr("helveczia.UI.TextoIntegroDeConjurosMonstruosY"), true)}${casilla("tablas", tr("helveczia.UI.TablasOciosidadTarotLibrosAldeasDiligenc"), true)}${casilla("aventura", tr("helveczia.UI.LaAventuraLosSieteBribonesComo"), true)}${casilla("paginas", tr("helveczia.UI.ElManualEnteroComoDiarios"))}` });
   if (!(v?.pdf instanceof File) || !v.pdf.size) return;
   const lib = await import("../lib/pdfjs/pdf.min.mjs");
   lib.GlobalWorkerOptions.workerSrc = new URL("../lib/pdfjs/pdf.worker.min.mjs", import.meta.url).href;
   const url = URL.createObjectURL(v.pdf), tarea = lib.getDocument({ url, verbosity: 0 }), FP = foundry.applications.apps.FilePicker.implementation;
-  const barra = ui.notifications.info("Abriendo el manual", { progress: true }), paso = (pct, message) => barra.update?.({ pct, message });
+  const barra = ui.notifications.info(tr("helveczia.UI.AbriendoElManual"), { progress: true }), paso = (pct, message) => barra.update?.({ pct, message });
   try {
     const pdf = await tarea.promise;
-    if (pdf.numPages !== PAGINAS) return void ui.notifications.warn(`${v.pdf.name} no parece el Manual Básico: se esperaban ${PAGINAS} páginas y tiene ${pdf.numPages}.`);
+    if (pdf.numPages !== PAGINAS) return void ui.notifications.warn(tr("helveczia.UI.NameNoPareceElManualBasico", { name: v.pdf.name, PAGINAS, numPages: pdf.numPages }));
     await FP.createDirectory("data", CARPETA).catch(() => { /* ya existe */ });
-    const sube = async f => { const r = await FP.upload("data", CARPETA, f, {}, { notify: false }); if (!r?.path) throw new Error(`No se pudo guardar ${f.name}. Comprueba que tu usuario puede subir archivos.`); return r.path; };
+    const sube = async f => { const r = await FP.upload("data", CARPETA, f, {}, { notify: false }); if (!r?.path) throw new Error(tr("helveczia.UI.NoSePudoGuardarNameComprueba", { name: f.name })); return r.path; };
     const memo = new Map(), items = async n => { if (!memo.has(n)) { const p = await pdf.getPage(n); memo.set(n, (await p.getTextContent()).items); p.cleanup(); } return memo.get(n); };
     const rango = async (a, b) => { const l = []; for (let n = a; n <= b; n++) l.push(await items(n)); return l; };
     if (v.textos) {
-      paso(0.05, "Leyendo los textos");
+      paso(0.05, tr("helveczia.UI.LeyendoLosTextos"));
       const claves = async p => new Set([...(await game.packs.get(`${ID}.${p}`).getIndex())].map(e => slug(e.name)));
       const todo = conVariantes({ ...entradasDe(await rango(66, 88), await claves("conjuros")), ...entradasDe(await rango(150, 169), await claves("bestiario")), ...objetosDe(await rango(176, 183)) });
       await sube(new File([JSON.stringify(todo)], "textos.json", { type: "application/json" }));
       await game.settings.set(ID, "textos", Date.now()); await cargarTextos();
     }
     if (v.tablas) {
-      paso(0.15, "Leyendo las tablas");
-      const carpeta = game.folders.find(f => f.type === "RollTable" && f.name === "Helvéczia: manual") ?? await Folder.implementation.create({ name: "Helvéczia: manual", type: "RollTable" });
+      paso(0.15, tr("helveczia.UI.LeyendoLasTablas"));
+      const carpeta = game.folders.find(f => f.type === "RollTable" && f.name === "Helvéczia: manual") ?? await Folder.implementation.create({ name: tr("helveczia.UI.HelvecziaManual"), type: "RollTable" });
       for (const t of TABLAS) { for (const c of t.partes.flatMap(p => p[1])) await items(c[0]); const d = datosTabla(t, c => filasDe(memo.get(c[0]), c)), ya = game.tables.find(x => x.name === t.t && x.folder?.id === carpeta.id); if (ya) await ya.delete(); await RollTable.implementation.create({ ...d, folder: carpeta.id }); }
     }
     const diarios = DIARIOS.filter(([t]) => (t.startsWith("Aventura") ? v.aventura || v.paginas : v.paginas)), total = diarios.reduce((s, [, a, b]) => s + b - a + 1, 0); let hechas = 0;
@@ -120,12 +121,14 @@ export async function importarManual() {
         const p = await pdf.getPage(n), vista = p.getViewport({ scale: 2 }), c = lienzo(vista.width, vista.height);
         await p.render({ canvasContext: c.getContext("2d"), canvas: c, viewport: vista, intent: "print" }).promise; // «print» no se para si la pestaña queda oculta.
         p.cleanup();
-        pages.push({ name: `Página ${n - 1}`, type: "image", src: await sube(await webp(c, `pag-${String(n).padStart(3, "0")}.webp`)), title: { show: false }, sort: n * 1000 });
+        pages.push({ name: tr("helveczia.UI.PaginaP", { p: n - 1 }), type: "image", src: await sube(await webp(c, `pag-${String(n).padStart(3, "0")}.webp`)), title: { show: false }, sort: n * 1000 });
         paso(0.2 + 0.8 * ++hechas / total, titulo);
       }
       await JournalEntry.implementation.create({ name: titulo, pages, ownership: { default: secreto ? 0 : 2 } });
     }
-    ui.notifications.info("Manual importado.");
+    ui.notifications.info(tr("helveczia.UI.ManualImportado"));
   } catch (err) { console.error("Helvéczia |", err); ui.notifications.error(err.message); }
   finally { ui.notifications.remove?.(barra); await tarea.destroy(); URL.revokeObjectURL(url); }
 }
+
+registraDatos({ DIARIOS, TABLAS });

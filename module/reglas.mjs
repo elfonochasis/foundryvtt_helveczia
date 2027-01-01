@@ -1,5 +1,6 @@
 /** Reglas puras, sin Foundry: se prueban en tests/reglas.test.mjs. Entre paréntesis, la página del manual. */
 import * as C from "./config.mjs";
+import { t as tr, registraDatos } from "./i18n.mjs";
 
 /** (característica ÷ 3) - 3 (17). */
 export const mod = v => Math.min(3, Math.floor(Math.max(0, v) / 3) - 3);
@@ -34,11 +35,11 @@ export function cambiaVirtud(actual, { puntos, confesion = false, exhaustiva = f
   if (p < 0 && voto) p -= 1;
   if (fe === "calvinista" && predestinado && p && !confesion) p += (predestinado === "alta" && p > 0) ? 1 : (predestinado === "baja" && p < 0) ? -1 : 0;
   if (p > 0 && actual <= 3) {
-    if (confesion) return { virtud: actual, cambio: 0, nota: "Con tan baja Virtud, la confesión no tiene efecto." };
-    if (p < 3) { const v = Math.min(3, actual + p); return { virtud: v, cambio: v - actual, nota: v === 3 ? "Para salir de la muy baja Virtud hace falta una obra de 3 puntos." : "" }; }
+    if (confesion) return { virtud: actual, cambio: 0, nota: tr("helveczia.UI.ConTanBajaVirtudLaConfesion") };
+    if (p < 3) { const v = Math.min(3, actual + p); return { virtud: v, cambio: v - actual, nota: v === 3 ? tr("helveczia.UI.ParaSalirDeLaMuyBaja") : "" }; }
   }
   let v = Math.max(1, Math.min(21, actual + p)), nota = "";
-  if (p > 0 && actual <= 7 && v > 7 && !(confesion ? exhaustiva : p >= 2)) { v = 7; nota = "Para salir de la baja Virtud hace falta una obra de 2 puntos o una confesión exhaustiva."; }
+  if (p > 0 && actual <= 7 && v > 7 && !(confesion ? exhaustiva : p >= 2)) { v = 7; nota = tr("helveczia.UI.ParaSalirDeLaBajaVirtud"); }
   return { virtud: v, cambio: v - actual, nota };
 }
 
@@ -49,7 +50,7 @@ export function venenoDe(texto = "") {
 }
 /** Resultado de una prueba (9, 26). */
 export function prueba(dado, total, cd) {
-  const grado = total >= 24 ? "Heroica" : total >= 18 ? "Difícil" : total >= 12 ? "Normal" : "";
+  const grado = total >= 24 ? "Heroica" : total >= 18 ? tr("helveczia.UI.Dificil2") : total >= 12 ? "Normal" : "";
   if (dado === 20) return { exito: true, rotundo: true, grado: grado || "Normal" };
   if (dado === 1) return { exito: false, grave: true, grado: "" };
   return { exito: cd ? total >= cd : null, grado };
@@ -77,7 +78,7 @@ export function recarga(medias, rapido) {
   if (!rapido || !medias) return medias;
   return medias >= 6 ? 5 : medias - 1;
 }
-export const rondas = m => ({ 0: "sin recarga", 1: "½ ronda", 2: "1 ronda", 3: "1½ rondas", 5: "2½ rondas", 6: "3 rondas" })[m] ?? `${m / 2} rondas`;
+export const rondas = m => ({ 0: tr("helveczia.UI.SinRecarga"), 1: "½ ronda", 2: "1 ronda", 3: "1½ rondas", 5: "2½ rondas", 6: "3 rondas" })[m] ?? `${m / 2} rondas`;
 
 /** Medicina según el grado (28). */
 export const medicina = grado => ({ Normal: "1d4", "Difícil": "1d4+2", Heroica: "1d4+4" })[grado] ?? null;
@@ -87,7 +88,7 @@ export const enGr = ({ ta = 0, pfg = 0, gr = 0 }) => ta * 100 + pfg * 10 + gr;
 export const deGr = g => ({ ta: Math.floor(g / 100), pfg: Math.floor(g % 100 / 10), gr: g % 10 });
 export function precio(g) {
   if (!g) return "-";
-  if (g % 100 === 0) return `${g / 100} tá`;
+  if (g % 100 === 0) return tr("helveczia.UI.PTa", { p: g / 100 });
   if (g % 10 === 0) return `${g / 10} pfg`;
   return `${g} gr`;
 }
@@ -110,8 +111,10 @@ export const dosisVeneno = (cd, total) => { const g = t => (t >= 24 ? 2 : t >= 1
 export const tipoEncuentro = (lugar, d6, d12) => { const l = C.LUGARES[lugar], mitad = d6 <= l.d6 ? 0 : 1; const i = (mitad ? l.b : l.a).findIndex(t => d12 <= t); return C.TIPOS_ENCUENTRO[mitad][i]; };
 
 /** La mano del Diablo (58-59). */
-export const carta = id => { const [palo, fig] = id.split("-"), [n, puntos, coste] = C.FIGURAS[fig]; return { id, palo, fig, nombre: `${n} de ${C.PALOS[palo].largo}`, corto: n, puntos, coste, especial: C.ESPECIALES[id] ?? (fig === "rey" ? ["", "si el personaje tiene nivel 5 o 6"] : null) }; };
+export const carta = id => { const [palo, fig] = id.split("-"), [n, puntos, coste] = C.FIGURAS[fig]; return { id, palo, fig, nombre: tr("helveczia.UI.NDeLargo", { n, largo: C.PALOS[palo].largo }), corto: n, puntos, coste, especial: C.ESPECIALES[id] ?? (fig === "rey" ? ["", tr("helveczia.UI.SiElPersonajeTieneNivel5")] : null) }; };
 export const BARAJA = Object.keys(C.PALOS).flatMap(p => Object.keys(C.FIGURAS).map(f => `${p}-${f}`));
 export const sumaCartas = ids => ids.reduce((s, id) => s + carta(id).puntos, 0);
 /** Usos de la Santa Biblia por aventura (58). */
 export const usosBiblia = v => ({ baja: 1, media: 2, alta: 3 })[tramoVirtud(v)];
+
+registraDatos({ TRAMOS });
