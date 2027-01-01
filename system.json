@@ -214,5 +214,6 @@
   "download": "https://github.com/elfonochasis/foundryvtt_helveczia/releases/latest/download/helveczia.zip",
   "license": "LICENSE.txt",
   "bugs": "https://github.com/elfonochasis/foundryvtt_helveczia/issues",
-  "readme": "https://github.com/elfonochasis/foundryvtt_helveczia#readme"
+  "readme": "https://github.com/elfonochasis/foundryvtt_helveczia#readme",
+  "media": [{"type": "cover", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_helveczia/main/docs/capturas/hoja.jpg"}, {"type": "screenshot", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_helveczia/main/docs/capturas/hoja.jpg"}]
 }
