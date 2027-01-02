@@ -23,7 +23,7 @@ const nucleo = `@layer core { *{box-sizing:border-box} body{margin:0;background:
  .application{display:flex;flex-direction:column;position:relative;border-radius:6px} .window-header{display:flex;align-items:center;height:36px;padding:0 8px;flex:none} .window-title{flex:1} .window-content{flex:1;display:flex;flex-direction:column;padding:16px;overflow:hidden;min-height:0} .form-footer{display:flex} prose-mirror{display:block}
  .chat{width:300px;display:grid;gap:10px;align-content:start} .chat-message{background:#e2ded1;color:#222;padding:8px;border-radius:4px;font-size:14px} }`;
 const css = `<link rel="stylesheet" href="/styles/helveczia.css"><link rel="stylesheet" href="/fa/css/all.min.css">`;
-const url = h => h.replaceAll("systems/helveczia/", "/");
+const url = h => h.replaceAll("systems/helveczia-es/", "/");
 const ventana = (clases, titulo, cuerpo, w, h) => `<div class="application helveczia ${clases}" style="width:${w}px;${h ? `height:${h}px` : ""}"><header class="window-header"><h4 class="window-title" style="margin:0">${titulo}</h4><button class="header-control" style="width:24px"><i class="fa-solid fa-xmark"></i></button></header><section class="window-content">${cuerpo}</section></div>`;
 const parte = h => `<div data-application-part="hoja">${h}</div>`;
 const dialogo = (o, w = 440) => ventana("dialog hz-dialogo", o.window.title, `<form class="dialog-form"><div class="dialog-content standard-form">${o.content}</div><footer class="form-footer">${o.buttons.map(b => `<button type="button"><i class="${b.icon ?? ""}"></i><span>${b.label}</span></button>`).join("")}</footer></form>`, w);

@@ -40,13 +40,13 @@ class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
   /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
   _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = {
-    classes: [ID, "hz-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
+    classes: ["helveczia", "hz-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
       elegirImagen, editar() { this._edicion = !this._edicion; return this.render(); },
       abrir(ev, el) { return this.item(el)?.sheet.render({ force: true }); },
       async borrar(ev, el) {
         const i = this.item(el); if (!i) return;
-        if (ev.shiftKey || i.type === "estado" || await DialogV2.confirm({ window: { title: tr("helveczia.UI.EliminarName", { name: i.name }) }, classes: [ID, "hz-dialogo"], rejectClose: false, content: `<p>${tr("helveczia.UI.EliminarNameDeName2", { name: esc(i.name), name2: esc(this.actor.name) })}</p>` })) return i.delete();
+        if (ev.shiftKey || i.type === "estado" || await DialogV2.confirm({ window: { title: tr("helveczia.UI.EliminarName", { name: i.name }) }, classes: ["helveczia", "hz-dialogo"], rejectClose: false, content: `<p>${tr("helveczia.UI.EliminarNameDeName2", { name: esc(i.name), name2: esc(this.actor.name) })}</p>` })) return i.delete();
       },
       activar(ev, el) { const i = this.item(el); return i.update({ "system.activo": !i.system.activo }); },
       quitarEstado(ev, el) { return this.actor.toggleStatusEffect(el.dataset.estado, { active: false }); },
@@ -202,7 +202,7 @@ export class HojaPnj extends HojaBase {
 export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
   /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
   _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
-  static DEFAULT_OPTIONS = { classes: [ID, "hz-hoja", "hz-objeto"], position: { width: 520, height: 580 }, window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false }, actions: { elegirImagen, comprar } };
+  static DEFAULT_OPTIONS = { classes: ["helveczia", "hz-hoja", "hz-objeto"], position: { width: 520, height: 580 }, window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false }, actions: { elegirImagen, comprar } };
   static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
   async _onRender(ctx, o) {
     await super._onRender(ctx, o); sinSaltos(this.element);

@@ -31,7 +31,7 @@ export const enMano = () => { const l = (canvas.tokens?.controlled ?? []).map(t 
 /** Diálogo con el aspecto del sistema. Devuelve los datos del formulario o null. */
 export async function pregunta({ titulo, contenido, ok = "Aceptar", icono = "fa-solid fa-check", ancho = 440, render }) {
   const v = await foundry.applications.api.DialogV2.wait({
-    window: { title: titulo }, classes: [ID, "hz-dialogo"], position: { width: ancho }, rejectClose: false, content: contenido, render,
+    window: { title: titulo }, classes: ["helveczia", "hz-dialogo"], position: { width: ancho }, rejectClose: false, content: contenido, render,
     buttons: [{ action: "ok", label: ok, icon: icono, default: true, callback: (ev, boton) => Object.fromEntries([...new FormData(boton.form)].reduce((m, [k, x]) => m.set(k, m.has(k) ? [].concat(m.get(k), x) : x), new Map())) }]
   });
   return v && typeof v === "object" ? v : null;

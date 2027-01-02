@@ -183,7 +183,7 @@ test("la preparación de conjuros se recuerda", async () => {
 test("un botón de un solo uso en el mensaje de otro lo apunta el director", async () => {
   const a = pj("guerrero", 1); con(director); const m = await B.aviso(null, "Prueba", "", { botones: [{ accion: "dano", texto: "Aplicar", para: "dueno", una: true, uuid: a.uuid, n: 1 }] });
   con(jugador); sim.socket.length = 0; await pulsar(B, m, "dano"); assert.deepEqual(sim.socket, [{ mensaje: m.id, accion: "dano" }]);
-  con(director); await B.alRecibir(sim.socket[0]); assert.equal(m.getFlag("helveczia", "usados").dano, true); assert.equal(ver(B, m).querySelector("[data-hz=dano]").disabled, true);
+  con(director); await B.alRecibir(sim.socket[0]); assert.equal(m.getFlag("helveczia-es", "usados").dano, true); assert.equal(ver(B, m).querySelector("[data-hz=dano]").disabled, true);
 });
 test("trampas: todas se activan", async () => {
   con(director); const a = pj(); apunta(a);
@@ -192,7 +192,7 @@ test("trampas: todas se activan", async () => {
 
 test("un botón de un solo uso sigue vivo si no llegó a hacer nada", async () => {
   con(director); director.character = null; const m = await B.aviso(null, "Prueba", "", { botones: [{ accion: "dano", texto: "Aplicar", una: true, n: 1 }] });
-  await pulsar(B, m, "dano"); assert.match(sim.avisos.at(-1), /Marca o selecciona/); assert.equal(m.getFlag("helveczia", "usados"), undefined);
+  await pulsar(B, m, "dano"); assert.match(sim.avisos.at(-1), /Marca o selecciona/); assert.equal(m.getFlag("helveczia-es", "usados"), undefined);
 });
 
 test("curar o bendecir a un compañero ajeno le llega a él, no a quien pulsa", async () => {

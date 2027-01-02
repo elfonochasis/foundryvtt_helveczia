@@ -11,6 +11,7 @@ import { alPedirAyuda } from "./module/diablo.mjs";
 import { abrirAlmanaque, refrescarAlmanaque } from "./module/almanaque.mjs";
 import { cargarTextos, importarManual } from "./module/manual.mjs";
 import { miPersonaje } from "./module/tarjetas.mjs";
+import { mudar, ofrecerMudanza, registrarMudanza } from "./module/mudanza.mjs";
 import { registrarSoporte } from "./module/soporte.mjs";
 import { t as tr, D } from "./module/i18n.mjs";
 
@@ -18,7 +19,7 @@ const { ID, RUTA } = C;
 registrarSoporte({ id: ID, tipo: "system", titulo: D("helveczia.Datos._.Helveczia", "Helvéczia"), repo: "https://github.com/elfonochasis/foundryvtt_helveczia" });
 
 Hooks.once("init", () => {
-  game.helveczia = { config: C, tirar, atacar, lanzar, descansar, abrirAlmanaque, crear: a => new Creacion(a).render({ force: true }), macro };
+  game.helveczia = { config: C, tirar, atacar, lanzar, descansar, abrirAlmanaque, mudar, crear: a => new Creacion(a).render({ force: true }), macro };
   CONFIG.Actor.documentClass = HZActor;
   CONFIG.Item.documentClass = HZItem;
   CONFIG.Combat.documentClass = HZCombat;
@@ -44,6 +45,7 @@ Hooks.once("init", () => {
   const ajuste = (clave, name, hint) => game.settings.register(ID, clave, { scope: "world", config: true, type: Boolean, default: true, name, hint });
   ajuste("danoAutomatico", tr("helveczia.UI.AplicarElDanoAMonstruosY"), tr("helveczia.UI.CuandoUnAtaqueAciertaAUna"));
   ajuste("tirarPnj", tr("helveczia.UI.TirarLosPgYLaVirtud"), tr("helveczia.UI.CadaMonstruoOPnjQueLlega"));
+  registrarMudanza({ viejo: C.ID_ANTIGUO, nuevo: ID });
   game.settings.register(ID, "textos", { scope: "world", config: false, type: Number, default: 0 });
   game.settings.registerMenu(ID, "importarManual", {
     name: tr("helveczia.UI.ImportarDeTuManual"), label: tr("helveczia.UI.ElegirPdf"), icon: "fa-solid fa-book-open", restricted: true,
@@ -53,7 +55,7 @@ Hooks.once("init", () => {
   return foundry.applications.handlebars.loadTemplates(["parte-estados", "chat-botones"].map(t => `${RUTA}/templates/${t}.hbs`));
 });
 
-Hooks.once("ready", () => { game.socket.on(`system.${ID}`, alRecibir); return cargarTextos(); });
+Hooks.once("ready", async () => { game.socket.on(`system.${ID}`, alRecibir); await cargarTextos(); return ofrecerMudanza(); });
 Hooks.on("renderChatMessageHTML", prepararMensaje);
 Hooks.on("createChatMessage", alCrearMensaje);
 Hooks.on("createChatMessage", alPedirAyuda);

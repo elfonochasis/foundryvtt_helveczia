@@ -15,7 +15,7 @@
       <li><button type="button" data-action="iniciativa"><span>{{localize "helveczia.UI.Iniciativa"}}</span><strong>{{iniciativa}}</strong></button></li>
       {{#each salvaciones}}<li><button type="button" data-action="salvacion" data-k="{{k}}"><span>{{label}}</span><strong>{{total}}</strong></button></li>{{/each}}
     </ul>
-    {{> "systems/helveczia/templates/parte-estados.hbs"}}
+    {{> "systems/helveczia-es/templates/parte-estados.hbs"}}
     <section class="hz-bloque">
       <h2><span class="hz-t">{{localize "helveczia.UI.Ataques"}}</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="maniobra">{{localize "helveczia.UI.PruebaDeCombate"}}</button>{{#if edicion}}<button type="button" class="hz-icono" data-action="fila" data-que="ataques" aria-label="{{localize "helveczia.UI.AnadirAtaque"}}"><i class="fa-solid fa-plus"></i></button>{{/if}}</span>{{/if}}</h2>
       {{#if edicion}}<ul class="hz-edita">{{#each ataques}}<li>

@@ -24,6 +24,17 @@ Cada commit en `main` publica una versión nueva y Foundry avisa de la actualiza
 
 La [wiki](https://github.com/elfonochasis/foundryvtt_helveczia/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
 
+## Pasar un mundo del identificador antiguo
+
+El sistema se llamaba `helveczia` por dentro. En el catálogo de Foundry hay otro sistema, de otro autor, con ese mismo identificador, y «Actualizar todo» podía instalarlo encima. Desde esta versión el identificador es `helveczia-es`.
+
+1. Haz una copia de seguridad del mundo.
+2. Instala esta versión con su manifiesto. Convive con la otra sin problema.
+3. Con Foundry cerrado, abre `Data/worlds/<tu-mundo>/world.json` y cambia **todas** las apariciones de `"helveczia"` por `"helveczia-es"` (el sistema y, si los hay, los compendios del mundo).
+4. Abre el mundo como DJ y acepta la mudanza: pasa rutas, enlaces, datos y ajustes del mundo, y recarga.
+
+Si algo falla se puede repetir desde la consola con `game.helveczia.mudar()`. Las preferencias personales de cada jugador vuelven a su valor inicial.
+
 ## La hoja
 
 Una página del manual, en tinta negra sobre blanco y con su orla de xilografía, dentro de una ventana azul noche como la cubierta. Las casillas siguen la hoja oficial: total = [ base ] + [ bonificador ]. La lámina de la clase, los PG y la CA quedan siempre a la vista. En la regla de la Virtud, del 1 al 21, la compañía cabalga entre el Diablo y la iglesia con cada pecado y cada buena obra. Las decisiones están en [`DESIGN.md`](DESIGN.md).
@@ -101,7 +112,7 @@ En **Configurar ajustes → Helvéczia → Soporte y otros sistemas**, o en la s
 
 ## Desarrollo
 
-- `npm install`, `npm run packs` y enlaza la carpeta como `Data/systems/helveczia`.
+- `npm install`, `npm run packs` y enlaza la carpeta como `Data/systems/helveczia-es`.
 - Los datos de reglas están en `module/config.mjs` y `module/objetos.mjs`; conjuros y bestiario, en `tools/`. De ahí salen los compendios.
 - `npm run check && npm test` comprueba los ficheros y juega una partida sobre un Foundry simulado. La acción de release no publica si algo falla.
 - `npm run iconos`, `tools/grabados.py` y `tools/capturas.mjs` regeneran iconos y naipes, grabados y capturas.

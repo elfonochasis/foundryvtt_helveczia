@@ -1,5 +1,5 @@
 {
-  "id": "helveczia",
+  "id": "helveczia-es",
   "title": "Helvéczia",
   "type": "system",
   "description": "Sistema para Helvéczia, el juego de rol de fantasía picaresca de Gabor Lux. Creación guiada, Virtud y pecado, la Biblia del Diablo con su baraja, conjuros de clérigo y estudiante, combate con críticos y armas de fuego, almanaque del director, bestiario y equipo del manual.",
@@ -89,7 +89,7 @@
       "label": "Conjuros",
       "path": "packs/conjuros",
       "type": "Item",
-      "system": "helveczia",
+      "system": "helveczia-es",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -100,7 +100,7 @@
       "label": "Habilidades y aptitudes",
       "path": "packs/habilidades",
       "type": "Item",
-      "system": "helveczia",
+      "system": "helveczia-es",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -111,7 +111,7 @@
       "label": "Armas, armaduras y equipo",
       "path": "packs/equipo",
       "type": "Item",
-      "system": "helveczia",
+      "system": "helveczia-es",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -122,7 +122,7 @@
       "label": "Botiquín, miscelánea y objetos mágicos",
       "path": "packs/botiquin",
       "type": "Item",
-      "system": "helveczia",
+      "system": "helveczia-es",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
@@ -133,7 +133,7 @@
       "label": "Efectos y dolencias",
       "path": "packs/estados",
       "type": "Item",
-      "system": "helveczia",
+      "system": "helveczia-es",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -144,7 +144,7 @@
       "label": "Bestiario",
       "path": "packs/bestiario",
       "type": "Actor",
-      "system": "helveczia",
+      "system": "helveczia-es",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
@@ -155,7 +155,7 @@
       "label": "Personajes no jugadores",
       "path": "packs/pnj",
       "type": "Actor",
-      "system": "helveczia",
+      "system": "helveczia-es",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
@@ -166,7 +166,7 @@
       "label": "Tablas",
       "path": "packs/tablas",
       "type": "RollTable",
-      "system": "helveczia",
+      "system": "helveczia-es",
       "ownership": {
         "PLAYER": "NONE",
         "ASSISTANT": "OWNER"
@@ -177,7 +177,7 @@
       "label": "Pantalla del director",
       "path": "packs/reglas",
       "type": "JournalEntry",
-      "system": "helveczia",
+      "system": "helveczia-es",
       "ownership": {
         "PLAYER": "OBSERVER",
         "ASSISTANT": "OWNER"
@@ -211,7 +211,7 @@
   "primaryTokenAttribute": "pg",
   "url": "https://github.com/elfonochasis/foundryvtt_helveczia",
   "manifest": "https://github.com/elfonochasis/foundryvtt_helveczia/releases/latest/download/system.json",
-  "download": "https://github.com/elfonochasis/foundryvtt_helveczia/releases/latest/download/helveczia.zip",
+  "download": "https://github.com/elfonochasis/foundryvtt_helveczia/releases/latest/download/helveczia-es.zip",
   "license": "LICENSE.txt",
   "bugs": "https://github.com/elfonochasis/foundryvtt_helveczia/issues",
   "readme": "https://github.com/elfonochasis/foundryvtt_helveczia#readme",

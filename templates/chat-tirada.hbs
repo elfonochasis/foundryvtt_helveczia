@@ -5,5 +5,5 @@
   {{#if texto}}<p>{{texto}}</p>{{/if}}
   {{#if dano}}<div class="hz-dano"><strong>{{dano.n}}</strong><span>{{#if dano.noLetal}}{{localize "helveczia.UI.DanoNoLetal"}}{{else}}{{localize "helveczia.UI.Dano"}}{{/if}}<small>{{dano.formula}}{{#if dano.detalle}}. {{dano.detalle}}{{/if}}</small></span></div>{{/if}}
   {{#each lineas}}<p>{{this}}</p>{{/each}}
-  {{> "systems/helveczia/templates/chat-botones.hbs"}}
+  {{> "systems/helveczia-es/templates/chat-botones.hbs"}}
 </article>

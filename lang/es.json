@@ -823,7 +823,11 @@
       "EmpateTotalContraTotal2": "Empate ({total} contra {total2})",
       "RecargaName": "Recarga: {name}",
       "TardaRecargaOPSiRenuncia": "Tarda {recarga}, o {p} si renuncia al +2 de puntería.",
-      "TardaRecarga": "Tarda {recarga}."
+      "TardaRecarga": "Tarda {recarga}.",
+      "MudanzaTitulo": "Este mundo viene del identificador antiguo",
+      "MudanzaTexto": "El sistema ha pasado de «{viejo}» a «{nuevo}». Falta pasar al nuevo las rutas, los enlaces, los datos propios y los ajustes de este mundo. Haz antes una copia de seguridad. ¿Lo hago ahora?",
+      "MudanzaHecha": "Mundo pasado al identificador nuevo: {hechos} cambios. Se recarga la página.",
+      "MudanzaFallos": "Mudanza incompleta: {hechos} cambios hechos y {fallos} con error. Mira la consola (F12) y repítela al recargar."
     },
     "Datos": {
       "_": {

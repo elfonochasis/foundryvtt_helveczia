@@ -1,6 +1,6 @@
 import { registraDatos, D } from "./i18n.mjs";
 /** Datos de reglas del manual. Entre paréntesis, la página impresa. */
-export const ID = "helveczia";
+export const ID = "helveczia-es", ID_ANTIGUO = "helveczia";
 export const RUTA = `systems/${ID}`;
 export const icono = n => `${RUTA}/assets/iconos/${n}.svg`;
 export const slug = s => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

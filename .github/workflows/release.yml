@@ -43,11 +43,11 @@ jobs:
 
       - name: Montar el sistema
         run: |
-          mkdir -p dist/helveczia
-          cp -r helveczia.mjs system.json LICENSE.txt README.md assets fonts lang lib module styles templates dist/helveczia/
-          node tools/version.mjs "${{ steps.version.outputs.version }}" "${{ github.repository }}" dist/helveczia/system.json
-          node tools/compilar-packs.mjs dist/helveczia/packs
-          cd dist/helveczia && zip -qr ../helveczia.zip . && cd .. && cp helveczia/system.json system.json
+          mkdir -p dist/helveczia-es
+          cp -r helveczia.mjs system.json LICENSE.txt README.md assets fonts lang lib module styles templates dist/helveczia-es/
+          node tools/version.mjs "${{ steps.version.outputs.version }}" "${{ github.repository }}" dist/helveczia-es/system.json
+          node tools/compilar-packs.mjs dist/helveczia-es/packs
+          cd dist/helveczia-es && zip -qr ../helveczia-es.zip . && cd .. && cp helveczia-es/system.json system.json
           ls -la
 
       - name: Publicar la release
@@ -56,7 +56,7 @@ jobs:
         run: |
           V="${{ steps.version.outputs.version }}"
           NOTAS=$(git log -1 --pretty=format:'%s%n%n%b' | sed '/^Co-Authored-By/d;/^Claude-Session/d')
-          gh release create "v$V" dist/helveczia.zip dist/system.json \
+          gh release create "v$V" dist/helveczia-es.zip dist/system.json \
             --title "Helvéczia $V" \
             --notes "$NOTAS
 

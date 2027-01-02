@@ -16,7 +16,7 @@ const ciencia = t => itemHabilidad(C.habilidad("Ciencia"), { foco: t });
 
 export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(actor, o = {}) { super({ ...o, id: `hz-creacion-${actor.id}` }); this.actor = actor; }
-  static DEFAULT_OPTIONS = { classes: [C.ID, "hz-hoja", "hz-creacion"], tag: "form", window: { title: "helveczia.UI.NuevoPersonaje", icon: "fa-solid fa-hat-wizard", resizable: true }, position: { width: 780, height: 840 }, form: { submitOnChange: false, closeOnSubmit: false },
+  static DEFAULT_OPTIONS = { classes: ["helveczia", "hz-hoja", "hz-creacion"], tag: "form", window: { title: "helveczia.UI.NuevoPersonaje", icon: "fa-solid fa-hat-wizard", resizable: true }, position: { width: 780, height: 840 }, form: { submitOnChange: false, closeOnSubmit: false },
     actions: { todo: Creacion.#todo, conjunto: Creacion.#conjunto, tercero: Creacion.#tercero, clase: Creacion.#clase, pueblo: Creacion.#pueblo, bautizar: Creacion.#bautizar, repetir: Creacion.#repetir, terminar: Creacion.#terminar } };
   static PARTS = { hoja: { template: `${C.RUTA}/templates/creacion.hbs`, scrollable: [""] } };
   e = null;

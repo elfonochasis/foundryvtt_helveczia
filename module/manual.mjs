@@ -6,7 +6,7 @@ import { ID, slug } from "./config.mjs";
 import { campo, casilla, pregunta } from "./tarjetas.mjs";
 import { t as tr, registraDatos } from "./i18n.mjs";
 
-const CARPETA = `${ID}-manual`, PAGINAS = 208, MEDIO = 298;
+const CARPETA = "helveczia-manual", PAGINAS = 208, MEDIO = 298;
 /** Diarios: [título, primera y última página del PDF, solo director]. */
 export const DIARIOS = [["Manual: reglas de los jugadores", 7, 63, false], ["Manual: conjuros", 65, 88, false], ["Manual: noticia de Helvéczia", 89, 105, false], ["Manual: almanaque del director", 106, 139, true], ["Aventura: Los siete bribones", 141, 147, true], ["Manual: monstruos y tesoros", 148, 184, true]];
 /**

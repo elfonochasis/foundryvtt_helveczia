@@ -55,7 +55,7 @@ ACCIONES.repartirTesoro = async d => { const a = miPersonaje(); if (!a) return v
 ACCIONES.pedida = async d => { const a = miPersonaje(); if (!a) return void ui.notifications.warn(tr("helveczia.UI.SeleccionaLaFichaDeTuPersonaje")); return tirar(a, d.tipo, d.clave, { cd: d.cd }); };
 
 export class Almanaque extends HandlebarsApplicationMixin(ApplicationV2) {
-  static DEFAULT_OPTIONS = { id: "hz-almanaque", classes: [C.ID, "hz-hoja", "hz-almanaque"], tag: "form", window: { title: "helveczia.UI.AlmanaqueDelDirector", icon: "fa-solid fa-book-atlas", resizable: true }, position: { width: 580, height: 820 }, form: { submitOnChange: false, closeOnSubmit: false },
+  static DEFAULT_OPTIONS = { id: "hz-almanaque", classes: ["helveczia", "hz-hoja", "hz-almanaque"], tag: "form", window: { title: "helveczia.UI.AlmanaqueDelDirector", icon: "fa-solid fa-book-atlas", resizable: true }, position: { width: 580, height: 820 }, form: { submitOnChange: false, closeOnSubmit: false },
     actions: { abrir(ev, el) { return game.actors.get(el.dataset.id)?.sheet.render({ force: true }); }, pedir: Almanaque.#pedir, px: Almanaque.#px, aventura: Almanaque.#aventura, clima: Almanaque.#clima, prueba: Almanaque.#prueba, encuentro: Almanaque.#encuentro, acampar: Almanaque.#acampar, hex: Almanaque.#hex, ramas: Almanaque.#ramas, tesoro: Almanaque.#tesoro, veneno: Almanaque.#veneno, nombres: Almanaque.#nombres, caida: Almanaque.#caida, trampa: Almanaque.#trampa, descansar() { return descansarTodos(compania()); }, persecucion: Almanaque.#persecucion } };
   static PARTS = { hoja: { template: `${C.RUTA}/templates/almanaque.hbs`, scrollable: [""] } };
   e = { lugar: "caminos", tesoro: "I", pueblo: "aleman", estacion: 0, trampa: "aguja" };

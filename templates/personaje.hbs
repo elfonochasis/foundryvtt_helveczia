@@ -42,7 +42,7 @@
           <li><button type="button" data-action="iniciativa"><span>{{localize "helveczia.UI.Iniciativa"}}</span><b>{{iniciativa}}</b><em></em></button></li></ul></section>
     </div>
 
-    {{> "systems/helveczia/templates/parte-estados.hbs"}}
+    {{> "systems/helveczia-es/templates/parte-estados.hbs"}}
 
     <section class="hz-bloque">
       <h2><span class="hz-t">{{localize "helveczia.UI.Combate"}}</span> {{#if editable}}<span class="hz-fila"><button type="button" class="hz-enlace" data-action="maniobra" data-tooltip="{{localize "helveczia.UI.DesarmarDerribarAgarrar"}}">{{localize "helveczia.UI.PruebaDeCombate"}}</button><button type="button" class="hz-enlace" data-action="compendio" data-pack="equipo">{{localize "helveczia.UI.Compendio"}}</button><button type="button" class="hz-icono" data-action="nuevo" data-tipo="arma" aria-label="{{localize "helveczia.UI.AnadirArma"}}"><i class="fa-solid fa-plus"></i></button></span>{{/if}}</h2>
